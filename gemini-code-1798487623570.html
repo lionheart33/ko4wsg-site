@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KO4WSG low-data community broadsheet and offline-capable reference hub for Western North Carolina.">
+  <title>ko4wsg.com — KO4WSG Broadsheet</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --ink: #171614;
+      --muted: #524f49;
+      --rule: #171614;
+      --panel: #ece7dc;
+      --accent: #2b4c3f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    header.masthead {
+      border-top: 3px solid var(--rule);
+      border-bottom: 3px solid var(--rule);
+      padding: 0.75rem 0;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .deck {
+      margin: 0.45rem 0 0;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    nav.rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--rule);
+      padding: 0.6rem 0;
+      margin-bottom: 1.5rem;
+    }
+
+    nav.rail a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.rail a:hover,
+    nav.rail a:focus {
+      border-bottom-color: var(--ink);
+    }
+
+    section {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(23, 22, 20, 0.25);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.55rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      padding: 0.85rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 0.4rem 1.25rem;
+      padding: 0;
+    }
+
+    li + li {
+      margin-top: 0.3rem;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .note {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 2px solid var(--rule);
+      padding-top: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .card {
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="meta-bar">
+        <span>KO4WSG Broadsheet</span>
+        <span>Asheville &amp; WNC</span>
+        <span>Zero Tracking · Low Data</span>
+      </div>
+      <h1>ko4wsg.com</h1>
+      <p class="deck">Community hub, local repeater notes, emergency check-in log, field dispatches, and serialized notes.</p>
+    </header>
+
+    <nav class="rail" aria-label="Sections">
+      <a href="#repeaters">Repeaters</a>
+      <a href="#checkins">Check-Ins</a>
+      <a href="#mesh">Mesh Notes</a>
+      <a href="#dispatches">Field Dispatches</a>
+      <a href="#postcards">Postcards</a>
+      <a href="#fiction">Serialized Fiction</a>
+    </nav>
+
+    <main>
+      <section id="repeaters">
+        <h2>Local Amateur Radio Directory</h2>
+        <p class="note">Verify current coordination and net schedules on-air before transmitting.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>zerbatec repeater</h3>
+            <p class="mono">Local VHF/UHF listing · lowercase directory entry</p>
+            <p>Community voice and check-in reference for Asheville / Western North Carolina operators.</p>
+          </article>
+          <article class="card">
+            <h3>Regional Nets &amp; EmComm</h3>
+            <p>Coordinate simplex and regional nets via published club bulletins; keep emergency traffic concise and verified.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="checkins">
+        <h2>Emergency &amp; Welfare Check-In Log</h2>
+        <p>Use this block for static or printable status snapshots during outages or severe weather.</p>
+        <ul>
+          <li><span class="mono">[UTC / Local]</span> Net control / station status — <em>no active alerts posted</em>.</li>
+          <li><span class="mono">[Protocol]</span> Name, location/grid, welfare status, traffic summary.</li>
+        </ul>
+      </section>
+
+      <section id="mesh">
+        <h2>Off-Grid Mesh &amp; Packet Notes</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>MeshAVL &amp; NC Mesh</h3>
+            <p>Regional LoRa telemetry and short-message experiments. Keep beacon intervals respectful of channel airtime.</p>
+          </article>
+          <article class="card">
+            <h3>AREDN &amp; Offline Mirrors</h3>
+            <p>Notes for local microwave links, Kiwix reference bundles, and single-column print manuals.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="dispatches">
+        <h2>Field Dispatches &amp; Meetups</h2>
+        <p>Trail conditions, seasonal closures, and informal operator meetups across the Blue Ridge and Great Smoky Mountains.</p>
+        <ol>
+          <li><strong>Trail &amp; Weather:</strong> Check current park advisories and UV exposure before departing.</li>
+          <li><strong>Meetups:</strong> Post date, location, and frequency/channel in community announcements.</li>
+        </ol>
+      </section>
+
+      <section id="postcards">
+        <h2>Postcard Messaging &amp; Archives</h2>
+        <p>Short notes, historical ephemera highlights (1916 flood, 1930 banking history, regional cartography), and low-bandwidth correspondence.</p>
+      </section>
+
+      <section id="fiction">
+        <h2>Serialized Fiction — Dispatch No. 01</h2>
+        <p>When the fiber trunks went quiet above the French Broad, the people who kept showing up weren't the ones with the loudest signals—they were the ones who wrote down the time, the bearing, and who was still accounted for.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>ko4wsg.com · Static HTML/CSS edition · Built for fast loads and offline archival.</p>
+    </footer>
+  </div>
+</body>
+</html>
