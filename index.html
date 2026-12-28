@@ -1,156 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KO4WSG — Asheville &amp; WNC Broadsheet</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ko4wsg.com — Asheville Broadsheet</title>
   <style>
-    :root {
-      --paper: #f6f2e9;
-      --ink: #171715;
-      --muted: #4b4a45;
-      --rule: #171715;
-      --accent: #2c4a3e;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 1rem;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.55;
-      font-size: 16px;
-    }
-    .sheet {
-      max-width: 44rem;
-      margin: 0 auto;
-      border-top: 4px solid var(--rule);
-      border-bottom: 2px solid var(--rule);
-      padding: 1rem 0 1.5rem;
-    }
-    header {
-      border-bottom: 2px solid var(--rule);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .kicker {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    h1 {
-      margin: 0.2rem 0;
-      font-size: 2rem;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-    .deck {
-      margin: 0;
-      color: var(--muted);
-      font-style: italic;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 1.25rem;
-    }
-    nav a { color: var(--accent); text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    h2 {
-      font-size: 1.15rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 0.25rem;
-      margin-top: 1.5rem;
-    }
-    details {
-      border: 1px solid var(--rule);
-      padding: 0.65rem 0.85rem;
-      margin: 0.75rem 0;
-      background: rgba(255, 255, 255, 0.35);
-    }
-    summary { cursor: pointer; font-weight: bold; }
-    dl { margin: 0.5rem 0 0; }
-    dt {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-    }
-    dd { margin: 0.15rem 0 0 0; }
-    .meta, footer {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    footer {
-      margin-top: 2rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--rule);
-    }
+    body { font-family: Georgia, "Times New Roman", serif; max-width: 680px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; background: #f9f6f0; color: #1a1a1a; }
+    header { border-bottom: 2px solid #1a1a1a; padding-bottom: 0.75rem; margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: 0.04em; }
+    .subtitle { margin: 0.25rem 0 0; font-style: italic; color: #444; }
+    section { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc; }
+    h2 { font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+    footer { font-size: 0.85rem; color: #555; }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <header>
-      <div class="kicker">Zero-Tracking &middot; Static Broadsheet &middot; Western NC</div>
-      <h1>KO4WSG.COM</h1>
-      <p class="deck">Local check-ins, repeater notes, postcards, and serialized dispatches from Asheville.</p>
-    </header>
-    <nav aria-label="Sections">
-      <a href="#checkins">Check-Ins</a>
-      <a href="#repeaters">Repeaters</a>
-      <a href="#postcards">Postcards</a>
-      <a href="#fiction">Dispatch</a>
-    </nav>
-    <section id="checkins">
-      <h2>Emergency &amp; Net Check-Ins</h2>
-      <p class="meta">Updated manually &middot; No cookies, no analytics, no external scripts.</p>
-      <details open>
-        <summary>Current Net Status &amp; Reporting Format</summary>
-        <dl>
-          <dt>Format</dt>
-          <dd>Callsign, grid/area, traffic (none / routine / priority), net date.</dd>
-          <dt>Recent Log</dt>
-          <dd>KO4WSG — Asheville — Routine — 2026-12-28.</dd>
-        </dl>
-      </details>
-    </section>
-    <section id="repeaters">
-      <h2>Local Repeater Directory</h2>
-      <details>
-        <summary>zerbatec repeater</summary>
-        <dl>
-          <dt>Operator</dt>
-          <dd>zerbatec repeater (WNC community directory)</dd>
-          <dt>Notes</dt>
-          <dd>Add frequency, offset, and PL/CTCSS tone once verified offline.</dd>
-        </dl>
-      </details>
-    </section>
-    <section id="postcards">
-      <h2>Postcard Board &amp; Meetups</h2>
-      <details>
-        <summary>Latest Community Notes</summary>
-        <p>Use this block for static meetup dates, trail/weather advisories, or mailed postcard transcripts.</p>
-      </details>
-    </section>
-    <section id="fiction">
-      <h2>Serialized Dispatch</h2>
-      <details>
-        <summary>Chapter 01 — Grid-Down Notes</summary>
-        <p>Drop your next installment here as plain paragraphs so it stays readable on e-ink, cellular, or Kiwix archives.</p>
-      </details>
-    </section>
-    <footer>KO4WSG &middot; Offline-ready HTML &middot; No telemetry</footer>
-  </main>
+  <header>
+    <h1>ko4wsg.com</h1>
+    <p class="subtitle">Asheville, NC &middot; Low-data, zero-tracking community broadsheet</p>
+  </header>
+  <section id="check-ins"><h2>Check-Ins</h2><p>Local check-in log and updates for Asheville and Western North Carolina.</p></section>
+  <section id="repeater"><h2>Repeater</h2><p>Local listing: <strong>zerbatec</strong> repeater.</p></section>
+  <section id="postcards"><h2>Postcards</h2><p>Short notes and field postcards from the road and the mountains.</p></section>
+  <section id="dispatches"><h2>Dispatches</h2><p>Serialized stories, notes, and offline-friendly links.</p></section>
+  <footer><p>No cookies. No analytics. No tracking.</p></footer>
 </body>
 </html>
