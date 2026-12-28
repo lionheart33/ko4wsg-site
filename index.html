@@ -1,1025 +1,254 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KO4WSG — Asheville, NC (EM85) Community Radio Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KO4WSG low-data community broadsheet and offline-capable reference hub for Western North Carolina.">
+  <title>ko4wsg.com — KO4WSG Broadsheet</title>
   <style>
-    /* =====================================================================
-       PLAIN, HAND-CODED, HIGH-CONTRAST ACCESSIBLE STYLES
-       Palette: Deep warm charcoal (#141517), matte dark slate (#1d1f22),
-       soft cream text (#ece8dc), phosphor amber (#ffb000), warm gray (#b8bec5)
-       ===================================================================== */
     :root {
-      --bg-page: #141517;
-      --bg-box: #1d1f22;
-      --bg-field: #111214;
-      --border-line: #444950;
-      --text-main: #ece8dc;
-      --text-meta: #b8bec5;
-      --amber: #ffb000;
-      --amber-hover: #ffd166;
-      --danger-border: #d9776c;
-      --danger-text: #f3a69e;
-      --font-mono: "Courier New", Courier, monospace;
-      --font-body: Verdana, Geneva, Tahoma, sans-serif;
+      --bg: #f6f3ec;
+      --ink: #171614;
+      --muted: #524f49;
+      --rule: #171614;
+      --panel: #ece7dc;
+      --accent: #2b4c3f;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    body {
-      margin: 0;
-      padding: 16px;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .page-wrap {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    /* Super clear keyboard focus outline on EVERY interactive element */
-    a:focus,
-    button:focus,
-    input:focus,
-    select:focus,
-    textarea:focus,
-    summary:focus {
-      outline: 3px solid var(--amber);
-      outline-offset: 2px;
-    }
-
-    /* Skip link: off-screen until focused via keyboard */
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background-color: var(--amber);
-      color: #111214;
-      font-family: var(--font-mono);
-      font-weight: bold;
-      padding: 10px 14px;
-      z-index: 1000;
-      text-decoration: underline;
-    }
-
-    .skip-link:focus {
-      left: 16px;
-      top: 16px;
-    }
-
-    /* Screen-reader-only helper for live announcements */
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* Links: always underlined so color isn't the only cue */
-    a {
-      color: var(--amber);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    a:hover {
-      color: var(--amber-hover);
-      background-color: #2a2417;
-    }
-
-    /* Headings in plain monospace */
-    h1, h2, h3 {
-      font-family: var(--font-mono);
-      color: var(--amber);
-      margin-top: 0;
-      line-height: 1.3;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: 1.25rem;
-      border-bottom: 1px dashed var(--border-line);
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-    }
-
-    h3 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    p {
-      margin-top: 0;
-      margin-bottom: 12px;
-    }
-
-    /* Plain matte content boxes */
-    .box {
-      background-color: var(--bg-box);
-      border: 1px solid var(--border-line);
-      padding: 18px;
-      margin-bottom: 22px;
-    }
-
-    /* ASCII-style plain text header rule */
-    .ascii-rule {
-      font-family: var(--font-mono);
-      color: var(--border-line);
-      font-size: 0.9rem;
-      overflow: hidden;
-      white-space: nowrap;
-      margin: 0 0 10px 0;
-      user-select: none;
-    }
-
-    /* Navigation lists */
-    .jump-nav {
-      margin-bottom: 18px;
-      font-size: 0.95rem;
-      color: var(--text-meta);
-    }
-
-    .jump-nav a {
-      display: inline-block;
-      margin: 2px 4px;
-    }
-
-    .action-links {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border-line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      color: var(--amber);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      cursor: pointer;
-    }
-
-    .link-btn:hover {
-      color: var(--amber-hover);
-      background-color: #2a2417;
-    }
-
-    .sep {
-      color: var(--text-meta);
-      user-select: none;
-    }
-
-    /* Plain buttons */
-    .btn {
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: bold;
-      color: #141517;
-      background-color: var(--amber);
-      border: 1px solid var(--amber);
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background-color: var(--amber-hover);
-      border-color: var(--amber-hover);
-    }
-
-    .btn-remove {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--danger-text);
-      background-color: transparent;
-      border: 1px solid var(--danger-border);
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-
-    .btn-remove:hover {
-      background-color: #3a1f1d;
-      color: #ffffff;
-    }
-
-    /* Plain text details/summary toggles */
-    details {
-      background-color: var(--bg-field);
-      border: 1px solid var(--border-line);
-      padding: 12px 14px;
-      margin-bottom: 16px;
-    }
-
-    summary {
-      font-family: var(--font-mono);
-      font-weight: bold;
-      color: var(--amber);
-      cursor: pointer;
-      padding: 2px 0;
-    }
-
-    details[open] summary {
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border-line);
-    }
-
-    /* Forms with explicit labels and clear spacing */
-    .field {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-weight: bold;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .hint {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--text-meta);
-      margin-bottom: 5px;
-    }
-
-    input[type="text"],
-    input[type="file"],
-    select,
-    textarea {
-      width: 100%;
-      font-family: var(--font-body);
-      font-size: 1rem;
-      color: var(--text-main);
-      background-color: var(--bg-box);
-      border: 1px solid var(--border-line);
-      padding: 8px 10px;
-    }
-
-    textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    /* Lists & Post Entries */
-    .plain-list {
-      list-style: none;
+    html, body {
       margin: 0;
       padding: 0;
-    }
-
-    .entry {
-      border-top: 1px dashed var(--border-line);
-      padding: 14px 0;
-    }
-
-    .entry:first-child {
-      border-top: none;
-      padding-top: 4px;
-    }
-
-    .entry-meta {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      color: var(--text-meta);
-      margin-bottom: 6px;
-    }
-
-    .entry-meta strong {
-      color: var(--amber);
-    }
-
-    .entry-footer {
-      margin-top: 8px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    /* Community media figures */
-    figure.media-frame {
-      margin: 10px 0;
-      padding: 10px;
-      background-color: var(--bg-field);
-      border: 1px solid var(--border-line);
-    }
-
-    figure.media-frame img,
-    figure.media-frame video {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      border: 1px solid var(--border-line);
-    }
-
-    figure.media-frame figcaption {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: var(--text-meta);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
       line-height: 1.5;
     }
 
-    .station-facts {
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    header.masthead {
+      border-top: 3px solid var(--rule);
+      border-bottom: 3px solid var(--rule);
+      padding: 0.75rem 0;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
       margin: 0;
-      padding-left: 20px;
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
     }
 
-    .station-facts li {
-      margin-bottom: 4px;
+    .deck {
+      margin: 0.45rem 0 0;
+      font-size: 1rem;
+      color: var(--muted);
     }
 
-    .status-note {
-      font-size: 0.9rem;
-      color: var(--text-meta);
-      margin-top: 6px;
+    nav.rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--rule);
+      padding: 0.6rem 0;
+      margin-bottom: 1.5rem;
     }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border-line);
-      padding-top: 14px;
-      margin-top: 10px;
+    nav.rail a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.rail a:hover,
+    nav.rail a:focus {
+      border-bottom-color: var(--ink);
+    }
+
+    section {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(23, 22, 20, 0.25);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.55rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      padding: 0.85rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 0.4rem 1.25rem;
+      padding: 0;
+    }
+
+    li + li {
+      margin-top: 0.3rem;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .note {
       font-size: 0.92rem;
-      color: var(--text-meta);
+      color: var(--muted);
     }
 
-    @media (max-width: 600px) {
+    footer {
+      border-top: 2px solid var(--rule);
+      padding-top: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media print {
       body {
-        padding: 10px;
+        background: #fff;
       }
-      .box {
-        padding: 14px;
-      }
-      .sep {
-        display: none;
+      .card {
+        background: #fff;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Skip link for keyboard and screen reader users -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Live region for screen reader status announcements -->
-  <div id="sr-announcements" class="sr-only" role="status" aria-live="polite"></div>
-
-  <div class="page-wrap">
-
-    <!-- Accessible jump navigation -->
-    <nav class="jump-nav" aria-label="Page sections">
-      <strong>Jump to:</strong>
-      <a href="#station-info">Station Info</a> |
-      <a href="#local-bulletins">Local Bulletins</a> |
-      <a href="#community-wall">Photo &amp; Video Wall</a> |
-      <a href="#guestbook">Leave a Note</a>
-    </nav>
-
-    <!-- =================================================================
-         1. HEADER & PLAIN NAVIGATION
-         ================================================================= -->
-    <header class="box" id="station-info">
-      <p class="ascii-rule" aria-hidden="true">==================================================================</p>
-      <h1>KO4WSG — Asheville, NC (EM85)</h1>
-      <p class="ascii-rule" aria-hidden="true">------------------------------------------------------------------</p>
-
-      <p>
-        Welcome to KO4WSG. I'm Richard in Asheville, NC (Grid EM85). This is just a plain,
-        lightweight page for local hams, trail folks, and neighbors to leave messages, swap
-        bulletins, and share small photos or short clips. No accounts, no tracking, no ads—and
-        built to work cleanly with screen readers.
-      </p>
-
-      <ul class="station-facts">
-        <li><strong>Operator:</strong> Richard Zerbe (Technician Class, DMR ID 3230515)</li>
-        <li><strong>Frequencies monitored:</strong> 146.520 MHz FM simplex, Mt. Mitchell 145.190 MHz repeater</li>
-        <li><strong>Off-grid mesh:</strong> Public Meshtastic / MeshCore LongFast nodes when out portable</li>
-      </ul>
-
-      <div class="action-links">
-        <a href="mailto:qsl@ko4wsg.com?subject=KO4WSG%20QSL%20or%20Hello">[ Email QSL ]</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <a href="https://www.qrz.com/db/KO4WSG" target="_blank" rel="noopener noreferrer">[ QRZ: KO4WSG ]</a>
-        <span class="sep" aria-hidden="true">|</span>
-        <button type="button" class="link-btn" id="saveBulletinsBtn">[ Save Bulletins (.txt) ]</button>
-        <span class="sep" aria-hidden="true">|</span>
-        <button type="button" class="link-btn" id="downloadPageBtn">[ Download This Page (.html) ]</button>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="meta-bar">
+        <span>KO4WSG Broadsheet</span>
+        <span>Asheville &amp; WNC</span>
+        <span>Zero Tracking · Low Data</span>
       </div>
+      <h1>ko4wsg.com</h1>
+      <p class="deck">Community hub, local repeater notes, emergency check-in log, field dispatches, and serialized notes.</p>
     </header>
 
-    <main id="main-content">
+    <nav class="rail" aria-label="Sections">
+      <a href="#repeaters">Repeaters</a>
+      <a href="#checkins">Check-Ins</a>
+      <a href="#mesh">Mesh Notes</a>
+      <a href="#dispatches">Field Dispatches</a>
+      <a href="#postcards">Postcards</a>
+      <a href="#fiction">Serialized Fiction</a>
+    </nav>
 
-      <!-- =================================================================
-           2. LOCAL BULLETINS & NETS
-           ================================================================= -->
-      <section class="box" id="local-bulletins" aria-labelledby="bulletins-heading">
-        <h2 id="bulletins-heading">Local Bulletins &amp; Nets</h2>
+    <main>
+      <section id="repeaters">
+        <h2>Local Amateur Radio Directory</h2>
+        <p class="note">Verify current coordination and net schedules on-air before transmitting.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>zerbatec repeater</h3>
+            <p class="mono">Local VHF/UHF listing · lowercase directory entry</p>
+            <p>Community voice and check-in reference for Asheville / Western North Carolina operators.</p>
+          </article>
+          <article class="card">
+            <h3>Regional Nets &amp; EmComm</h3>
+            <p>Coordinate simplex and regional nets via published club bulletins; keep emergency traffic concise and verified.</p>
+          </article>
+        </div>
+      </section>
 
-        <details id="bulletin-details">
-          <summary>Post a Local Bulletin or Net Notice</summary>
-          <form id="bulletin-form">
-            <div class="field">
-              <label for="bul-author">Your Name or Callsign</label>
-              <input type="text" id="bul-author" name="author" required maxlength="50">
-            </div>
-
-            <div class="field">
-              <label for="bul-category">Category</label>
-              <select id="bul-category" name="category">
-                <option value="Net">Net</option>
-                <option value="Repeater">Repeater</option>
-                <option value="Swap">Swap</option>
-                <option value="General" selected>General</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="bul-text">Notice Text</label>
-              <span class="hint" id="bul-text-hint">Keep it plain and clear—times, frequencies, or trail notes.</span>
-              <textarea id="bul-text" name="text" aria-describedby="bul-text-hint" required maxlength="500"></textarea>
-            </div>
-
-            <button type="submit" class="btn">Post Bulletin</button>
-          </form>
-        </details>
-
-        <ul id="bulletin-list" class="plain-list">
-          <!-- Populated by JavaScript -->
+      <section id="checkins">
+        <h2>Emergency &amp; Welfare Check-In Log</h2>
+        <p>Use this block for static or printable status snapshots during outages or severe weather.</p>
+        <ul>
+          <li><span class="mono">[UTC / Local]</span> Net control / station status — <em>no active alerts posted</em>.</li>
+          <li><span class="mono">[Protocol]</span> Name, location/grid, welfare status, traffic summary.</li>
         </ul>
       </section>
 
-      <!-- =================================================================
-           3. COMMUNITY PHOTO, SHORT VIDEO & NOTE WALL
-           ================================================================= -->
-      <section class="box" id="community-wall" aria-labelledby="wall-heading">
-        <h2 id="wall-heading">Community Board &amp; Uploads (Photo &amp; Video Wall)</h2>
-        <p>
-          Share a small photo, a short video clip, or a quick update from the shack or trail.
-          Please include a plain description so blind and low-vision visitors can enjoy what you post.
-        </p>
-
-        <details id="wall-details">
-          <summary>Share a Small Photo, Short Video, or Quick Note</summary>
-          <form id="wall-form">
-            <div class="field">
-              <label for="wall-author">Your Name or Callsign</label>
-              <input type="text" id="wall-author" name="author" required maxlength="50">
-            </div>
-
-            <div class="field">
-              <label for="wall-title">Short Title</label>
-              <input type="text" id="wall-title" name="title" required maxlength="80">
-            </div>
-
-            <div class="field">
-              <label for="wall-file">Pick a Photo or Short Video (optional)</label>
-              <span class="hint" id="wall-file-hint">Best under 2–3 MB for demo preview; on the live site we hook this to free storage.</span>
-              <input type="file" id="wall-file" name="file" accept="image/*,video/*" aria-describedby="wall-file-hint">
-            </div>
-
-            <div class="field">
-              <label for="wall-alt">Describe this photo or video for blind/low-vision visitors</label>
-              <span class="hint" id="wall-alt-hint">Required if you upload a photo. For short videos, add a quick summary or transcript of what is seen or heard.</span>
-              <input type="text" id="wall-alt" name="alt" aria-describedby="wall-alt-hint" maxlength="260">
-            </div>
-
-            <div class="field">
-              <label for="wall-message">Message / Story</label>
-              <textarea id="wall-message" name="message" required maxlength="700"></textarea>
-            </div>
-
-            <button type="submit" class="btn">Post to Community Wall</button>
-          </form>
-        </details>
-
-        <div id="wall-list">
-          <!-- Populated by JavaScript -->
+      <section id="mesh">
+        <h2>Off-Grid Mesh &amp; Packet Notes</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>MeshAVL &amp; NC Mesh</h3>
+            <p>Regional LoRa telemetry and short-message experiments. Keep beacon intervals respectful of channel airtime.</p>
+          </article>
+          <article class="card">
+            <h3>AREDN &amp; Offline Mirrors</h3>
+            <p>Notes for local microwave links, Kiwix reference bundles, and single-column print manuals.</p>
+          </article>
         </div>
       </section>
 
-      <!-- =================================================================
-           4. OPEN GUESTBOOK & QSO LOG
-           ================================================================= -->
-      <section class="box" id="guestbook" aria-labelledby="guestbook-heading">
-        <h2 id="guestbook-heading">Leave a Note (Guestbook &amp; QSO Log)</h2>
-        <p>
-          Heard me on the air, stopped by from the neighborhood, or want to drop a local tip?
-          Leave a short note below.
-        </p>
-
-        <form id="guestbook-form" style="margin-bottom: 18px;">
-          <div class="field">
-            <label for="gb-name">Callsign or First Name</label>
-            <input type="text" id="gb-name" name="name" required maxlength="50">
-          </div>
-
-          <div class="field">
-            <label for="gb-freq">Frequency / Mode (optional)</label>
-            <input type="text" id="gb-freq" name="freq" maxlength="50">
-          </div>
-
-          <div class="field">
-            <label for="gb-note">Short Note / Signal Report</label>
-            <textarea id="gb-note" name="note" required maxlength="500"></textarea>
-          </div>
-
-          <button type="submit" class="btn">Post Note</button>
-        </form>
-
-        <div id="guestbook-list">
-          <!-- Populated by JavaScript -->
-        </div>
+      <section id="dispatches">
+        <h2>Field Dispatches &amp; Meetups</h2>
+        <p>Trail conditions, seasonal closures, and informal operator meetups across the Blue Ridge and Great Smoky Mountains.</p>
+        <ol>
+          <li><strong>Trail &amp; Weather:</strong> Check current park advisories and UV exposure before departing.</li>
+          <li><strong>Meetups:</strong> Post date, location, and frequency/channel in community announcements.</li>
+        </ol>
       </section>
 
+      <section id="postcards">
+        <h2>Postcard Messaging &amp; Archives</h2>
+        <p>Short notes, historical ephemera highlights (1916 flood, 1930 banking history, regional cartography), and low-bandwidth correspondence.</p>
+      </section>
+
+      <section id="fiction">
+        <h2>Serialized Fiction — Dispatch No. 01</h2>
+        <p>When the fiber trunks went quiet above the French Broad, the people who kept showing up weren't the ones with the loudest signals—they were the ones who wrote down the time, the bearing, and who was still accounted for.</p>
+      </section>
     </main>
 
-    <!-- =================================================================
-         5. FOOTER
-         ================================================================= -->
     <footer>
-      <p>
-        Made by Richard (KO4WSG). Everything on this demo saves inside your own browser until hooked up to a live host. To put it online for free, click 'Download This Page' above and upload it to Neocities or Cloudflare Pages.
-      </p>
-      <p class="status-note">
-        Note for going live: When moving to a real domain (like ko4wsg.com), you can embed a free guestbook service such as Atabook or meadow.cafe for public messages, and connect a free form or file-upload backend so neighbors can share small photos and clips across devices.
-      </p>
+      <p>ko4wsg.com · Static HTML/CSS edition · Built for fast loads and offline archival.</p>
     </footer>
-
   </div>
-
-  <script>
-    (function () {
-      "use strict";
-
-      /* Inline SVG for sample Blue Ridge sunset (no external image needed) */
-      var SAMPLE_SUNSET_SVG =
-        "data:image/svg+xml;charset=utf-8," +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">' +
-            '<rect width="640" height="240" fill="#1b1c20"/>' +
-            '<rect y="110" width="640" height="130" fill="#2c241b"/>' +
-            '<circle cx="460" cy="128" r="38" fill="#ffb000" opacity="0.85"/>' +
-            '<path d="M0 175 L95 128 L185 152 L290 105 L380 148 L475 112 L565 142 L640 120 L640 240 L0 240 Z" fill="#23262b"/>' +
-            '<path d="M0 202 L120 165 L240 192 L355 150 L485 188 L590 162 L640 178 L640 240 L0 240 Z" fill="#141517"/>' +
-          '</svg>'
-        );
-
-      var KEYS = {
-        bulletins: "ko4wsg_acc_bulletins_v1",
-        wall: "ko4wsg_acc_wall_v1",
-        guestbook: "ko4wsg_acc_guestbook_v1"
-      };
-
-      var DEFAULT_BULLETINS = [
-        {
-          id: "bul-1",
-          date: "2026-12-26",
-          author: "KO4WSG",
-          category: "General",
-          text: "Monitoring 146.520 MHz FM simplex most evenings after 6 PM EST when I'm around the shack."
-        },
-        {
-          id: "bul-2",
-          date: "2026-12-24",
-          author: "KO4WSG",
-          category: "Repeater",
-          text: "Mt. Mitchell 145.190 MHz repeater has been coming in clear from East Asheville this week. Good option if you want to check in on the drive."
-        },
-        {
-          id: "bul-3",
-          date: "2026-12-21",
-          author: "N4AVL (Neighbor)",
-          category: "Net",
-          text: "Reminder: casual WNC trail and weather chat on simplex after the local Sunday evening net. Everyone is welcome to listen or check in."
-        }
-      ];
-
-      var DEFAULT_WALL = [
-        {
-          id: "wall-1",
-          date: "2026-12-25",
-          author: "KO4WSG",
-          title: "Sunset from the overlook after a 2m simplex test",
-          mediaType: "image",
-          mediaSrc: SAMPLE_SUNSET_SVG,
-          altText: "A calm amber sunset setting behind two layered silhouettes of the Blue Ridge mountain ridge line under a quiet dark evening sky.",
-          message: "Had a few minutes before dark after running a quick 2-meter simplex check with a couple folks across the valley. Cold breeze, clear sky, and batteries held up fine."
-        },
-        {
-          id: "wall-2",
-          date: "2026-12-22",
-          author: "KO4WSG",
-          title: "Pocket kit check — Baofeng DM-32UV & Heltec node",
-          mediaType: "none",
-          mediaSrc: "",
-          altText: "",
-          message: "Packed the small pouch for winter walks: Baofeng DM-32UV (DMR 3230515) and a Heltec LoRa node on LongFast. Reminder to keep spare batteries in an inside coat pocket when temperatures dip below freezing—cold drains them fast."
-        }
-      ];
-
-      var DEFAULT_GUESTBOOK = [
-        {
-          id: "gb-1",
-          date: "2026-12-26",
-          name: "W4BNC (Mark)",
-          freq: "145.190 MHz Mt. Mitchell",
-          note: "Copied you fine on Mt. Mitchell earlier this afternoon. Good solid audio from here in Buncombe County. 73!"
-        },
-        {
-          id: "gb-2",
-          date: "2026-12-23",
-          name: "Brenda (down the road)",
-          freq: "",
-          note: "Thank you for making a plain page that actually reads cleanly with NVDA. No blinking boxes or confusing pop-ups. Really appreciate it!"
-        }
-      ];
-
-      function announce(msg) {
-        var region = document.getElementById("sr-announcements");
-        region.textContent = "";
-        setTimeout(function () {
-          region.textContent = msg;
-        }, 50);
-      }
-
-      function todayStamp() {
-        var d = new Date();
-        var m = String(d.getMonth() + 1).padStart(2, "0");
-        var day = String(d.getDate()).padStart(2, "0");
-        return d.getFullYear() + "-" + m + "-" + day;
-      }
-
-      function loadItems(key, fallback) {
-        try {
-          var raw = localStorage.getItem(key);
-          if (!raw) return fallback.slice();
-          var parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : fallback.slice();
-        } catch (err) {
-          return fallback.slice();
-        }
-      }
-
-      function saveItems(key, items) {
-        try {
-          localStorage.setItem(key, JSON.stringify(items));
-          return true;
-        } catch (err) {
-          announce("Warning: browser storage is full. Your new item is shown for this session only.");
-          return false;
-        }
-      }
-
-      var bulletins = loadItems(KEYS.bulletins, DEFAULT_BULLETINS);
-      var wallItems = loadItems(KEYS.wall, DEFAULT_WALL);
-      var guestbook = loadItems(KEYS.guestbook, DEFAULT_GUESTBOOK);
-
-      /* ---------- Render Local Bulletins ---------- */
-      var bulletinList = document.getElementById("bulletin-list");
-
-      function renderBulletins() {
-        bulletinList.innerHTML = "";
-        if (bulletins.length === 0) {
-          var emptyLi = document.createElement("li");
-          emptyLi.className = "entry";
-          emptyLi.textContent = "No bulletins posted right now.";
-          bulletinList.appendChild(emptyLi);
-          return;
-        }
-
-        bulletins.forEach(function (item) {
-          var li = document.createElement("li");
-          li.className = "entry";
-
-          var meta = document.createElement("div");
-          meta.className = "entry-meta";
-          var strong = document.createElement("strong");
-          strong.textContent = "[" + item.date + "] " + item.category;
-          meta.appendChild(strong);
-          meta.appendChild(document.createTextNode(" — posted by " + item.author));
-
-          var p = document.createElement("p");
-          p.style.marginBottom = "0";
-          p.textContent = item.text;
-
-          var footer = document.createElement("div");
-          footer.className = "entry-footer";
-          var rmBtn = document.createElement("button");
-          rmBtn.type = "button";
-          rmBtn.className = "btn-remove";
-          rmBtn.textContent = "Remove";
-          rmBtn.setAttribute("aria-label", "Remove bulletin by " + item.author + " from " + item.date);
-          rmBtn.addEventListener("click", function () {
-            if (window.confirm("Remove this bulletin from " + item.author + "?")) {
-              bulletins = bulletins.filter(function (b) { return b.id !== item.id; });
-              saveItems(KEYS.bulletins, bulletins);
-              renderBulletins();
-              announce("Removed bulletin from " + item.author + ".");
-            }
-          });
-          footer.appendChild(rmBtn);
-
-          li.appendChild(meta);
-          li.appendChild(p);
-          li.appendChild(footer);
-          bulletinList.appendChild(li);
-        });
-      }
-
-      document.getElementById("bulletin-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var author = document.getElementById("bul-author").value.trim();
-        var category = document.getElementById("bul-category").value;
-        var text = document.getElementById("bul-text").value.trim();
-        if (!author || !text) return;
-
-        bulletins.unshift({
-          id: "bul-" + Date.now(),
-          date: todayStamp(),
-          author: author,
-          category: category,
-          text: text
-        });
-
-        saveItems(KEYS.bulletins, bulletins);
-        renderBulletins();
-        e.target.reset();
-        document.getElementById("bulletin-details").open = false;
-        announce("Posted new " + category + " bulletin from " + author + ".");
-      });
-
-      /* ---------- Render Community Wall ---------- */
-      var wallList = document.getElementById("wall-list");
-
-      function renderWall() {
-        wallList.innerHTML = "";
-        if (wallItems.length === 0) {
-          var emptyP = document.createElement("p");
-          emptyP.textContent = "Nothing on the community wall yet.";
-          wallList.appendChild(emptyP);
-          return;
-        }
-
-        wallItems.forEach(function (item) {
-          var article = document.createElement("article");
-          article.className = "entry";
-
-          var h3 = document.createElement("h3");
-          h3.textContent = item.title;
-
-          var meta = document.createElement("div");
-          meta.className = "entry-meta";
-          var strong = document.createElement("strong");
-          strong.textContent = "[" + item.date + "]";
-          meta.appendChild(strong);
-          meta.appendChild(document.createTextNode(" Shared by " + item.author));
-
-          article.appendChild(h3);
-          article.appendChild(meta);
-
-          if (item.mediaType === "image" && item.mediaSrc) {
-            var figImg = document.createElement("figure");
-            figImg.className = "media-frame";
-            var img = document.createElement("img");
-            img.src = item.mediaSrc;
-            img.alt = item.altText || item.title;
-            var capImg = document.createElement("figcaption");
-            capImg.textContent = "Description: " + (item.altText || "No description provided.");
-            figImg.appendChild(img);
-            figImg.appendChild(capImg);
-            article.appendChild(figImg);
-          } else if (item.mediaType === "video" && item.mediaSrc) {
-            var figVid = document.createElement("figure");
-            figVid.className = "media-frame";
-            var video = document.createElement("video");
-            video.controls = true;
-            video.preload = "metadata";
-            video.src = item.mediaSrc;
-            var capVid = document.createElement("figcaption");
-            capVid.textContent = "Video description / transcript: " + (item.altText || "No description provided.");
-            figVid.appendChild(video);
-            figVid.appendChild(capVid);
-            article.appendChild(figVid);
-          }
-
-          var bodyP = document.createElement("p");
-          bodyP.style.marginBottom = "0";
-          bodyP.textContent = item.message;
-          article.appendChild(bodyP);
-
-          var footer = document.createElement("div");
-          footer.className = "entry-footer";
-          var rmBtn = document.createElement("button");
-          rmBtn.type = "button";
-          rmBtn.className = "btn-remove";
-          rmBtn.textContent = "Remove";
-          rmBtn.setAttribute("aria-label", "Remove community post " + item.title + " by " + item.author);
-          rmBtn.addEventListener("click", function () {
-            if (window.confirm("Remove '" + item.title + "' from the community wall?")) {
-              wallItems = wallItems.filter(function (w) { return w.id !== item.id; });
-              saveItems(KEYS.wall, wallItems);
-              renderWall();
-              announce("Removed community post " + item.title + " by " + item.author + ".");
-            }
-          });
-          footer.appendChild(rmBtn);
-          article.appendChild(footer);
-
-          wallList.appendChild(article);
-        });
-      }
-
-      document.getElementById("wall-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var author = document.getElementById("wall-author").value.trim();
-        var title = document.getElementById("wall-title").value.trim();
-        var altText = document.getElementById("wall-alt").value.trim();
-        var message = document.getElementById("wall-message").value.trim();
-        var fileInput = document.getElementById("wall-file");
-        var file = fileInput.files && fileInput.files[0];
-
-        if (!author || !title || !message) return;
-
-        function finalizePost(mediaType, mediaSrc) {
-          wallItems.unshift({
-            id: "wall-" + Date.now(),
-            date: todayStamp(),
-            author: author,
-            title: title,
-            mediaType: mediaType,
-            mediaSrc: mediaSrc,
-            altText: altText,
-            message: message
-          });
-          saveItems(KEYS.wall, wallItems);
-          renderWall();
-          e.target.reset();
-          document.getElementById("wall-details").open = false;
-          announce("Posted " + title + " from " + author + " to the community wall.");
-        }
-
-        if (!file) {
-          finalizePost("none", "");
-          return;
-        }
-
-        var isImage = file.type.indexOf("image/") === 0;
-        var isVideo = file.type.indexOf("video/") === 0;
-
-        if (isImage && !altText) {
-          announce("Please add a short description for blind or low-vision visitors before posting this photo.");
-          document.getElementById("wall-alt").focus();
-          return;
-        }
-
-        var reader = new FileReader();
-        reader.onload = function (ev) {
-          finalizePost(isVideo ? "video" : "image", ev.target.result);
-        };
-        reader.onerror = function () {
-          announce("Could not read that file. Please try a smaller photo or short video.");
-        };
-        reader.readAsDataURL(file);
-      });
-
-      /* ---------- Render Open Guestbook ---------- */
-      var guestbookList = document.getElementById("guestbook-list");
-
-      function renderGuestbook() {
-        guestbookList.innerHTML = "";
-        if (guestbook.length === 0) {
-          var emptyP = document.createElement("p");
-          emptyP.textContent = "No notes left yet.";
-          guestbookList.appendChild(emptyP);
-          return;
-        }
-
-        guestbook.forEach(function (entry) {
-          var article = document.createElement("article");
-          article.className = "entry";
-
-          var meta = document.createElement("div");
-          meta.className = "entry-meta";
-          var strong = document.createElement("strong");
-          strong.textContent = "[" + entry.date + "] " + entry.name;
-          meta.appendChild(strong);
-          if (entry.freq) {
-            meta.appendChild(document.createTextNode(" — " + entry.freq));
-          }
-
-          var p = document.createElement("p");
-          p.style.marginBottom = "0";
-          p.textContent = entry.note;
-
-          var footer = document.createElement("div");
-          footer.className = "entry-footer";
-          var delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-remove";
-          delBtn.textContent = "Delete";
-          delBtn.setAttribute("aria-label", "Delete guestbook note from " + entry.name);
-          delBtn.addEventListener("click", function () {
-            if (window.confirm("Delete this note from " + entry.name + "?")) {
-              guestbook = guestbook.filter(function (g) { return g.id !== entry.id; });
-              saveItems(KEYS.guestbook, guestbook);
-              renderGuestbook();
-              announce("Deleted note from " + entry.name + ".");
-            }
-          });
-          footer.appendChild(delBtn);
-
-          article.appendChild(meta);
-          article.appendChild(p);
-          article.appendChild(footer);
-          guestbookList.appendChild(article);
-        });
-      }
-
-      document.getElementById("guestbook-form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = document.getElementById("gb-name").value.trim();
-        var freq = document.getElementById("gb-freq").value.trim();
-        var note = document.getElementById("gb-note").value.trim();
-        if (!name || !note) return;
-
-        guestbook.unshift({
-          id: "gb-" + Date.now(),
-          date: todayStamp(),
-          name: name,
-          freq: freq,
-          note: note
-        });
-
-        saveItems(KEYS.guestbook, guestbook);
-        renderGuestbook();
-        e.target.reset();
-        announce("Posted new message from " + name + " to the guestbook.");
-      });
-
-      /* ---------- Save Bulletins (.txt) & Download Page (.html) ---------- */
-      function downloadFile(filename, content, type) {
-        var blob = new Blob([content], { type: type });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () {
-          URL.revokeObjectURL(url);
-        }, 1000);
-      }
-
-      document.getElementById("saveBulletinsBtn").addEventListener("click", function () {
-        var lines = [
-          "KO4WSG — Asheville, NC (EM85)",
-          "Local Bulletins & Nets",
-          "----------------------------------------",
-          ""
-        ];
-        bulletins.forEach(function (b) {
-          lines.push("[" + b.date + "] " + b.category + " — " + b.author);
-          lines.push(b.text);
-          lines.push("");
-        });
-        downloadFile("ko4wsg-bulletins.txt", lines.join("\n"), "text/plain;charset=utf-8");
-        announce("Downloaded ko4wsg-bulletins.txt.");
-      });
-
-      document.getElementById("downloadPageBtn").addEventListener("click", function () {
-        var fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-        downloadFile("ko4wsg-index.html", fullHtml, "text/html;charset=utf-8");
-        announce("Downloaded ko4wsg-index.html.");
-      });
-
-      /* Initial render */
-      renderBulletins();
-      renderWall();
-      renderGuestbook();
-    })();
-  </script>
 </body>
 </html>
