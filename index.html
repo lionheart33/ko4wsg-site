@@ -1,14 +1,111 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ko4wsg.com — v10</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ko4wsg.com — Asheville Broadsheet</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --ink: #181816;
+      --muted: #55534d;
+      --rule: #181816;
+      --hair: #c9c4b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.25rem 1rem 3rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 44rem; margin: 0 auto; }
+    header {
+      border-bottom: 3px solid var(--rule);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .kicker {
+      margin-top: 0.35rem;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    section {
+      border-top: 1px solid var(--hair);
+      padding: 1rem 0;
+    }
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    details {
+      margin: 0.5rem 0;
+      border-left: 2px solid var(--rule);
+      padding-left: 0.75rem;
+    }
+    summary { cursor: pointer; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.25rem; }
+    footer {
+      margin-top: 2rem;
+      border-top: 2px solid var(--rule);
+      padding-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>KO4WSG Broadsheet (v10)</h1>
-    <p>Local repeater reference: zerbatec repeater.</p>
-  </main>
+  <div class="wrap">
+    <header>
+      <h1>ko4wsg.com</h1>
+      <div class="kicker">Asheville, NC &middot; Low-data, zero-tracking community broadsheet</div>
+    </header>
+    <main>
+      <section id="check-ins">
+        <h2>Check-Ins</h2>
+        <details open>
+          <summary>Asheville &amp; WNC Net Log</summary>
+          <div class="meta">Updated 2026-12-28</div>
+          <p>Local check-in log and field updates for Asheville and Western North Carolina.</p>
+        </details>
+      </section>
+      <section id="repeater">
+        <h2>Repeater</h2>
+        <details open>
+          <summary>zerbatec repeater</summary>
+          <div class="meta">Local directory entry</div>
+          <p>Community listing for the zerbatec repeater.</p>
+        </details>
+      </section>
+      <section id="postcards">
+        <h2>Postcards</h2>
+        <details>
+          <summary>Mountain &amp; Highway Notes</summary>
+          <div class="meta">Field dispatch</div>
+          <p>Short notes and postcards from the road and the Blue Ridge.</p>
+        </details>
+      </section>
+      <section id="dispatches">
+        <h2>Dispatches</h2>
+        <details>
+          <summary>Serialized Notes &amp; Offline Links</summary>
+          <div class="meta">Broadsheet archive</div>
+          <p>Serialized stories, historical notes, and single-scroll PDFs.</p>
+        </details>
+      </section>
+    </main>
+    <footer>No cookies. No analytics. No tracking.</footer>
+  </div>
 </body>
 </html>
