@@ -3,178 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KO4WSG // Cozy House Broadsheet</title>
+  <title>KO4WSG // Cozy House</title>
   <style>
     :root {
-      --bg: #15110c;
-      --panel: #1f1912;
-      --panel-2: #292118;
-      --ink: #f5d896;
-      --muted: #b99c63;
-      --accent: #ff9f1c;
-      --border: #5f4b2e;
-      --alert: #ff595e;
-      --scale: 1;
-      --scan: rgba(255, 198, 92, 0.035);
+      --bg: #efe5d3; --card: #fbf6ec; --card-2: #e7d9be;
+      --ink: #241d15; --muted: #685947; --accent: #9c4a1a;
+      --line: #cbb897; --alert: #9e2a2b; --scale: 1; --radius: 10px;
     }
-    [data-theme="phosphor"] {
-      --bg: #07130d;
-      --panel: #0d1f16;
-      --panel-2: #142d20;
-      --ink: #7cffb2;
-      --muted: #45aa72;
-      --accent: #2ee59d;
-      --border: #20603e;
-      --alert: #ff7b7b;
-      --scan: rgba(124, 255, 178, 0.035);
+    [data-skin="amber"] {
+      --bg: #1c150f; --card: #281f17; --card-2: #35291f;
+      --ink: #f6dcb0; --muted: #b99968; --accent: #e08b2b; --line: #5b452e; --alert: #ff6b6b;
     }
-    [data-theme="paper"] {
-      --bg: #efe8d8;
-      --panel: #fbf7ef;
-      --panel-2: #e6ddc9;
-      --ink: #1e1c18;
-      --muted: #5a5347;
-      --accent: #8c2d19;
-      --border: #b8ad96;
-      --alert: #a61c1c;
-      --scan: transparent;
+    [data-skin="phosphor"] {
+      --bg: #0c1913; --card: #13261d; --card-2: #1b3428;
+      --ink: #b9f5d0; --muted: #6ea887; --accent: #49d18d; --line: #295641; --alert: #ff7b7b;
     }
-    [data-theme="contrast"] {
-      --bg: #000000;
-      --panel: #0a0a0a;
-      --panel-2: #161616;
-      --ink: #ffffff;
-      --muted: #ffe066;
-      --accent: #00f5d4;
-      --border: #ffffff;
-      --alert: #ff4d6d;
-      --scan: transparent;
+    [data-skin="contrast"] {
+      --bg: #000; --card: #0c0c0c; --card-2: #191919;
+      --ink: #fff; --muted: #ffe680; --accent: #00f5d4; --line: #fff; --alert: #ff4d6d;
     }
-
     * { box-sizing: border-box; }
     html { font-size: calc(16px * var(--scale)); }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Courier New", ui-monospace, Menlo, Monaco, monospace;
-      line-height: 1.55;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0,
-        transparent 3px,
-        var(--scan) 3px,
-        var(--scan) 4px
-      );
+      margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
+      font-family: Georgia, "Palatino Linotype", serif;
     }
-    a { color: var(--accent); }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0.9rem; }
-
-    header.bar {
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; }
+    .top {
       position: sticky; top: 0; z-index: 30;
-      background: var(--panel); border-bottom: 2px solid var(--border);
-      padding: 0.55rem 0.9rem;
-      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between;
+      display: flex; gap: 0.45rem; align-items: center; justify-content: space-between;
+      padding: 0.5rem 0.85rem; background: var(--card); border-bottom: 1px solid var(--line);
     }
-    .brand { font-weight: 700; letter-spacing: 0.08em; }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
-
-    button, input, select, textarea {
-      font: inherit; color: var(--ink); background: var(--panel-2);
-      border: 1px solid var(--border); border-radius: 2px; padding: 0.36rem 0.62rem;
+    .row-scroll { display: flex; gap: 0.35rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; align-items: center; }
+    .row-scroll::-webkit-scrollbar { display: none; }
+    button, input, textarea {
+      font: inherit; font-size: 0.85rem; color: var(--ink); background: var(--card-2);
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 0.36rem 0.65rem;
     }
-    button { cursor: pointer; min-height: 34px; }
-    button.active { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
-
-    nav.rooms {
-      display: flex; flex-wrap: wrap; gap: 0.35rem;
-      margin: 0.85rem 0 1rem; padding-bottom: 0.65rem; border-bottom: 1px dashed var(--border);
-    }
-
-    .postcard {
-      border: 2px solid var(--accent); background: var(--panel);
-      padding: 1rem 1.2rem; margin-top: 1.4rem; margin-bottom: 1rem;
-      box-shadow: 5px 5px 0 var(--border);
-    }
-    .postcard-top { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; color: var(--muted); }
-    .quote { font-size: 1.12rem; margin: 0.7rem 0; }
-    .meta-strip { display: flex; flex-wrap: wrap; gap: 0.85rem; font-size: 0.85rem; color: var(--muted); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.85rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; }
-    .card { background: var(--panel); border: 1px solid var(--border); padding: 0.95rem 1.05rem; margin-bottom: 0.85rem; }
-    .wip { border-style: dashed; }
-    .tag { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.1rem 0.4rem; border: 1px solid var(--accent); color: var(--accent); margin-bottom: 0.4rem; }
-
-    h1, h2, h3 { margin: 0 0 0.45rem; font-weight: 700; }
-    h1 { font-size: 1.25rem; }
-    h2 { font-size: 1.06rem; color: var(--accent); }
-    h3 { font-size: 0.96rem; }
+    button { cursor: pointer; flex: 0 0 auto; }
+    button.on { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0.9rem; }
+    .rooms { margin-bottom: 0.85rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.8rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.95rem 1.05rem; margin-bottom: 0.8rem; }
+    .nook { background: var(--card-2); border-radius: 8px; padding: 0.65rem 0.78rem; margin-top: 0.55rem; }
+    .nook-bright { border-left: 3px solid var(--accent); }
+    .wip { border-style: dashed; opacity: 0.9; }
+    .panel { display: none; } .panel.on { display: block; }
+    .drawer { display: none; margin-bottom: 0.85rem; } .drawer.on { display: block; }
+    .note-item { border-left: 2px solid var(--accent); padding-left: 0.6rem; margin: 0.4rem 0; font-size: 0.9rem; }
+    .postcard { margin-top: 1.25rem; border-left: 4px solid var(--accent); }
     .muted { color: var(--muted); font-size: 0.88rem; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 0.42rem 0.35rem; border-bottom: 1px solid var(--border); }
+    .reduced-motion * { transition: none !important; scroll-behavior: auto !important; }
+    .visit-badge {
+      position: fixed; right: 0.75rem; bottom: 0.75rem; z-index: 40;
+      background: var(--card); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 999px; padding: 0.35rem 0.7rem; font-size: 0.78rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+    footer { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.4rem 0.35rem; border-bottom: 1px solid var(--line); }
     th { color: var(--muted); }
-
-    ul.clean { list-style: none; padding: 0; margin: 0.3rem 0 0; }
-    ul.clean li { padding: 0.42rem 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
-    ul.clean li:last-child { border-bottom: none; }
-
-    .room { display: none; }
-    .room.active { display: block; }
-    .drawer { display: none; margin-bottom: 1rem; }
-    .drawer.open { display: block; }
-
-    .note-item { border-left: 2px solid var(--accent); padding-left: 0.65rem; margin: 0.45rem 0; font-size: 0.9rem; }
-    footer { margin-top: 1.2rem; padding-top: 0.85rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <header class="bar">
-    <div class="brand">KO4WSG // <span id="hdr-zip">28801</span> · EM85 AVL WNC</div>
-    <div class="controls">
-      <button type="button" data-theme="amber" class="active">Amber</button>
-      <button type="button" data-theme="phosphor">Green</button>
-      <button type="button" data-theme="paper">Paper</button>
-      <button type="button" data-theme="contrast">Hi-Con</button>
-      <button type="button" id="btn-scale-down" aria-label="Smaller text">A-</button>
-      <button type="button" id="btn-scale-up" aria-label="Larger text">A+</button>
-      <button type="button" id="btn-custom">Customize</button>
+  <header class="top">
+    <div class="row-scroll">
+      <strong id="hdr-call">KO4WSG</strong>
+      <span class="mono muted" id="hdr-meta">28801 · EM85</span>
+    </div>
+    <div class="row-scroll" aria-label="Theme and accessibility toggles">
+      <button id="t-skin" type="button">Skin: Warm 80s</button>
+      <button id="t-size" type="button">A: 100%</button>
+      <button id="t-a11y" type="button">A11y ▾</button>
+      <button id="t-edit" type="button">Edit</button>
     </div>
   </header>
 
   <div class="wrap">
-    <section id="custom-drawer" class="card drawer" aria-label="Customize site">
-      <h2>House Customizer (Local Device)</h2>
-      <div class="grid-2">
-        <label>Callsign / Handle<br /><input id="cfg-call" value="KO4WSG" /></label>
-        <label>ZIP / Grid<br /><input id="cfg-zip" value="28801" /></label>
-      </div>
-      <label style="display:block; margin-top:0.55rem;">Bottom Postcard Quote<br />
-        <input id="cfg-quote" style="width:100%;" value="Look for the helpers, keep your notes plain, and leave the porch light on for neighbors." />
-      </label>
-      <div style="margin-top:0.65rem; display:flex; gap:0.4rem;">
-        <button type="button" id="cfg-save" class="active">Save</button>
-        <button type="button" id="cfg-reset">Reset</button>
+    <section id="a11y-drawer" class="card drawer" aria-label="Accessibility controls">
+      <div class="row-scroll">
+        <button id="opt-font" type="button">Font: Serif</button>
+        <button id="opt-line" type="button">Spacing: Cozy</button>
+        <button id="opt-motion" type="button">Motion: Normal</button>
+        <button id="opt-quiet" type="button">Dim Extras: Off</button>
       </div>
     </section>
 
-    <nav class="rooms" aria-label="House rooms">
-      <button type="button" class="room-btn active" data-room="porch">Porch</button>
-      <button type="button" class="room-btn" data-room="writer">Writer's Corner</button>
-      <button type="button" class="room-btn" data-room="music">Music &amp; Art</button>
-      <button type="button" class="room-btn" data-room="library">Cozy Library</button>
-      <button type="button" class="room-btn" data-room="kitchen">Kitchen Table</button>
-      <button type="button" class="room-btn" data-room="radio">Radio Shack</button>
-      <button type="button" class="room-btn" data-room="swap">Swap &amp; Trails</button>
-      <button type="button" class="room-btn" data-room="wip">Under Construction</button>
-      <button type="button" class="room-btn" data-room="emergency">Emergency Sheet</button>
+    <section id="edit-drawer" class="card drawer" aria-label="Local customization">
+      <div class="grid">
+        <label>Callsign<br /><input id="cfg-call" value="KO4WSG" style="width:100%;" /></label>
+        <label>ZIP / Grid<br /><input id="cfg-zip" value="28801 · EM85" style="width:100%;" /></label>
+      </div>
+      <label style="display:block; margin-top:0.55rem;">Postcard Quote<br />
+        <input id="cfg-quote" style="width:100%;" value="Look for the helpers, keep your notes plain, and leave the porch light on for neighbors." />
+      </label>
+      <div style="margin-top:0.55rem; display:flex; gap:0.4rem;">
+        <button id="cfg-save" type="button" class="on">Save</button>
+        <button id="cfg-reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <nav class="rooms row-scroll" aria-label="House rooms">
+      <button class="room on" data-r="porch" type="button">Porch &amp; Mailbox</button>
+      <button class="room" data-r="library" type="button">Library</button>
+      <button class="room" data-r="kitchen" type="button">Kitchen Table</button>
+      <button class="room" data-r="fireside" type="button">Fireside</button>
+      <button class="room" data-r="music" type="button">Music &amp; Art</button>
+      <button class="room" data-r="shack" type="button">Radio Shack</button>
+      <button class="room" data-r="wings" type="button">Wings (WIP)</button>
+      <button class="room" data-r="bunker" type="button">Emergency Sheet</button>
     </nav>
 
-    <section id="room-porch" class="room active">
-      <div class="grid-2">
+    <section id="r-porch" class="panel on">
+      <div class="grid">
         <div class="card">
-          <h2>Front-Page Wire</h2>
+          <h2>Mailbox (The Post)</h2>
           <p class="muted">Offline-first community broadsheet. Zero tracking; verify net tones with club rosters.</p>
           <table>
             <tr><th>When</th><th>Basin / Note</th></tr>
@@ -188,243 +133,199 @@
           <h2>Porch Notebook</h2>
           <form id="note-form" style="display:flex; gap:0.35rem; margin-bottom:0.6rem;">
             <input id="note-input" placeholder="Leave a local note on this device..." style="flex:1;" />
-            <button type="submit" class="active">Save note</button>
+            <button type="submit" class="on">Save note</button>
           </form>
           <div id="note-list"></div>
         </div>
       </div>
-      <div class="grid-3">
-        <div class="card"><h3>Library &amp; Writer's Corner</h3><p class="muted">Serialized drafts, WNC history shelves, and single-scroll PDFs.</p><button type="button" data-jump="library">Step inside</button></div>
-        <div class="card"><h3>Music &amp; Art Studio</h3><p class="muted">@KO4WSG One X playlist, ATMG notes, and print prompts.</p><button type="button" data-jump="music">Step inside</button></div>
-        <div class="card"><h3>Kitchen Table</h3><p class="muted">Pantry swaps, canning logs, meetups, and trail notes.</p><button type="button" data-jump="kitchen">Step inside</button></div>
+      <div class="grid">
+        <div class="card">
+          <h3>Library &amp; Writer's Corner</h3>
+          <p class="muted">Serialized drafts, WNC history shelves, and single-scroll PDFs.</p>
+          <button type="button" data-jump="library">Step inside</button>
+        </div>
+        <div class="card">
+          <h3>Kitchen Table</h3>
+          <p class="muted">Pantry swaps, canning logs, meetups, and trail notes.</p>
+          <button type="button" data-jump="kitchen">Step inside</button>
+        </div>
+        <div class="card">
+          <h3>Fireside &amp; Music</h3>
+          <p class="muted">Local hearth chats, @KO4WSG One X playlist, and ATMG notes.</p>
+          <button type="button" data-jump="fireside">Step inside</button>
+        </div>
       </div>
     </section>
 
-    <section id="room-writer" class="room">
+    <section id="r-library" class="panel">
       <div class="card">
-        <h2>Writer's Corner</h2>
-        <p class="muted">Desk lamp on. Serialized WNC drafts, chapter prompts, and field notebooks.</p>
-        <ul class="clean">
-          <li><strong>Signals From the Basin:</strong> Grid-down reunification chapters, ridge relay repairs, and cistern notes.</li>
-          <li><strong>Prompt:</strong> What stays legible on paper after 72 hours off-grid?</li>
-          <li><strong>Format Note:</strong> Single-column print-ready pages with zero cloud lock-in.</li>
-        </ul>
+        <h2>Library</h2>
+        <div class="nook nook-bright"><strong>Writer's Corner:</strong> Serialized WNC drafts (<em>Signals From the Basin</em>), prompts, and single-scroll PDFs.</div>
+        <div class="nook"><strong>Shelves:</strong> 1916 Flood, 1930 debt repayment, Battery Park Hill, George Masa, Kiwix offline stack.</div>
       </div>
     </section>
 
-    <section id="room-music" class="room">
-      <div class="card">
-        <h2>Music &amp; Art Studio // ATMG</h2>
-        <ul class="clean">
-          <li><strong>Listening Shelf:</strong> <a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">One X Playlist (@KO4WSG)</a></li>
-          <li><strong>Creative Notes:</strong> Improvised guitar, PSR-E473 keys, RC-5 loop sketches, and HeadRush patches.</li>
-          <li><strong>Art Prompts:</strong> High-contrast monochrome maps and broadsheet ink studies.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="room-library" class="room">
-      <div class="card">
-        <h2>Cozy Library</h2>
-        <table>
-          <tr><th>Shelf</th><th>Contents</th></tr>
-          <tr><td>Asheville &amp; WNC</td><td>1916 Flood, 1930 banking debt repayment, Battery Park Hill, George Masa</td></tr>
-          <tr><td>Field Manuals</td><td>3-day storm starter, biosand filtration, seasonal foraging, RF salvage</td></tr>
-          <tr><td>Offline Stack</td><td>Kiwix Wikipedia, local Ollama/LM Link notes, single-scroll PDFs</td></tr>
-        </table>
-      </div>
-    </section>
-
-    <section id="room-kitchen" class="room">
+    <section id="r-kitchen" class="panel">
       <div class="card">
         <h2>Kitchen Table</h2>
-        <ul class="clean">
-          <li><strong>Saturday 10:00 AM:</strong> Carrier Park loop &amp; thermos check-in.</li>
-          <li><strong>Pantry &amp; Canning:</strong> Pressure-canning logs, water jug labels, salt/spice swaps.</li>
-          <li><strong>Dog-Friendly Table:</strong> Chicken-free trail treats &amp; collapsible bowls.</li>
-        </ul>
+        <div class="nook"><strong>Discussion:</strong> Pantry swaps, pressure-canning logs, 2m coax/12V fuse trades, and Carrier Park coffee walk.</div>
+        <div class="nook"><strong>Trails &amp; Pets:</strong> Town Mountain &amp; Spivey ice checks; chicken-free Banjo reminders.</div>
       </div>
     </section>
 
-    <section id="room-radio" class="room">
+    <section id="r-fireside" class="panel">
       <div class="card">
-        <h2>Radio Shack (Verify Tones w/ Rosters)</h2>
-        <table>
-          <tr><th>Net / Mode</th><th>Freq / Channel</th><th>Role</th></tr>
-          <tr><td>WCARS</td><td>146.910 MHz</td><td>Western Carolina regional net (Mon 20:00 ET)</td></tr>
-          <tr><td>BRARC / Local</td><td>WNC Club Rosters</td><td>Verify PL/CTCSS &amp; offsets before TX</td></tr>
-          <tr><td>2m Simplex</td><td>146.520 MHz</td><td>Hourly outage check-in :00–:05</td></tr>
-          <tr><td>LoRa Mesh</td><td>LongFast 906.875</td><td>MeshAVL / NC Mesh ridge relays</td></tr>
-          <tr><td>HF NVIS</td><td>7.078 / 7.245 MHz</td><td>Regional 50–300 mi fallback</td></tr>
-        </table>
+        <h2>Fireside (Local Chats)</h2>
+        <div id="chat-list"></div>
+        <form id="chat-form" style="display:flex; gap:0.35rem; margin-top:0.65rem;">
+          <input id="chat-input" placeholder="Drop a note by the fire (saved locally)..." style="flex:1;" />
+          <button type="submit" class="on">Send</button>
+        </form>
       </div>
     </section>
 
-    <section id="room-swap" class="room">
+    <section id="r-music" class="panel">
       <div class="card">
-        <h2>Swap Board &amp; Trails</h2>
-        <ul class="clean">
-          <li><strong>Gear Swap:</strong> 2m coax jumper for 12V fuse holders (28801 / Montford).</li>
-          <li><strong>Trail Notes:</strong> Town Mountain &amp; Spivey shaded switchbacks; check ice before dusk.</li>
-          <li><strong>EV / Transit:</strong> Corridor stop notes &amp; cold-weather tire checks.</li>
-        </ul>
+        <h2>Music &amp; Art Studio</h2>
+        <div class="nook"><a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">One X Playlist (@KO4WSG)</a> — ATMG loops, PSR-E473 sketches, and print prompts.</div>
       </div>
     </section>
 
-    <section id="room-wip" class="room">
-      <div class="grid-2">
-        <div class="card wip">
-          <span class="tag">Under Construction</span>
-          <h2>Sunroom — Solar &amp; Hydro</h2>
-          <p class="muted">Foldable panels, inverter budgets, rainwater/greywater diagrams, and compact indoor growing.</p>
-        </div>
-        <div class="card wip">
-          <span class="tag">Under Construction</span>
-          <h2>Mudroom — Pack &amp; Husky Bay</h2>
-          <p class="muted">Saddlebag loadouts, paw-care kits, natural-fiber gear tags, and boot dryers.</p>
-        </div>
-        <div class="card wip">
-          <span class="tag">Under Construction</span>
-          <h2>Basement — AREDN &amp; RF Bench</h2>
-          <p class="muted">Microwave mesh links, SDR captures, codeplug diffs, and antenna logs.</p>
-        </div>
-        <div class="card wip">
-          <span class="tag">Under Construction</span>
-          <h2>Attic — Postcards &amp; Ephemera</h2>
-          <p class="muted">Scanned early-20th-century Asheville cards, vintage book notes, and annotated maps.</p>
-        </div>
+    <section id="r-shack" class="panel">
+      <div class="card">
+        <h2>Radio Shack</h2>
+        <div class="nook mono">WCARS 146.910 MHz (Mon 20:00 ET) · Simplex 146.520 · LoRa LongFast 906.875 · NVIS 7.078/7.245</div>
       </div>
     </section>
 
-    <section id="room-emergency" class="room">
-      <div class="card" style="border-color: var(--alert);">
-        <h2 style="color: var(--alert);">Emergency Sheet</h2>
-        <ul class="clean">
-          <li><strong>Water:</strong> 1 gal/person/day minimum; settle, filter, or boil.</li>
-          <li><strong>CO Safety:</strong> Never run generators, stoves, or heaters indoors or in garages.</li>
-          <li><strong>Check-Ins:</strong> 146.520 MHz simplex at :00–:05 past the hour; WCARS 146.910 MHz.</li>
-        </ul>
+    <section id="r-wings" class="panel">
+      <div class="grid">
+        <div class="card wip"><h3>Sunroom (WIP)</h3><p class="muted">Solar, inverter budgets, rainwater &amp; greywater.</p></div>
+        <div class="card wip"><h3>Mudroom (WIP)</h3><p class="muted">Pack bay, natural-fiber tags, husky gear.</p></div>
+        <div class="card wip"><h3>Basement (WIP)</h3><p class="muted">AREDN mesh, SDR captures, codeplug logs.</p></div>
+        <div class="card wip"><h3>Attic (WIP)</h3><p class="muted">Asheville postcards, books &amp; annotated maps.</p></div>
       </div>
     </section>
 
-    <!-- Postcard Desk anchored near the bottom -->
-    <section class="postcard" aria-label="Postcard Dispatch">
-      <div class="postcard-top">
+    <section id="r-bunker" class="panel">
+      <div class="card">
+        <h2>Emergency Sheet</h2>
+        <div class="nook">1 gal water/day · Never run generators indoors · Simplex check-in :00–:05 hourly.</div>
+      </div>
+    </section>
+
+    <section class="card postcard" aria-label="Postcard">
+      <div class="mono muted" style="display:flex; justify-content:space-between;">
         <span>POSTCARD DESK · ASHEVILLE / BLUE RIDGE</span>
         <span id="clock-readout">ET / UTC</span>
       </div>
-      <p class="quote" id="postcard-quote">“Look for the helpers, keep your notes plain, and leave the porch light on for neighbors.”</p>
-      <div class="meta-strip">
-        <span>Next check-in: Monday 8:00 PM ET · WCARS 146.910 MHz</span>
-        <span>DMR: 3230515 · LoRa LongFast 906.875</span>
-        <button type="button" id="btn-cycle-quote">Next card</button>
-      </div>
+      <p id="postcard-quote">“Look for the helpers, keep your notes plain, and leave the porch light on for neighbors.”</p>
+      <div class="muted" style="margin-bottom:0.5rem;">Next check-in: Monday 8:00 PM ET · WCARS 146.910 MHz · DMR: 3230515 · LoRa LongFast 906.875</div>
+      <button id="btn-next-card" type="button">Next card</button>
     </section>
 
-    <footer>
-      KO4WSG · zerbatec · Offline-first local notebook · <a href="mailto:ko4wsg@ko4wsg.com">ko4wsg@ko4wsg.com</a>
-    </footer>
+    <footer>KO4WSG · zerbatec · Offline-first local notebook · <a href="mailto:ko4wsg@ko4wsg.com">ko4wsg@ko4wsg.com</a></footer>
   </div>
 
+  <div class="visit-badge mono" id="visit-badge" title="Stored locally on this device; no server tracking">Visits: 1 (local)</div>
+
   <script>
-    const rooms = document.querySelectorAll(".room");
-    const roomBtns = document.querySelectorAll(".room-btn");
-    function openRoom(name) {
-      roomBtns.forEach(b => b.classList.toggle("active", b.dataset.room === name));
-      rooms.forEach(r => r.classList.toggle("active", r.id === "room-" + name));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    roomBtns.forEach(btn => btn.addEventListener("click", () => openRoom(btn.dataset.room)));
-    document.querySelectorAll("[data-jump]").forEach(btn => btn.addEventListener("click", () => openRoom(btn.dataset.jump)));
-
-    const themeBtns = document.querySelectorAll("[data-theme]");
-    function setTheme(name) {
-      document.documentElement.dataset.theme = name === "amber" ? "" : name;
-      themeBtns.forEach(b => b.classList.toggle("active", b.dataset.theme === name));
-      localStorage.setItem("ko4wsg_theme", name);
-    }
-    themeBtns.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.theme)));
-    setTheme(localStorage.getItem("ko4wsg_theme") || "amber");
-
-    let scale = parseFloat(localStorage.getItem("ko4wsg_scale") || "1");
-    function setScale(v) {
-      scale = Math.max(0.85, Math.min(1.35, +v.toFixed(2)));
-      document.documentElement.style.setProperty("--scale", scale);
-      localStorage.setItem("ko4wsg_scale", scale);
-    }
-    setScale(scale);
-    document.getElementById("btn-scale-up").onclick = () => setScale(scale + 0.1);
-    document.getElementById("btn-scale-down").onclick = () => setScale(scale - 0.1);
-
-    const drawer = document.getElementById("custom-drawer");
-    document.getElementById("btn-custom").onclick = () => drawer.classList.toggle("open");
-
+    const skins = [["", "Skin: Warm 80s"], ["amber", "Skin: Amber CRT"], ["phosphor", "Skin: Green CRT"], ["contrast", "Skin: Hi-Con"]];
+    let si = 0, scale = 1, sans = false, airy = false, reduced = false, quiet = false, ci = 0;
     const cards = [
       "Look for the helpers, keep your notes plain, and leave the porch light on for neighbors.",
       "Simplicity is a quiet form of resilience—especially when the ridges go dark.",
       "Keep the signal simple, label your backups, and check in on your people."
     ];
-    let cardIdx = 0;
 
-    const cfgCall = document.getElementById("cfg-call");
-    const cfgZip = document.getElementById("cfg-zip");
-    const cfgQuote = document.getElementById("cfg-quote");
-    function applyCfg() {
-      const saved = JSON.parse(localStorage.getItem("ko4wsg_cfg") || "{}");
-      const call = saved.call || "KO4WSG";
-      const zip = saved.zip || "28801";
-      const quote = saved.quote || cards[cardIdx];
-      document.querySelector(".brand").firstChild.textContent = call + " // ";
-      document.getElementById("hdr-zip").textContent = zip;
-      document.getElementById("postcard-quote").textContent = "“" + quote + "”";
-      cfgCall.value = call; cfgZip.value = zip; cfgQuote.value = quote;
+    const tSkin = document.getElementById("t-skin");
+    tSkin.onclick = () => {
+      si = (si + 1) % skins.length;
+      document.documentElement.dataset.skin = skins[si][0];
+      tSkin.textContent = skins[si][1];
+      localStorage.setItem("ko4wsg_skin_idx", String(si));
+    };
+    const savedSkin = Number(localStorage.getItem("ko4wsg_skin_idx") || "0");
+    if (skins[savedSkin]) {
+      si = savedSkin;
+      document.documentElement.dataset.skin = skins[si][0];
+      tSkin.textContent = skins[si][1];
     }
-    document.getElementById("btn-cycle-quote").onclick = () => {
-      cardIdx = (cardIdx + 1) % cards.length;
-      localStorage.removeItem("ko4wsg_cfg");
-      cfgQuote.value = cards[cardIdx];
-      document.getElementById("postcard-quote").textContent = "“" + cards[cardIdx] + "”";
+
+    const tSize = document.getElementById("t-size");
+    tSize.onclick = () => { scale = scale >= 1.3 ? 1 : +(scale + 0.1).toFixed(2); document.documentElement.style.setProperty("--scale", scale); tSize.textContent = `A: ${Math.round(scale * 100)}%`; };
+    document.getElementById("t-a11y").onclick = () => document.getElementById("a11y-drawer").classList.toggle("on");
+    document.getElementById("t-edit").onclick = () => document.getElementById("edit-drawer").classList.toggle("on");
+    document.getElementById("opt-font").onclick = (e) => { sans = !sans; document.body.style.fontFamily = sans ? 'Verdana, Arial, sans-serif' : 'Georgia, "Palatino Linotype", serif'; e.target.textContent = `Font: ${sans ? "Clean Sans" : "Serif"}`; };
+    document.getElementById("opt-line").onclick = (e) => { airy = !airy; document.body.style.lineHeight = airy ? "1.85" : "1.55"; e.target.textContent = `Spacing: ${airy ? "Airy" : "Cozy"}`; };
+    document.getElementById("opt-motion").onclick = (e) => { reduced = !reduced; document.documentElement.classList.toggle("reduced-motion", reduced); e.target.textContent = `Motion: ${reduced ? "Reduced" : "Normal"}`; };
+    document.getElementById("opt-quiet").onclick = (e) => { quiet = !quiet; document.querySelectorAll(".nook, .wip").forEach(el => el.style.opacity = quiet ? "0.65" : "1"); e.target.textContent = `Dim Extras: ${quiet ? "On" : "Off"}`; };
+
+    function openRoom(name) {
+      document.querySelectorAll(".room").forEach(b => b.classList.toggle("on", b.dataset.r === name));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "r-" + name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".room").forEach(btn => btn.onclick = () => openRoom(btn.dataset.r));
+    document.querySelectorAll("[data-jump]").forEach(btn => btn.onclick = () => openRoom(btn.dataset.jump));
+
+    const cfgCall = document.getElementById("cfg-call"), cfgZip = document.getElementById("cfg-zip"), cfgQuote = document.getElementById("cfg-quote");
+    function loadCfg() {
+      const d = JSON.parse(localStorage.getItem("ko4wsg_cfg3") || "{}");
+      document.getElementById("hdr-call").textContent = d.call || "KO4WSG";
+      document.getElementById("hdr-meta").textContent = d.zip || "28801 · EM85";
+      const q = d.quote || cards[ci];
+      document.getElementById("postcard-quote").textContent = `“${q}”`;
+      cfgCall.value = d.call || "KO4WSG"; cfgZip.value = d.zip || "28801 · EM85"; cfgQuote.value = q;
+    }
+    document.getElementById("btn-next-card").onclick = () => {
+      ci = (ci + 1) % cards.length;
+      localStorage.removeItem("ko4wsg_cfg3");
+      loadCfg();
     };
     document.getElementById("cfg-save").onclick = () => {
-      localStorage.setItem("ko4wsg_cfg", JSON.stringify({
-        call: cfgCall.value.trim() || "KO4WSG",
-        zip: cfgZip.value.trim() || "28801",
-        quote: cfgQuote.value.trim()
-      }));
-      applyCfg();
+      localStorage.setItem("ko4wsg_cfg3", JSON.stringify({ call: cfgCall.value.trim(), zip: cfgZip.value.trim(), quote: cfgQuote.value.trim() }));
+      loadCfg();
     };
-    document.getElementById("cfg-reset").onclick = () => {
-      localStorage.removeItem("ko4wsg_cfg");
-      cardIdx = 0;
-      applyCfg();
-    };
-    applyCfg();
+    document.getElementById("cfg-reset").onclick = () => { localStorage.removeItem("ko4wsg_cfg3"); ci = 0; loadCfg(); };
+    loadCfg();
 
     const noteList = document.getElementById("note-list");
     function renderNotes() {
-      const notes = JSON.parse(localStorage.getItem("ko4wsg_notes") || '["Check 146.910 MHz battery bank before Monday net."]');
+      const notes = JSON.parse(localStorage.getItem("ko4wsg_notes3") || '["Check 146.910 MHz battery bank before Monday net."]');
       noteList.innerHTML = notes.map(n => `<div class="note-item">${n.replace(/</g, "&lt;")}</div>`).join("");
     }
     document.getElementById("note-form").onsubmit = (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("note-input");
-      if (!inp.value.trim()) return;
-      const notes = JSON.parse(localStorage.getItem("ko4wsg_notes") || "[]");
+      e.preventDefault(); const inp = document.getElementById("note-input"); if (!inp.value.trim()) return;
+      const notes = JSON.parse(localStorage.getItem("ko4wsg_notes3") || "[]");
       notes.unshift(inp.value.trim());
-      localStorage.setItem("ko4wsg_notes", JSON.stringify(notes.slice(0, 12)));
-      inp.value = "";
-      renderNotes();
+      localStorage.setItem("ko4wsg_notes3", JSON.stringify(notes.slice(0, 12))); inp.value = ""; renderNotes();
     };
     renderNotes();
+
+    const chatList = document.getElementById("chat-list");
+    function renderChat() {
+      const msgs = JSON.parse(localStorage.getItem("ko4wsg_fire3") || '["[hearth] Coffee is on; check 146.910 MHz before Monday."]');
+      chatList.innerHTML = msgs.map(m => `<div class="note-item">${m.replace(/</g, "&lt;")}</div>`).join("");
+    }
+    document.getElementById("chat-form").onsubmit = (e) => {
+      e.preventDefault(); const inp = document.getElementById("chat-input"); if (!inp.value.trim()) return;
+      const msgs = JSON.parse(localStorage.getItem("ko4wsg_fire3") || "[]");
+      msgs.unshift(`[you] ${inp.value.trim()}`);
+      localStorage.setItem("ko4wsg_fire3", JSON.stringify(msgs.slice(0, 20))); inp.value = ""; renderChat();
+    };
+    renderChat();
+
+    const visits = (Number(localStorage.getItem("ko4wsg_visits") || "0") || 0) + 1;
+    localStorage.setItem("ko4wsg_visits", String(visits));
+    document.getElementById("visit-badge").textContent = `Visits: ${visits} (local)`;
 
     function tickClock() {
       const now = new Date();
       const et = now.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
-      const utc = now.toISOString().slice(11, 16) + "Z";
-      document.getElementById("clock-readout").textContent = `${et} ET / ${utc}`;
+      document.getElementById("clock-readout").textContent = `${et} ET / ${now.toISOString().slice(11, 16)}Z`;
     }
-    tickClock();
-    setInterval(tickClock, 30000);
+    tickClock(); setInterval(tickClock, 30000);
   </script>
 </body>
 </html>
