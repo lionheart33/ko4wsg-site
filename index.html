@@ -3,35 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KO4WSG · Cozy House</title>
+  <title>KO4WSG · House</title>
   <style>
     :root {
-      --bg: #261d17;
-      --house: #f4ead8;
-      --room: #eadbc2;
-      --ink: #241912;
-      --muted: #695544;
-      --accent: #b86224;
-      --line: #c7b191;
+      --bg: #1e1915;
+      --card: #f3e8d6;
+      --room: #e6d6bc;
+      --ink: #221812;
+      --muted: #685546;
+      --accent: #c96a28;
+      --line: #c4ae8e;
       --scale: 1;
     }
-    [data-skin="lamp"] {
-      --bg: #161311;
-      --house: #28221e;
-      --room: #332b26;
-      --ink: #f3eadb;
-      --muted: #b5a593;
-      --accent: #e08d3c;
-      --line: #4d4139;
+    [data-skin="walkman"] {
+      --bg: #121417;
+      --card: #1d2126;
+      --room: #272c33;
+      --ink: #f1f3f5;
+      --muted: #9aa4b2;
+      --accent: #ff6b2b;
+      --line: #3a424d;
     }
     [data-skin="crt"] {
-      --bg: #09120e;
-      --house: #112119;
-      --room: #172c22;
-      --ink: #b9f0cf;
-      --muted: #6fa384;
-      --accent: #47d48c;
-      --line: #294d3b;
+      --bg: #07110c;
+      --card: #0e1e16;
+      --room: #152b20;
+      --ink: #9bf0be;
+      --muted: #589471;
+      --accent: #39ff88;
+      --line: #234735;
     }
     * { box-sizing: border-box; }
     html { font-size: calc(16px * var(--scale)); }
@@ -39,57 +39,60 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: Georgia, "Palatino Linotype", serif;
-      line-height: 1.6;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      line-height: 1.55;
     }
-    .wrap { max-width: 920px; margin: 1.25rem auto 2.5rem; padding: 0 0.9rem; }
-    .topbar {
-      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between;
-      background: var(--house); border: 1px solid var(--line); border-radius: 10px 10px 0 0;
-      padding: 0.7rem 1rem;
+    .wrap { max-width: 900px; margin: 1rem auto 2.5rem; padding: 0 0.85rem; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      background: var(--card); border: 1px solid var(--line); border-radius: 4px 4px 0 0;
+      padding: 0.65rem 0.9rem;
     }
+    .brand { white-space: nowrap; font-size: 0.95rem; }
+    .controls { display: flex; flex-wrap: nowrap; gap: 0.35rem; align-items: center; }
     .nav {
-      display: flex; flex-wrap: wrap; gap: 0.35rem;
-      background: var(--room); border-left: 1px solid var(--line); border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line); padding: 0.6rem 1rem;
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.35rem;
+      background: var(--room); border: 1px solid var(--line); border-top: 0;
+      padding: 0.55rem 0.9rem; scrollbar-width: none;
     }
+    .nav::-webkit-scrollbar { display: none; }
     .shell {
-      background: var(--house); border-left: 1px solid var(--line); border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line); border-radius: 0 0 10px 10px; padding: 1.15rem;
+      background: var(--card); border: 1px solid var(--line); border-top: 0;
+      border-radius: 0 0 4px 4px; padding: 1rem;
     }
     button, input, textarea {
-      font: inherit; font-size: 0.85rem; color: var(--ink);
-      background: var(--house); border: 1px solid var(--line); border-radius: 6px;
-      padding: 0.38rem 0.72rem; cursor: pointer;
+      font: inherit; font-size: 0.82rem; color: var(--ink);
+      background: var(--card); border: 1px solid var(--line); border-radius: 3px;
+      padding: 0.35rem 0.65rem; cursor: pointer; white-space: nowrap;
     }
-    input, textarea { cursor: text; width: 100%; }
-    button.on { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    #t-skin { min-width: 9.2rem; text-align: center; }
+    input, textarea { cursor: text; width: 100%; white-space: normal; }
+    button.on { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
     .panel { display: none; } .panel.on { display: block; }
-    .drawer { display: none; background: var(--room); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem; margin-bottom: 1rem; }
+    .drawer { display: none; background: var(--room); border: 1px solid var(--line); border-radius: 3px; padding: 0.85rem; margin-bottom: 0.9rem; }
     .drawer.on { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; }
-    .box { background: var(--room); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem; }
+    .box { background: var(--room); border: 1px solid var(--line); border-radius: 3px; padding: 0.85rem 0.95rem; }
+    h2 { margin: 0 0 0.3rem; font-size: 1rem; }
+    .muted { color: var(--muted); font-size: 0.84rem; margin: 0 0 0.6rem; }
     a { color: var(--accent); }
-    .note { border-left: 3px solid var(--accent); padding-left: 0.6rem; margin: 0.45rem 0; font-size: 0.9rem; }
+    .note { border-left: 3px solid var(--accent); padding-left: 0.6rem; margin: 0.45rem 0; font-size: 0.86rem; }
     .postcard {
-      margin-top: 1.15rem; background: var(--room); border: 1px solid var(--line);
-      border-left: 5px solid var(--accent); border-radius: 8px; padding: 1rem 1.15rem;
+      margin-top: 1rem; background: var(--room); border: 1px solid var(--line);
+      border-left: 4px solid var(--accent); border-radius: 3px; padding: 0.9rem 1rem;
     }
-    .quote { font-size: 1.15rem; margin: 0.45rem 0 0; }
+    .quote { margin: 0.35rem 0 0; font-size: 1.02rem; }
     footer {
-      margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;
-      justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.84rem;
+      margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.5rem;
+      justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.82rem;
     }
-    .pill { background: var(--house); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.65rem; }
+    .pill { background: var(--room); border: 1px solid var(--line); border-radius: 3px; padding: 0.18rem 0.55rem; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="topbar">
-      <div><strong>KO4WSG</strong> <span class="muted mono">· Cozy House</span></div>
+    <header class="top">
+      <div class="brand"><strong>KO4WSG</strong> <span class="muted">· 28801</span></div>
       <div class="controls">
         <button id="t-skin" type="button">Skin: Cottage</button>
         <button id="t-size" type="button">A: 100%</button>
@@ -107,8 +110,8 @@
 
     <main class="shell">
       <section id="edit-drawer" class="drawer">
-        <label style="display:block; margin-bottom:0.6rem;">Postcard Quote (saved locally)
-          <textarea id="cfg-quote" rows="2" placeholder="Paste Jennifer's quote here..."></textarea>
+        <label style="display:block; margin-bottom:0.55rem;">Postcard Quote (saved locally)
+          <textarea id="cfg-quote" rows="2" placeholder="Add Jennifer's quote..."></textarea>
         </label>
         <div class="controls">
           <button id="cfg-save" type="button" class="on">Save</button>
@@ -120,23 +123,23 @@
         <div class="grid">
           <div class="box">
             <h2>Living Room</h2>
-            <p class="muted">Reading nook, drafts, and local notes.</p>
-            <button type="button" data-go="living">Enter Living Room</button>
+            <p class="muted">Drafts, reading nook, and local scratchpad.</p>
+            <button type="button" data-go="living">Open</button>
           </div>
           <div class="box">
             <h2>Music Room</h2>
             <p class="muted">Sessions, loops, and tracks.</p>
-            <button type="button" data-go="music">Enter Music Room</button>
+            <button type="button" data-go="music">Open</button>
           </div>
           <div class="box">
             <h2>Radio Shack</h2>
             <p class="muted">Nets, frequencies, and bench notes.</p>
-            <button type="button" data-go="shack">Enter Radio Shack</button>
+            <button type="button" data-go="shack">Open</button>
           </div>
           <div class="box">
             <h2>Shelter</h2>
             <p class="muted">Water, power, and check-in basics.</p>
-            <button type="button" data-go="shelter">Enter Shelter</button>
+            <button type="button" data-go="shelter">Open</button>
           </div>
         </div>
       </section>
@@ -144,7 +147,7 @@
       <section id="r-living" class="panel">
         <div class="box">
           <h2>Living Room</h2>
-          <p class="muted">Notes saved in this browser only.</p>
+          <p class="muted">Notes stay on this device only.</p>
           <form id="note-form" style="display:flex; gap:0.4rem; margin-bottom:0.6rem;">
             <input id="note-input" placeholder="Leave a note..." />
             <button type="submit" class="on">Save</button>
@@ -156,53 +159,53 @@
       <section id="r-music" class="panel">
         <div class="box">
           <h2>Music Room</h2>
-          <p><a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">aAlbum 1x — Richard D. Zerbe</a></p>
-          <p class="muted">Current playing tab: <a href="https://www.youtube.com/watch?v=SYhsfD9YJ1E&list=PLOEhb1D6bmqU&index=7&pp=iAQB8AUBsAgC" target="_blank" rel="noopener noreferrer">father who lost you a darkheart</a></p>
+          <p class="note"><a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">aAlbum 1x — Richard D. Zerbe</a></p>
+          <p class="note"><a href="https://www.youtube.com/watch?v=8LKl1yPB5Pg&list=PLOEhb1D6bmqU&index=9&pp=iAQB8AUBsAgC" target="_blank" rel="noopener noreferrer">the time is now</a></p>
         </div>
       </section>
 
       <section id="r-shack" class="panel">
         <div class="box">
           <h2>Radio Shack</h2>
+          <p class="note">WCARS: 146.910 MHz · Simplex: 146.520 MHz · DMR: 3230515</p>
           <p class="muted">Verify tones and rosters with club nets before TX.</p>
-          <div class="note">WCARS: 146.910 MHz · Simplex: 146.520 MHz · DMR: 3230515</div>
         </div>
       </section>
 
       <section id="r-shelter" class="panel">
         <div class="box">
           <h2>Shelter</h2>
-          <div class="note">1 gal water/day · Never run generators indoors · Simplex check-in :00–:05 hourly.</div>
+          <p class="note">1 gal water/day · Never run generators indoors · Simplex check-in :00–:05 hourly.</p>
         </div>
       </section>
 
       <section class="postcard" aria-label="Postcard">
-        <div class="muted mono" style="display:flex; justify-content:space-between;">
+        <div class="muted" style="display:flex; justify-content:space-between; margin-bottom:0.2rem;">
           <span>POSTCARD</span>
           <span id="clock">ET / UTC</span>
         </div>
-        <p class="quote" id="quote">Add Jennifer's quote in Edit to pin it here.</p>
+        <p class="quote" id="quote">Use Edit above to pin Jennifer's quote here.</p>
       </section>
 
       <footer>
         <span>KO4WSG · <a href="mailto:ko4wsg@ko4wsg.com">ko4wsg@ko4wsg.com</a></span>
-        <span class="pill mono" id="visits">Visits: 1 (local)</span>
+        <span class="pill" id="visits">Visits: 1 (local)</span>
       </footer>
     </main>
   </div>
 
   <script>
-    const skins = [["", "Skin: Cottage"], ["lamp", "Skin: Lamp"], ["crt", "Skin: CRT"]];
+    const skins = [["", "Skin: Cottage"], ["walkman", "Skin: Walkman"], ["crt", "Skin: CRT"]];
     let si = 0, scale = 1;
     const sBtn = document.getElementById("t-skin");
     function setSkin(i) {
       si = ((i % skins.length) + skins.length) % skins.length;
       document.documentElement.dataset.skin = skins[si][0];
       sBtn.textContent = skins[si][1];
-      localStorage.setItem("ko4wsg_clean_skin", String(si));
+      localStorage.setItem("ko4wsg_house_skin", String(si));
     }
     sBtn.onclick = () => setSkin(si + 1);
-    setSkin(Number(localStorage.getItem("ko4wsg_clean_skin") || "0"));
+    setSkin(Number(localStorage.getItem("ko4wsg_house_skin") || "0"));
 
     const zBtn = document.getElementById("t-size");
     zBtn.onclick = () => {
@@ -221,33 +224,33 @@
 
     const qArea = document.getElementById("cfg-quote");
     function loadQuote() {
-      const saved = localStorage.getItem("ko4wsg_jennifer_quote") || "";
-      document.getElementById("quote").textContent = saved ? `“${saved}”` : "Add Jennifer's quote in Edit to pin it here.";
+      const saved = localStorage.getItem("ko4wsg_house_quote") || "";
+      document.getElementById("quote").textContent = saved ? `“${saved}”` : "Use Edit above to pin Jennifer's quote here.";
       qArea.value = saved;
     }
-    document.getElementById("cfg-save").onclick = () => { localStorage.setItem("ko4wsg_jennifer_quote", qArea.value.trim()); loadQuote(); };
-    document.getElementById("cfg-reset").onclick = () => { localStorage.removeItem("ko4wsg_jennifer_quote"); loadQuote(); };
+    document.getElementById("cfg-save").onclick = () => { localStorage.setItem("ko4wsg_house_quote", qArea.value.trim()); loadQuote(); };
+    document.getElementById("cfg-reset").onclick = () => { localStorage.removeItem("ko4wsg_house_quote"); loadQuote(); };
     loadQuote();
 
     const listEl = document.getElementById("note-list");
     function renderNotes() {
-      const notes = JSON.parse(localStorage.getItem("ko4wsg_clean_notes") || "[]");
+      const notes = JSON.parse(localStorage.getItem("ko4wsg_house_notes") || "[]");
       listEl.innerHTML = notes.map(n => `<div class="note">${n.replace(/</g, "&lt;")}</div>`).join("");
     }
     document.getElementById("note-form").onsubmit = (e) => {
       e.preventDefault();
       const inp = document.getElementById("note-input");
       if (!inp.value.trim()) return;
-      const notes = JSON.parse(localStorage.getItem("ko4wsg_clean_notes") || "[]");
+      const notes = JSON.parse(localStorage.getItem("ko4wsg_house_notes") || "[]");
       notes.unshift(inp.value.trim());
-      localStorage.setItem("ko4wsg_clean_notes", JSON.stringify(notes.slice(0, 20)));
+      localStorage.setItem("ko4wsg_house_notes", JSON.stringify(notes.slice(0, 20)));
       inp.value = "";
       renderNotes();
     };
     renderNotes();
 
-    const v = (Number(localStorage.getItem("ko4wsg_clean_visits") || "0") || 0) + 1;
-    localStorage.setItem("ko4wsg_clean_visits", String(v));
+    const v = (Number(localStorage.getItem("ko4wsg_house_visits") || "0") || 0) + 1;
+    localStorage.setItem("ko4wsg_house_visits", String(v));
     document.getElementById("visits").textContent = `Visits: ${v} (local)`;
 
     function tick() {
