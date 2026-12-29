@@ -21,8 +21,9 @@
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); overflow-x: hidden; line-height: 1.5; }
     a { color: var(--accent); }
-    .shell { max-width: 820px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
+    .shell { max-width: 820px; margin: 0 auto; padding: 12px; display: grid; gap: 10px; }
 
+    .roof { width: 100%; height: 34px; display: block; color: var(--line); }
     .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); padding: 8px 10px; }
     .brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .call { font-weight: 700; letter-spacing: 0.08em; }
@@ -51,8 +52,9 @@
     .room { display: none; padding: 16px; border: 1px solid var(--line); background: var(--surface); font-size: calc(15px * var(--scale)); }
     .room.active { display: block; }
     .room.vault { background: #1a0b0b; border: 2px solid var(--bunker-line); color: #fff2f0; }
-    .nook { margin-top: 12px; padding: 12px; border: 1px solid var(--line); background: var(--surface-2); }
-    .nook h3 { margin: 0 0 4px; font-size: 0.95em; color: var(--accent); }
+    .nook, details.nook { position: relative; margin-top: 12px; padding: 12px; border: 1px solid var(--line); background: var(--surface-2); overflow: hidden; }
+    .nook h3, details.nook summary { margin: 0 0 4px; font-size: 0.95em; color: var(--accent); cursor: pointer; font-weight: 700; }
+    .watermark { position: absolute; right: 10px; bottom: 6px; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); opacity: 0.16; pointer-events: none; user-select: none; }
     .steps { margin: 8px 0 0; padding-left: 20px; }
 
     .note-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
@@ -63,10 +65,21 @@
     .stack { display: grid; gap: 8px; }
     .stack-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); }
     footer { background: var(--surface); border: 1px solid var(--line); padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; }
+
+    @media print {
+      .roof, .drawer, .nav, #menu-btn, .bunker-btn, .note-form, footer .btn { display: none !important; }
+      .room { display: none !important; border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
+      #r-bunker, #r-shack { display: block !important; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body id="top" data-theme="retro-80s">
   <div class="shell">
+    <svg class="roof" viewBox="0 0 820 34" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,34 410,4 820,34" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" />
+      <rect x="385" y="6" width="50" height="10" fill="currentColor" fill-opacity="0.35" />
+    </svg>
+
     <header class="topbar">
       <div class="brand"><span class="call">KO4WSG</span><span class="em">EM85 · 28801</span></div>
       <button type="button" class="bunker-btn" data-r="bunker">BUNKER</button>
@@ -82,7 +95,7 @@
           <span class="scale-val" id="a-val">100%</span>
           <button type="button" id="a-up" aria-label="Increase text size">A+</button>
         </span>
-        <button type="button" id="print-btn">Print</button>
+        <button type="button" id="print-btn">Print Card</button>
       </div>
       <div class="row">
         <button type="button" class="theme-btn active" data-t="retro-80s">Retro 80s</button>
@@ -105,22 +118,28 @@
       <section class="room active" id="r-porch">
         <h2>Porch</h2>
         <p>Asheville / EM85 front step. Zero feeds, zero tracking—pick a room or step straight in.</p>
-        <div class="nook"><h3>Postcard</h3><p id="stamp">EM85 · “jmf quote”</p></div>
+        <div class="nook">
+          <span class="watermark" aria-hidden="true">PC-001</span>
+          <h3>Featured Postcard — Jennifer Fulford</h3>
+          <p id="quote-line">“Scientist quote slot — paste exact verified line before morning.”</p>
+          <p class="em" id="stamp">EM85 · Postcard PC-001</p>
+        </div>
       </section>
 
       <section class="room" id="r-living">
         <h2>Living Room</h2>
-        <p>Music, stories, and slow company. Tonight's prompt: what song still stops you mid-room?</p>
+        <p>Live loops, acoustic sessions, and slow company (<a href="https://www.youtube.com/@lionheartube" target="_blank" rel="noopener">@lionheartube</a>).</p>
         <div class="nook"><h3>Bedroom (Quiet Nook)</h3><p>Lights low, short reads, no counters.</p></div>
       </section>
 
       <section class="room" id="r-kitchen">
         <h2>Kitchen</h2>
-        <p>Warm food, coffee talk, and local notes saved only in this browser.</p>
+        <p>Warm food, coffee talk, and browser-local Mailbox / Dead-Drop notes.</p>
         <form class="note-form" id="mail-form">
           <label for="mail-input" class="em">Mailbox</label>
-          <input id="mail-input" type="text" placeholder="Leave a note for the next visitor..." />
+          <input id="mail-input" type="text" placeholder="Leave a note or dead-drop..." />
           <button type="submit">Post</button>
+          <button type="button" id="export-btn">Export JSON</button>
         </form>
         <div class="note-list" id="mail-list"></div>
         <div class="nook"><h3>Bathroom (Reset Nook)</h3><p>Unclench your jaw, drink water, take 30 seconds.</p></div>
@@ -128,15 +147,16 @@
 
       <section class="room" id="r-garage">
         <h2>Garage</h2>
-        <p>Weekend builds, bikes, and road-trip stories in plain language.</p>
+        <p>Weekend builds, cargo e-bike runs, and WNC road-trip notes in plain language.</p>
+        <details class="nook"><summary>Field Power &amp; Rig Notes (Tucked)</summary><p>Keep daily rooms calm; stow V2L, solar, and inverter logs in your offline binder.</p></details>
         <div class="nook"><h3>Mudroom</h3><p>Dry boots, trail layers, staged for tomorrow.</p></div>
         <div class="nook"><h3>Basement</h3><p>Records, games, and room to spread out.</p></div>
       </section>
 
       <section class="room" id="r-shack">
         <h2>Radio Shack</h2>
-        <p>KO4WSG · DMR 3230515 · WCARS 146.910 MHz · Simplex 146.520 MHz.</p>
-        <div class="nook"><h3>Treehouse &amp; Attic</h3><p>Ridge sketches, old postcards, and WNC history.</p></div>
+        <p>KO4WSG · DMR 3230515 · WCARS 146.910 MHz · Simplex 146.520 MHz · Meshtastic US 915 MHz Slot 0 (906.875 MHz).</p>
+        <div class="nook"><h3>Treehouse &amp; Attic</h3><p>Ridge sketches, postcards, BBS index, and WNC history.</p></div>
       </section>
 
       <section class="room vault" id="r-bunker">
@@ -174,15 +194,15 @@
       const tBtns = [...document.querySelectorAll("[data-t]")];
       function setTheme(t) {
         document.body.dataset.theme = t; document.documentElement.dataset.theme = t;
-        localStorage.setItem("ko4wsg_t_clean", t);
+        localStorage.setItem("ko4wsg_t_v2", t);
         tBtns.forEach((b) => b.classList.toggle("active", b.dataset.t === t));
       }
       tBtns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
-      setTheme(localStorage.getItem("ko4wsg_t_clean") || "retro-80s");
+      setTheme(localStorage.getItem("ko4wsg_t_v2") || "retro-80s");
 
-      let scale = Number(localStorage.getItem("ko4wsg_s_clean") || "1") || 1;
+      let scale = Number(localStorage.getItem("ko4wsg_s_v2") || "1") || 1;
       const aVal = document.getElementById("a-val");
-      function applyScale() { document.documentElement.style.setProperty("--scale", String(scale)); aVal.textContent = Math.round(scale * 100) + "%"; localStorage.setItem("ko4wsg_s_clean", String(scale)); }
+      function applyScale() { document.documentElement.style.setProperty("--scale", String(scale)); aVal.textContent = Math.round(scale * 100) + "%"; localStorage.setItem("ko4wsg_s_v2", String(scale)); }
       document.getElementById("a-down").addEventListener("click", () => { scale = Math.max(0.85, +(scale - 0.05).toFixed(2)); applyScale(); });
       document.getElementById("a-up").addEventListener("click", () => { scale = Math.min(1.35, +(scale + 0.05).toFixed(2)); applyScale(); });
       applyScale();
@@ -190,8 +210,9 @@
       document.getElementById("print-btn").addEventListener("click", () => window.print());
 
       const list = document.getElementById("mail-list");
+      function getNotes() { return JSON.parse(localStorage.getItem("ko4wsg_m_v2") || "[]"); }
       function render() {
-        const a = JSON.parse(localStorage.getItem("ko4wsg_m_clean") || "[]");
+        const a = getNotes();
         list.innerHTML = "";
         if (!a.length) { const d = document.createElement("div"); d.className = "note-item"; d.textContent = "Mailbox empty."; list.appendChild(d); return; }
         a.forEach((x) => { const d = document.createElement("div"); d.className = "note-item"; d.textContent = x; list.appendChild(d); });
@@ -199,18 +220,24 @@
       document.getElementById("mail-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const inp = document.getElementById("mail-input"); const v = inp.value.trim(); if (!v) return;
-        const a = JSON.parse(localStorage.getItem("ko4wsg_m_clean") || "[]"); a.unshift(v);
-        localStorage.setItem("ko4wsg_m_clean", JSON.stringify(a.slice(0, 20))); inp.value = ""; render();
+        const a = getNotes(); a.unshift(v);
+        localStorage.setItem("ko4wsg_m_v2", JSON.stringify(a.slice(0, 50))); inp.value = ""; render();
+      });
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ callsign: "KO4WSG", grid: "EM85", postcard: "PC-001", notes: getNotes() }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = "ko4wsg-mailbox.json"; a.click();
+        URL.revokeObjectURL(url);
       });
       render();
 
-      const v = (Number(localStorage.getItem("ko4wsg_v_clean") || "0") || 0) + 1; localStorage.setItem("ko4wsg_v_clean", String(v));
+      const v = (Number(localStorage.getItem("ko4wsg_v_v2") || "0") || 0) + 1; localStorage.setItem("ko4wsg_v_v2", String(v));
       document.getElementById("visits").textContent = `Visits: ${v} (local)`;
       function tick() {
         const now = new Date();
         const et = now.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
         document.getElementById("clock").textContent = `${et} ET / ${now.toISOString().slice(11, 16)}Z`;
-        document.getElementById("stamp").textContent = `${now.toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", year: "numeric" })} · EM85 · “jmf quote”`;
+        document.getElementById("stamp").textContent = `${now.toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", year: "numeric" })} · EM85 · PC-001`;
       }
       tick(); setInterval(tick, 30000);
     })();
