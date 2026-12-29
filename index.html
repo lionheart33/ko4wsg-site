@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <meta name="robots" content="noai, noimageai" />
 
-<title>KO4WSG // KO4WSG Home · v38 (EM85)</title>
+<title>KO4WSG // KO4WSG Home · v39 (EM85)</title>
 <style>
   :root {
     /* Master's-level editorial hierarchy: restrained 80s indigo-slate + cyan/amber/magenta */
@@ -447,8 +447,43 @@
     opacity: 0.85;
   }
 
+
+  /* Symmetry & congruity pass (v39): remove segmented bands, enforce clean 1px hairlines & balanced columns */
+  .house-stage::before,
+  .house-stage::after,
+  .room-tile::before,
+  .room-tile::after,
+  [class*="strip"]::before,
+  [class*="band"]::before {
+    display: none !important;
+    content: none !important;
+  }
+  .house-grid, .rooms-grid, .subspace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+  .room-tile, .card {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+  .topbar, .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn, .btn-top, .sub-btn, .btn-bunker {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+    transform: none !important;
+  }
+
 </style>
-<link rel="manifest" href="./manifest.webmanifest">
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 
@@ -917,7 +952,7 @@
       </div>
 
         <ul class="clean small">
-          <li><strong>Power order:</strong> Life-support medical gear → Radio/scanner → Light → Phone SMS.</li>
+          <li><strong>Power order:</strong><p class="small">Life-support &amp; medical gear first (oxygen, CPAP, powered meds), then radio, light, phone. Register with your utility and a neighbor.</p> Radio/scanner &rarr; Headlamp &rarr; Phone SMS &rarr; Medical gear.</li>
           <li><strong>Reunion:</strong> Out-of-area relay, rally landmarks &amp; 3-hour radio check-in windows.</li>
           <li><strong>Zero-grid governance:</strong> Share tools on rotation, keep a written ledger of loans/trades, and protect elders, kids, and animals first.</li>
           <li><strong>Legacy archive:</strong> Export JSON + print 1-page sheets so family history, frequencies, and recipes survive hardware swaps.</li>
