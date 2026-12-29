@@ -4,555 +4,326 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f3ede0" />
-  <meta name="description" content="KO4WSG cozy house floorplan: local amateur radio nets, emergency card, daily postcard, and neighbor swaps with zero tracking." />
-  <title>KO4WSG // Cozy House Floorplan</title>
+  <meta name="description" content="KO4WSG offline-first community broadsheet and cozy house floorplan: local amateur radio nets, emergency sheet, and neighbor swaps." />
+  <title>KO4WSG // Cozy House</title>
   <style>
     :root {
       --bg: #f3ede0;
       --surface: #fffdf8;
       --surface-2: #ece4d4;
       --border: #253342;
-      --border-soft: rgba(37, 51, 66, 0.22);
-      --panel-sheen: rgba(37, 51, 66, 0.04);
+      --border-soft: rgba(37, 51, 66, 0.2);
       --text: #1c1917;
       --muted: #575049;
       --accent: #9a5716;
-      --cyan: #2f5d62;
-      --magenta: #7c4d6b;
       --ok: #2f6f4e;
-      --warn: #9a5716;
-      --shadow-tint: rgba(37, 51, 66, 0.14);
-      --trim-earth: #8c6239;
-      --trim-water: #2f5d62;
-      --trim-fire: #9a5716;
-      --trim-air: #6b5b7b;
-      --trim-metal: #4a607a;
-      --red-surface: #fdf2f2;
-      --red-surface-2: #f9e2e2;
-      --red-border: #b53b3b;
-      --red-accent: #8f2224;
-      --red-text: #2a0c0d;
+      --alert-bg: #8f2224;
+      --alert-fg: #fff6f6;
       --font-size: 16px;
-      --line-height: 1.68;
+      --line-height: 1.65;
     }
     body.theme-retro {
-      --bg: #0f111c;
-      --surface: #161827;
-      --surface-2: #1f2236;
-      --border: #36c5dc;
-      --border-soft: rgba(164, 178, 224, 0.24);
-      --panel-sheen: rgba(54, 197, 220, 0.05);
-      --text: #f3f5fc;
-      --muted: #aab3d1;
-      --accent: #f0a43b;
-      --cyan: #36c5dc;
-      --ok: #58c78b;
-      --warn: #ffbe55;
-      --shadow-tint: rgba(196, 104, 200, 0.28);
-      --trim-earth: #e5b76b;
-      --trim-water: #36c5dc;
-      --trim-fire: #f0a43b;
-      --trim-air: #c468c8;
-      --trim-metal: #77b8e8;
-      --red-surface: #250c12;
-      --red-surface-2: #341018;
-      --red-border: #d94a5a;
-      --red-accent: #ff7f8e;
-      --red-text: #fff0f2;
+      --bg: #0f111c; --surface: #161827; --surface-2: #1f2236;
+      --border: #36c5dc; --border-soft: rgba(164, 178, 224, 0.25);
+      --text: #f3f5fc; --muted: #aab3d1; --accent: #f0a43b; --ok: #58c78b;
     }
     body.theme-amber {
-      --bg: #130f0c;
-      --surface: #1b1612;
-      --surface-2: #251e18;
-      --border: #e8a748;
-      --border-soft: rgba(232, 167, 72, 0.26);
-      --panel-sheen: rgba(232, 167, 72, 0.05);
-      --text: #f6ede0;
-      --muted: #c8b69b;
-      --accent: #e8a748;
-      --cyan: #d48c46;
-      --ok: #78b88a;
-      --warn: #e8a748;
-      --shadow-tint: rgba(232, 167, 72, 0.22);
-      --red-surface: #250c12;
-      --red-surface-2: #341018;
-      --red-border: #d94a5a;
-      --red-accent: #ff7f8e;
-      --red-text: #fff0f2;
+      --bg: #130f0c; --surface: #1b1612; --surface-2: #251e18;
+      --border: #e8a748; --border-soft: rgba(232, 167, 72, 0.26);
+      --text: #f6ede0; --muted: #c8b69b; --accent: #e8a748; --ok: #78b88a;
     }
     body.theme-contrast {
-      --bg: #000000;
-      --surface: #0a0a0a;
-      --surface-2: #151515;
-      --border: #ffffff;
-      --border-soft: rgba(255, 255, 255, 0.55);
-      --panel-sheen: transparent;
-      --text: #ffffff;
-      --muted: #e6e6e6;
-      --accent: #ffd54f;
-      --cyan: #ffffff;
-      --ok: #80f2b0;
-      --warn: #ffd54f;
-      --shadow-tint: rgba(255, 255, 255, 0.2);
-      --red-surface: #1a0508;
-      --red-surface-2: #2b090e;
-      --red-border: #ff7f8e;
-      --red-accent: #ff9aa6;
-      --red-text: #ffffff;
+      --bg: #000; --surface: #0a0a0a; --surface-2: #151515;
+      --border: #fff; --border-soft: rgba(255, 255, 255, 0.55);
+      --text: #fff; --muted: #e6e6e6; --accent: #ffd54f; --ok: #80f2b0;
     }
     body.a11y-large { --font-size: 19px; }
-    body.a11y-dyslexia { font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif; --line-height: 1.92; letter-spacing: 0.03em; }
-    body.a11y-focus *:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 3px; }
+    body.a11y-dyslexia { --line-height: 1.9; letter-spacing: 0.025em; }
+    body.a11y-focus *:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
     body.a11y-calm, body.a11y-calm * { transition: none !important; }
-    body.a11y-dim { filter: brightness(0.88); }
-    body.a11y-single .grid-2, body.a11y-single .deck-grid, body.a11y-single .room-grid, body.a11y-single .hero-actions { grid-template-columns: 1fr !important; }
-
-    .room-surface.room-lamp { background: var(--surface-2); }
-    .room-surface.room-serif { font-family: Georgia, "Times New Roman", serif; }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { font-size: var(--font-size); scroll-behavior: smooth; }
     body {
       margin: 0;
-      background-color: var(--bg);
-      background-image: linear-gradient(to right, var(--panel-sheen) 1px, transparent 1px), linear-gradient(to bottom, var(--panel-sheen) 1px, transparent 1px);
-      background-size: 36px 36px;
+      background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: var(--line-height);
-      overflow-x: hidden;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: #fff; padding: 8px 12px; z-index: 200; font-weight: 700; }
-    .skip-link:focus { left: 8px; top: 8px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.86rem; }
 
-    header.hdr { position: sticky; top: 0; z-index: 90; background: var(--surface); border-bottom: 1.5px solid var(--border); }
-    .hdr-top { max-width: 1020px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .hdr-left, .hdr-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .btn-top, .btn-brand, .btn-alert, .readout, .btn, .sub-btn {
-      font-family: inherit;
-      cursor: pointer;
-      touch-action: manipulation;
+    .bar {
+      position: sticky; top: 0; z-index: 90;
+      background: var(--surface); border-bottom: 1.5px solid var(--border);
     }
-    .btn-top { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); padding: 6px 10px; min-height: 36px; font-size: 0.78rem; }
-    .btn-top.active, .btn-top[aria-expanded="true"] { background: var(--cyan); color: var(--surface); border-color: var(--cyan); font-weight: 700; }
-    .btn-theme-lead { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-    .btn-brand { background: var(--surface); color: var(--text); border: 1.5px solid var(--border-soft); padding: 6px 10px; min-height: 36px; font-weight: 700; letter-spacing: 0.08em; font-size: 0.84rem; }
-    .btn-alert { background: #8f2224; color: #fff6f6; border: 1.5px solid #d94a5a; font-weight: 700; padding: 6px 10px; min-height: 36px; font-size: 0.78rem; }
-    .readout { background: transparent; color: var(--muted); border: 1px solid var(--border-soft); padding: 5px 8px; min-height: 34px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.73rem; }
+    .bar-inner {
+      max-width: 960px; margin: 0 auto; padding: 8px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .bar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    button, .btn {
+      font-family: inherit; cursor: pointer; background: var(--surface-2); color: var(--text);
+      border: 1.5px solid var(--border); padding: 6px 11px; min-height: 36px; font-size: 0.82rem;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    button.primary, .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
+    button.alert { background: var(--alert-bg); color: var(--alert-fg); border-color: var(--alert-bg); font-weight: 700; }
+    button.active { background: var(--border); color: var(--surface); font-weight: 700; }
 
-    .popover-drawer { display: none; max-width: 1020px; margin: 0 auto; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--border-soft); border-bottom: 1.5px solid var(--border); font-size: 0.82rem; position: relative; z-index: 95; }
-    .popover-drawer.open { display: block; }
-    .a11y-drawer.open { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .a11y-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .a11y-group label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--muted); min-height: 34px; }
-    .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 10px; }
-    .palette-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; color: var(--muted); }
-    .palette-field input[type="color"] { width: 100%; height: 36px; padding: 2px; background: var(--surface-2); border: 1px solid var(--border-soft); }
+    .drawer {
+      display: none; max-width: 960px; margin: 0 auto; padding: 12px 14px 16px;
+      background: var(--surface); border-top: 1px dashed var(--border-soft);
+    }
+    .drawer.open { display: block; }
+    .drawer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 8px 0 12px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 0.84rem; }
 
-    .wrap { max-width: 960px; margin: 0 auto; padding: 22px 16px 84px; }
-    .section-gap { margin-bottom: 22px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px 72px; }
+    .room-nav {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .room-nav button { white-space: nowrap; }
+
     .view { display: none; }
     .view.active { display: block; }
 
-    .net-banner, .covenant-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 16px; background: var(--surface-2); border: 1px solid var(--border-soft); border-left: 3px solid var(--accent); font-size: 0.88rem; }
-    .pill-ok { color: var(--ok); font-family: ui-monospace, monospace; font-size: 0.76rem; font-weight: 700; }
-    .pill-warn { color: var(--warn); font-family: ui-monospace, monospace; font-size: 0.76rem; font-weight: 700; }
+    .panel {
+      background: var(--surface); border: 1.5px solid var(--border);
+      padding: 20px; margin-bottom: 16px;
+    }
+    .house-map {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
+    }
+    @media (max-width: 720px) { .house-map { grid-template-columns: 1fr; } }
+    .room-card {
+      text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 14px;
+      background: var(--surface-2); border: 1px solid var(--border-soft); border-left: 4px solid var(--accent);
+    }
+    .room-card strong { font-family: Georgia, serif; font-size: 1rem; }
 
-    .masthead { background: var(--surface); border: 1.5px solid var(--border); box-shadow: 0 5px 0 var(--shadow-tint); padding: 22px 24px; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 18px; align-items: end; }
-    @media (max-width: 760px) { .masthead { grid-template-columns: 1fr; padding: 18px; } }
-    .masthead h1 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 3.4vw, 2.15rem); line-height: 1.18; }
-    .lede { margin: 0 0 14px; color: var(--muted); }
-    .hero-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 680px) { .hero-actions { grid-template-columns: 1fr; } }
-    .hero-cta { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); padding: 12px 14px; min-height: 54px; text-align: left; display: flex; flex-direction: column; gap: 2px; }
-    .hero-cta.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
-    .hero-cta span.sub { font-size: 0.78rem; opacity: 0.9; font-weight: 400; }
-    .telemetry-box { border-left: 2px solid var(--accent); padding-left: 14px; font-size: 0.84rem; color: var(--muted); }
-    .telemetry-box strong { color: var(--text); display: block; font-size: 0.95rem; margin-bottom: 2px; }
-
-    .mailbox-card { background: var(--surface); border: 1.5px solid var(--accent); box-shadow: 0 5px 0 var(--shadow-tint); padding: 22px; }
-    .postcard { background: var(--surface-2); border: 1.5px dashed var(--border); padding: 20px; position: relative; cursor: pointer; }
-    .postcard::before { content: "PORCH POSTCARD"; position: absolute; right: 16px; top: 12px; font-family: ui-monospace, monospace; font-size: 0.65rem; letter-spacing: 0.12em; color: var(--accent); border: 1px solid var(--accent); padding: 2px 6px; }
-    .quote { font-family: Georgia, serif; font-size: 1.06rem; line-height: 1.75; margin: 0 0 12px; max-width: 62ch; padding-right: 110px; }
-    @media (max-width: 600px) { .quote { padding-right: 0; padding-top: 28px; } }
-    .reply-box { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-soft); }
-    .reply-box.open { display: block; }
-
-    .deck-grid, .room-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 780px) { .deck-grid, .room-grid { grid-template-columns: 1fr; } }
-    .deck-tile, .room-tile { background: var(--surface); border: 1px solid var(--border-soft); border-top: 3px solid var(--a, var(--accent)); padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-align: left; color: var(--text); width: 100%; }
-    .room-top { font-weight: 600; display: flex; justify-content: space-between; }
-    .room-hook { font-size: 0.82rem; color: var(--muted); }
-    .room-sub { font-family: ui-monospace, monospace; font-size: 0.67rem; text-transform: uppercase; color: var(--a, var(--accent)); }
-    .more-panel { display: none; background: var(--surface); border: 1.5px solid var(--border-soft); padding: 18px; }
-    .more-panel.open { display: block; }
-
-    .card { background: var(--surface); border: 1px solid var(--border-soft); border-left: 3px solid var(--room-accent, var(--accent)); padding: 20px; }
-    .card h2, .card h3 { margin: 0 0 10px; font-family: Georgia, serif; font-weight: 600; }
-    .muted { color: var(--muted); }
-    .small { font-size: 0.86rem; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .badge { font-family: ui-monospace, monospace; font-size: 0.7rem; padding: 2px 8px; border: 1px solid var(--border); color: var(--text); }
-    .room-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-soft); }
-    .room-toggles, .subspace-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-    .sub-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-soft); padding: 6px 11px; min-height: 36px; font-size: 0.8rem; }
-    .sub-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
-    .sub-panel { display: none; }
-    .sub-panel.active { display: block; }
+    .postcard {
+      background: var(--surface-2); border: 1.5px dashed var(--border); padding: 18px;
+    }
+    .postcard blockquote {
+      margin: 0 0 8px; font-family: Georgia, serif; font-size: 1.05rem;
+    }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
-    input[type="text"], select, textarea { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border-soft); padding: 9px 11px; min-height: 40px; font-family: inherit; font-size: 0.92rem; margin-bottom: 8px; }
-    .btn { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); padding: 8px 13px; min-height: 38px; font-size: 0.84rem; display: inline-flex; align-items: center; gap: 6px; }
-    .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
-    .confession { background: var(--surface-2); border-left: 3px solid var(--trim-air); padding: 11px 13px; margin-bottom: 8px; font-family: Georgia, serif; }
-    .notice { padding: 9px 12px; border: 1px dashed var(--border-soft); background: var(--surface-2); font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
-    .status-line { color: var(--ok); font-size: 0.84rem; min-height: 1.2em; margin-top: 6px; }
-
-    .emergency-view .card { background: var(--red-surface); border-color: var(--red-border); border-left-color: var(--red-accent); color: var(--red-text); }
-    .emergency-view th { background: var(--red-surface-2); }
-    .emergency-view .notice { background: var(--red-surface-2); border-color: var(--red-border); }
-    .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
-    @media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
-    .kpi-box { background: var(--red-surface-2); border: 1px solid var(--red-border); padding: 10px 12px; }
-    .kpi-box strong { display: block; font-family: ui-monospace, monospace; font-size: 0.88rem; color: var(--red-accent); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 10px 0; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+    input, select, textarea {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border-soft); padding: 9px 10px; font-family: inherit; margin-bottom: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
     th, td { border: 1px solid var(--border-soft); padding: 8px 10px; text-align: left; }
     th { background: var(--surface-2); }
-    .table-wrap { width: 100%; overflow-x: auto; }
-    ul.clean { margin: 6px 0; padding-left: 18px; }
-    ul.clean li { margin-bottom: 6px; }
-    audio { width: 100%; margin: 8px 0; }
-    .track { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--surface-2); border: 1px solid var(--border-soft); margin-top: 6px; cursor: pointer; font-size: 0.85rem; }
+    .entry { padding: 8px 10px; border-left: 2px solid var(--accent); background: var(--surface-2); margin-top: 8px; font-size: 0.88rem; }
 
-    footer.ftr { margin-top: 32px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem; color: var(--muted); }
-    .ftr-top, .ftr-links { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-
+    footer {
+      max-width: 960px; margin: 28px auto 0; padding: 14px 0;
+      border-top: 1px solid var(--border-soft); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px; font-size: 0.82rem; color: var(--muted);
+    }
     @media print {
-      header, .popover-drawer, .hero-actions, .room-bar, .subspace-tabs, footer { display: none !important; }
-      body, .card, .mailbox-card, .masthead { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+      .bar, .room-nav, footer, .no-print { display: none !important; }
+      .panel { border: 1px solid #000; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to Floorplan</a>
-  <header class="hdr" id="top-hdr">
-    <div class="hdr-top">
-      <div class="hdr-left">
-        <button type="button" class="btn-top btn-theme-lead" id="btn-theme" title="Cycle visual theme">Theme: Paper</button>
-        <button type="button" class="btn-top" id="btn-palette-toggle" aria-expanded="false" aria-controls="palette-drawer">Colors</button>
-        <button type="button" class="btn-brand" data-view="bio">KO4WSG</button>
-        <button type="button" class="readout" data-view="calendar" id="btn-date">MON DEC 28</button>
-        <button type="button" class="readout" data-view="worldclock" id="btn-clock">ET / UTC</button>
-        <button type="button" class="readout" data-view="garage" id="btn-weather">28801</button>
+  <header class="bar" id="top-bar">
+    <div class="bar-inner">
+      <div class="bar-group">
+        <button type="button" class="primary" data-room="porch">KO4WSG</button>
+        <button type="button" class="mono" data-room="shack" id="hdr-zip">28801</button>
+        <span class="mono small muted" id="hdr-clock">ET / UTC</span>
       </div>
-      <div class="hdr-right">
-        <button type="button" class="btn-top" id="btn-a11y-toggle" aria-expanded="false" aria-controls="a11y-drawer">A11y</button>
-        <button type="button" class="btn-top" id="btn-font-dec" aria-label="Decrease font size">A-</button>
-        <span class="mono small muted" id="scale-label">100%</span>
-        <button type="button" class="btn-top" id="btn-font-inc" aria-label="Increase font size">A+</button>
-        <button type="button" class="btn-top" id="btn-print">Print Card</button>
-        <button type="button" class="btn-alert" data-view="emergency">Emergency Sheet</button>
+      <div class="bar-group">
+        <button type="button" id="btn-settings" aria-expanded="false" aria-controls="settings-drawer">Settings</button>
+        <button type="button" class="alert" data-room="emergency">Emergency Sheet</button>
       </div>
     </div>
-
-    <div class="popover-drawer" id="palette-drawer" aria-label="Custom color drawer">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <strong>Custom Colors</strong>
-        <span class="small muted">Saved on this device; closes on theme change, room switch, Esc, or print.</span>
+    <div class="drawer" id="settings-drawer">
+      <div class="bar-group" style="margin-bottom:10px;">
+        <button type="button" id="btn-theme">Theme: Paper</button>
+        <button type="button" id="btn-font-dec">A-</button>
+        <span class="mono small" id="scale-label">100%</span>
+        <button type="button" id="btn-font-inc">A+</button>
+        <button type="button" id="btn-print">Print Sheet</button>
       </div>
-      <div class="palette-grid">
-        <label class="palette-field">Background <input type="color" id="pal-bg" value="#f3ede0" /></label>
-        <label class="palette-field">Surface <input type="color" id="pal-surface" value="#fffdf8" /></label>
-        <label class="palette-field">Accent <input type="color" id="pal-accent" value="#9a5716" /></label>
-        <label class="palette-field">Border <input type="color" id="pal-border" value="#253342" /></label>
-        <label class="palette-field">Text <input type="color" id="pal-text" value="#1c1917" /></label>
+      <div class="drawer-grid">
+        <label class="small">BG <input type="color" id="c-bg" value="#f3ede0" /></label>
+        <label class="small">Surface <input type="color" id="c-surface" value="#fffdf8" /></label>
+        <label class="small">Accent <input type="color" id="c-accent" value="#9a5716" /></label>
+        <label class="small">Text <input type="color" id="c-text" value="#1c1917" /></label>
       </div>
-      <div class="room-toggles">
-        <button type="button" class="btn" id="btn-pal-apply">Save on my device</button>
-        <button type="button" class="btn" id="btn-pal-reset">Reset</button>
+      <div class="checks">
+        <label><input type="checkbox" id="opt-large" /> Large type</label>
+        <label><input type="checkbox" id="opt-dyslexia" /> Wide spacing</label>
+        <label><input type="checkbox" id="opt-focus" /> Focus rings</label>
+        <label><input type="checkbox" id="opt-calm" /> Reduced motion</label>
       </div>
-    </div>
-
-    <div class="popover-drawer a11y-drawer" id="a11y-drawer" aria-label="Accessibility and backup drawer">
-      <div class="a11y-group">
-        <label><input type="checkbox" id="a11y-large"> Large Type</label>
-        <label><input type="checkbox" id="a11y-dyslexia"> Dyslexia Spacing</label>
-        <label><input type="checkbox" id="a11y-focus"> Focus Rings</label>
-        <label><input type="checkbox" id="a11y-calm"> No Motion</label>
-        <label><input type="checkbox" id="a11y-dim"> Dim Glare</label>
-        <label><input type="checkbox" id="a11y-single"> Single Column</label>
-      </div>
-      <div class="a11y-group">
-        <button type="button" class="readout" id="btn-export">Export JSON</button>
-        <label class="readout" style="cursor:pointer;">Import JSON<input type="file" id="import-json" accept=".json" style="display:none;" /></label>
+      <div class="bar-group">
+        <button type="button" id="btn-pal-save">Apply colors</button>
+        <button type="button" id="btn-pal-reset">Reset colors</button>
+        <button type="button" id="btn-export">Export JSON</button>
+        <label class="btn">Import JSON <input type="file" id="import-json" accept=".json" hidden /></label>
       </div>
     </div>
   </header>
 
-  <main class="wrap" id="main-content" tabindex="-1">
-    <section id="view-home" class="view active">
-      <div class="net-banner section-gap">
-        <div><strong>Next net:</strong> Monday 8:00 PM ET &middot; 146.910 MHz (WCARS, verify PL tone on club site)</div>
-        <div class="room-toggles" style="margin:0;">
-          <button type="button" class="btn" id="btn-ics">Add Monday net to calendar</button>
-          <button type="button" class="btn" data-view="garage">All Nets</button>
-        </div>
-      </div>
+  <main class="wrap">
+    <nav class="room-nav" aria-label="House rooms">
+      <button type="button" class="active" data-room="porch">Porch</button>
+      <button type="button" data-room="shack">Radio Shack</button>
+      <button type="button" data-room="emergency">Emergency Sheet</button>
+      <button type="button" data-room="swaps">Swap Board</button>
+      <button type="button" data-room="archive">Archive &amp; Fiction</button>
+      <button type="button" data-room="workshop">Workshop</button>
+    </nav>
 
-      <div class="masthead section-gap">
-        <div>
-          <h1>A cozy house floorplan for local radio and neighbors.</h1>
-          <p class="lede">Quiet rooms, net times, a one-page emergency sheet, and swaps &mdash; zero tracking ads, no algorithmic feeds.</p>
-          <div class="hero-actions">
-            <button type="button" class="hero-cta primary" data-view="garage">Next net<span class="sub">146.910 &amp; ZIP lookup</span></button>
-            <button type="button" class="hero-cta" data-view="emergency">Emergency sheet<span class="sub">Water, CO &amp; check-in</span></button>
-            <button type="button" class="hero-cta" data-view="classifieds">Swap board<span class="sub">Gear, rides &amp; mutual aid</span></button>
+    <section id="room-porch" class="view active">
+      <div class="panel">
+        <h1 style="margin:0 0 6px;font-family:Georgia,serif;">Cozy House Floorplan</h1>
+        <p class="muted" style="margin:0 0 12px;">Offline-first community broadsheet &amp; local notebook. Zero tracking; verify net tones with club rosters.</p>
+        <div class="postcard">
+          <div class="mono small muted" style="margin-bottom:6px;">PC-001 · PORCH DISPATCH</div>
+          <blockquote>&ldquo;Keep the signal simple, label your backups, and leave the porch light on for neighbors.&rdquo;</blockquote>
+          <div class="small muted">Next scheduled check-in: Monday 8:00 PM ET · WCARS 146.910 MHz</div>
+          <div style="margin-top:10px;">
+            <input type="text" id="pc-input" maxlength="200" placeholder="Leave a local note on this device..." />
+            <button type="button" id="btn-pc-save">Save note</button>
+            <div id="pc-list"></div>
           </div>
         </div>
-        <div class="telemetry-box">
-          <strong id="op-header-badge">Check in as guest</strong>
-          <span>Device-local notebook mode (shared backend not active)</span><br />
-          <span class="mono" id="vis-readout">Browser reloads on this device: 1</span>
-        </div>
-      </div>
-
-      <div class="covenant-strip section-gap">
-        <div><strong>No tracking ads; local sponsors labeled.</strong> <span id="net-pill" class="pill-ok">Checking connection</span> <span id="storage-pill" class="pill-ok" hidden>Storage OK</span></div>
-        <div class="small">Install: browser menu &rarr; Add to Home Screen.</div>
-      </div>
-
-      <div class="mailbox-card section-gap">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <h2 style="margin:0;font-family:Georgia,serif;font-size:1.3rem;">Front Porch Postcard</h2>
-          <span class="badge" id="pc-badge">PC-001</span>
-        </div>
-        <div class="postcard" id="pc-card">
-          <p class="quote" id="pc-quote">&ldquo;My bet (or rather, my hope) 4 2027 is a counterculture movement: more people realizing there&rsquo;s more to life than working, staring at your phone, and buying things. Let&rsquo;s get outside and touch seagrass!&rdquo; &mdash;Shireen Rahimi, marine scientist and National Geographic Explorer</p>
-          <div class="mono small muted" id="pc-meta">[PC-001] Submitted by: Jennifer Fulford &middot; Dec 28, 2026</div>
-          <div class="small muted" style="margin-top:6px;">Tap to open device-local replies (<span id="pc-count">0</span>)</div>
-          <div class="reply-box" id="pc-replies">
-            <div id="pc-reply-list" class="small" style="margin-bottom:8px;"></div>
-            <input type="text" id="pc-reply-input" maxlength="240" placeholder="Callsign or first name + note..." />
-            <button type="button" class="btn" id="btn-pc-reply">Save on my device</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="deck-grid section-gap">
-        <div class="deck-tile" style="--a:var(--trim-metal);"><div><h3>60-Second Prep Task</h3><p class="small muted" id="daily-prompt" style="margin:0;">Confirm your flashlight batteries and write one out-of-area contact on paper.</p></div><button type="button" class="btn" id="btn-next-prompt">Next Task</button></div>
-        <div class="deck-tile" style="--a:var(--trim-earth);"><div><h3>Quick Check-In</h3><p class="small muted" style="margin:0;">Log your callsign or first name and status without creating an account.</p></div><button type="button" class="btn" data-view="emergency">Check In &rarr;</button></div>
-        <div class="deck-tile" style="--a:var(--trim-air);"><div><h3>Floorplan &amp; More Rooms</h3><p class="small muted" style="margin:0;">Audio loops, local history, recipes, drafts, and builder roles.</p></div><button type="button" class="btn" id="btn-toggle-more" aria-expanded="false" aria-controls="more-panel">More Rooms</button></div>
-      </div>
-
-      <div class="more-panel section-gap" id="more-panel" aria-label="Floorplan rooms">
-        <div class="room-bar"><strong style="font-family:Georgia,serif;">Floorplan Rooms</strong><span class="mono small muted">All saves stay on this device</span></div>
-        <div class="room-grid">
-          <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="study"><span class="room-top"><span>Attic Study</span><span>&rarr;</span></span><span class="room-hook">Trace local history, flood marks, and archives.</span><span class="room-sub">Local History</span></button>
-          <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="library"><span class="room-top"><span>Library</span><span>&rarr;</span></span><span class="room-hook">Chapters, notes, and device-local drafts.</span><span class="room-sub">Reading Room</span></button>
-          <button type="button" class="room-tile" style="--a:var(--trim-water);" data-view="confessions"><span class="room-top"><span>Quiet Corner</span><span>&rarr;</span></span><span class="room-hook">Unsent notes kept strictly on this device.</span><span class="room-sub">Private Shelf</span></button>
-          <button type="button" class="room-tile" style="--a:var(--trim-fire);" data-view="kitchen"><span class="room-top"><span>Kitchen</span><span>&rarr;</span></span><span class="room-hook">Pantry hours, swaps, and thermal cooking.</span><span class="room-sub">Food &amp; Craft</span></button>
-          <button type="button" class="room-tile" style="--a:var(--trim-air);" data-view="studio"><span class="room-top"><span>Studio</span><span>&rarr;</span></span><span class="room-hook">Offline audio files and @lionheartube links.</span><span class="room-sub">Audio Bench</span></button>
-          <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="mudroom"><span class="room-top"><span>Mudroom</span><span>&rarr;</span></span><span class="room-hook">Trail bearings and pet-care checklists.</span><span class="room-sub">Trails &amp; Pets</span></button>
-          <button type="button" class="room-tile" style="--a:var(--trim-metal);" data-view="workshop"><span class="room-top"><span>Workshop</span><span>&rarr;</span></span><span class="room-hook">Field guides and printable backups.</span><span class="room-sub">Bench &amp; Guides</span></button>
-          <button type="button" class="room-tile" style="--a:var(--accent);" data-view="join"><span class="room-top"><span>Join the Team</span><span>&rarr;</span></span><span class="room-hook">Builder roles &amp; direct contact notes.</span><span class="room-sub">Core Group</span></button>
-          <button type="button" class="room-tile" style="--a:var(--cyan);" data-view="worldclock"><span class="room-top"><span>World Clock</span><span>&rarr;</span></span><span class="room-hook">ET, UTC, and regional net desks.</span><span class="room-sub">Time Desk</span></button>
+        <div class="house-map">
+          <button type="button" class="room-card" data-room="shack"><strong>Radio Shack</strong><span class="small muted">Nets, repeaters &amp; ZIP lookup</span></button>
+          <button type="button" class="room-card" data-room="emergency"><strong>Emergency Sheet</strong><span class="small muted">Water, CO clearance &amp; check-ins</span></button>
+          <button type="button" class="room-card" data-room="swaps"><strong>Swap Board</strong><span class="small muted">Gear, mutual aid &amp; pantry notes</span></button>
+          <button type="button" class="room-card" data-room="archive"><strong>Archive &amp; Fiction</strong><span class="small muted">Local history &amp; serialized drafts</span></button>
+          <button type="button" class="room-card" data-room="workshop"><strong>Workshop</strong><span class="small muted">Audio bench, calendar &amp; guides</span></button>
+          <button type="button" class="room-card" id="btn-ics"><strong>Monday Net .ICS</strong><span class="small muted">Download weekly calendar event</span></button>
         </div>
       </div>
     </section>
 
-    <section id="view-emergency" class="view emergency-view">
-      <div class="card">
-        <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small" id="bunker-clock">ET / UTC</span></div>
-        <h2>Emergency Sheet</h2>
-        <p class="small" style="margin:0 0 8px;"><strong>Life-safety first:</strong> Call <strong>911</strong> or local dispatch for emergencies. Check-ins here stay on this device only.</p>
-        <div class="kpi-row">
-          <div class="kpi-box"><strong>WATER</strong><span class="small">1 gal/person/day; verify advisories</span></div>
-          <div class="kpi-box"><strong>CO CLEARANCE</strong><span class="small">Stoves &amp; generators outdoors &ge;20 ft</span></div>
-          <div class="kpi-box"><strong>CHECK-IN</strong><span class="small">3-hr windows + out-of-area relay</span></div>
+    <section id="room-shack" class="view">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-family:Georgia,serif;">Radio Shack &amp; Repeaters</h2>
+        <div class="bar-group" style="margin-bottom:8px;">
+          <input type="text" id="zip-input" maxlength="5" placeholder="ZIP (e.g. 28801, 28704, 28786)" style="max-width:260px;margin:0;" />
+          <button type="button" class="primary" id="btn-zip">Sort by distance</button>
         </div>
-        <div class="subspace-tabs">
-          <button type="button" class="sub-btn active" data-sub="em-checkin">Quick Check-In</button>
-          <button type="button" class="sub-btn" data-sub="em-rules">Water &amp; CO</button>
-          <button type="button" class="sub-btn" data-sub="em-reunion">Reunion &amp; Power</button>
-        </div>
-        <div class="sub-panel active" id="sub-em-checkin">
-          <div class="grid-2">
-            <input type="text" id="chk-name" maxlength="24" placeholder="Callsign or first name" />
-            <input type="text" id="chk-area" maxlength="120" placeholder="Area &amp; status (e.g., 28801, listening)" />
-          </div>
-          <div class="room-toggles">
-            <button type="button" class="btn" id="btn-add-chk">Save on my device</button>
-            <button type="button" class="btn" id="btn-chk-template">Fill net template</button>
-            <button type="button" class="btn" id="btn-print-card">Print this card</button>
-          </div>
-          <div id="chk-log" class="small" style="margin-top:8px;"></div>
-        </div>
-        <div class="sub-panel" id="sub-em-rules">
-          <div class="table-wrap">
-            <table><thead><tr><th>Item</th><th>Baseline</th><th>Verify</th></tr></thead><tbody>
-              <tr><td><strong>Water</strong></td><td>1 gal/person/day</td><td>Boil advisory / label %</td></tr>
-              <tr><td><strong>CO Safety</strong></td><td>Outdoors &ge;20 ft from openings</td><td>CO detector active</td></tr>
-              <tr><td><strong>Shelter</strong></td><td>Dry layers, wind block, hydration</td><td>County shelter list</td></tr>
-            </tbody></table>
-          </div>
-        </div>
-        <div class="sub-panel" id="sub-em-reunion">
-          <ul class="clean small">
-            <li><strong>Priority order:</strong> Radio/scanner &rarr; Headlamp &rarr; SMS &rarr; Medical kit.</li>
-            <li><strong>Reunion:</strong> Out-of-area contact + rally landmark + 3-hour listen window.</li>
-          </ul>
-        </div>
+        <table>
+          <thead><tr><th>Net / Repeater</th><th>Freq</th><th>Schedule</th><th>Approx.</th></tr></thead>
+          <tbody id="rep-body"></tbody>
+        </table>
       </div>
     </section>
 
-    <section id="view-garage" class="view">
-      <div class="card room-surface" style="--room-accent:var(--trim-metal);">
-        <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Confirm tones on club sites</span></div>
-        <h2>Local Nets &amp; Repeater Lookup</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <input type="text" id="zip-input" maxlength="10" placeholder="ZIP (28801, 28804, 28704, 28739, 28786, 28202)" style="max-width:320px;margin:0;" />
-          <button type="button" class="btn" id="btn-lookup-zip">Sort by Distance</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Net / Repeater</th><th>Freq</th><th>Schedule</th><th>Distance</th></tr></thead>
-            <tbody id="rep-body">
-              <tr><td>WCARS</td><td class="mono">146.910 MHz</td><td>Mon 8:00 PM ET</td><td class="mono">Fallback</td></tr>
-              <tr><td>BRARC</td><td class="mono">146.640 MHz</td><td>Sun 8:00 PM ET</td><td class="mono">Fallback</td></tr>
-              <tr><td>Blue Ridge Traffic</td><td class="mono">146.610 MHz</td><td>Nightly 9:00 PM ET</td><td class="mono">Fallback</td></tr>
-              <tr><td>Oasis</td><td class="mono">145.190 MHz</td><td>Sun 9:00 PM ET</td><td class="mono">Fallback</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-classifieds" class="view">
-      <div class="card room-surface" style="--room-accent:var(--accent);">
-        <div class="room-bar">
-          <button type="button" class="btn" data-view="home">&larr; Floorplan</button>
-          <div class="room-toggles"><button type="button" class="btn" data-rt="room-lamp">Lamp</button><button type="button" class="btn" data-rt="room-serif">Serif</button></div>
-        </div>
-        <h2>Swap Board</h2>
-        <p class="small muted">Listings stay on your device until a shared backend is wired.</p>
+    <section id="room-emergency" class="view">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-family:Georgia,serif;">Emergency Sheet</h2>
+        <p class="small">Emergencies: call <strong>911</strong>. Water baseline: <strong>1 gal/person/day</strong>. Generators &amp; stoves: outdoors &ge;20 ft from openings.</p>
         <div class="grid-2">
-          <input type="text" id="cls-title" maxlength="80" placeholder="Item, skill, or trade" />
-          <input type="text" id="cls-price" maxlength="40" placeholder="Price or trade (e.g., Swap, Free)" />
+          <input type="text" id="chk-name" maxlength="32" placeholder="Callsign or first name" />
+          <input type="text" id="chk-status" maxlength="120" placeholder="Area &amp; status (e.g. 28801, listening)" />
         </div>
+        <div class="bar-group">
+          <button type="button" class="primary" id="btn-chk-save">Log check-in</button>
+          <button type="button" id="btn-chk-fill">Use net template</button>
+          <button type="button" class="no-print" id="btn-print-em">Print sheet</button>
+        </div>
+        <div id="chk-list"></div>
+      </div>
+    </section>
+
+    <section id="room-swaps" class="view">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-family:Georgia,serif;">Swap Board &amp; Pantry</h2>
         <div class="grid-2">
-          <select id="cls-cat">
-            <option value="Goods &amp; Gear">Goods &amp; Gear</option>
-            <option value="Radio &amp; Mesh">Radio &amp; Mesh</option>
-            <option value="Skills &amp; Labor">Skills &amp; Labor</option>
-            <option value="Rides &amp; Mutual Aid">Rides &amp; Mutual Aid</option>
-            <option value="Local Sponsor (Labeled)">Local Sponsor (Labeled)</option>
+          <input type="text" id="swap-title" maxlength="80" placeholder="Item, pantry swap, or skill" />
+          <select id="swap-kind">
+            <option value="Swap">Swap</option>
+            <option value="Mutual Aid">Mutual Aid</option>
+            <option value="Pantry">Pantry</option>
+            <option value="Sponsor (Labeled)">Sponsor (Labeled)</option>
           </select>
-          <input type="text" id="cls-contact" maxlength="80" placeholder="Neighborhood &amp; public meetup note" />
         </div>
-        <button type="button" class="btn" id="btn-add-cls">Save on my device</button>
-        <div id="cls-list" style="margin-top:12px;"></div>
+        <input type="text" id="swap-note" maxlength="120" placeholder="Area &amp; public meetup note" />
+        <button type="button" class="primary" id="btn-swap-save">Post to local board</button>
+        <div id="swap-list"></div>
       </div>
     </section>
 
-    <section id="view-join" class="view">
-      <div class="card room-surface" style="--room-accent:var(--trim-air);">
-        <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Steward: zerbatec</span></div>
-        <h2>Join the Team &amp; Local Pass</h2>
-        <p class="small muted">Submissions save on this device only. Export JSON to share a backup or contact <code>ko4wsg@ko4wsg.com</code>.</p>
-        <div class="grid-2">
-          <div class="card" style="margin:0;">
-            <h3>Local Member Pass</h3>
-            <input type="text" id="mem-name" maxlength="30" placeholder="Callsign or first name" />
-            <input type="text" id="mem-area" maxlength="40" placeholder="ZIP or area (e.g., 28801)" />
-            <button type="button" class="btn" id="btn-save-mem">Save on my device</button>
-            <div id="mem-status" class="status-line"></div>
-          </div>
-          <div class="card" style="margin:0;">
-            <h3>Roles Needed</h3>
-            <ul class="clean small">
-              <li><strong>Net &amp; Freq Stewards:</strong> Verify schedules and PL tones.</li>
-              <li><strong>Moderators:</strong> Review shared swaps and keep threads calm.</li>
-              <li><strong>Accessibility Testers:</strong> Screen-reader and low-vision checks.</li>
-            </ul>
-          </div>
-        </div>
+    <section id="room-archive" class="view">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-family:Georgia,serif;">Archive, Local History &amp; Drafts</h2>
+        <p class="small muted">Keep regional flood marks, civic notes, and serialized fiction drafts in local storage.</p>
+        <textarea id="draft-text" rows="6" placeholder="Write a draft or local history note..."></textarea>
+        <button type="button" class="primary" id="btn-draft-save">Save draft</button>
+        <span class="small muted" id="draft-status" style="margin-left:8px;"></span>
       </div>
     </section>
 
-    <section id="view-study" class="view"><div class="card room-surface" style="--room-accent:var(--trim-earth);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Local History</span></div><h2>Attic Study &middot; Local History</h2><p class="small muted">Record flood marks, bridge statuses, and civic archives for your own town or county.</p></div></section>
-    <section id="view-library" class="view"><div class="card room-surface" style="--room-accent:var(--trim-earth);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Device-Local</span></div><h2>Library &amp; Drafts</h2><textarea id="attic-draft" rows="4" placeholder="Private draft saved on this device..."></textarea><button type="button" class="btn" id="btn-save-attic">Save on my device</button><div id="attic-msg" class="status-line"></div></div></section>
-    <section id="view-confessions" class="view"><div class="card room-surface" style="--room-accent:var(--trim-air);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Private Shelf</span></div><h2>Quiet Corner</h2><textarea id="regret-input" rows="3" maxlength="500" placeholder="Unsent note (stays on this device only)..."></textarea><button type="button" class="btn" id="btn-add-regret">Save on my device</button><div id="regret-list" style="margin-top:12px;"></div></div></section>
-    <section id="view-kitchen" class="view"><div class="card room-surface" style="--room-accent:var(--trim-fire);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Device-Local</span></div><h2>Kitchen &amp; Pantry Swaps</h2><input type="text" id="food-input" maxlength="200" placeholder="Pantry hours, recipe, or swap..." /><button type="button" class="btn" id="btn-add-food">Save on my device</button><div id="food-list" class="small" style="margin-top:10px;"></div></div></section>
-    <section id="view-studio" class="view"><div class="card room-surface" style="--room-accent:var(--trim-air);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Browser Audio</span></div><h2>Studio</h2><div class="room-toggles"><a class="btn" href="https://www.youtube.com/@lionheartube" target="_blank" rel="noopener noreferrer">@lionheartube &rarr;</a><label class="btn" style="cursor:pointer;">+ Add audio file<input type="file" id="wav-input" accept="audio/*,.wav,.mp3,.m4a" multiple style="display:none;" /></label><button type="button" class="btn" id="btn-clear-audio">Clear</button></div><div class="small muted" id="now-playing">Audio files stay in this browser.</div><audio id="audio-el" controls></audio><div id="track-list"></div></div></section>
-    <section id="view-mudroom" class="view"><div class="card room-surface" style="--room-accent:var(--trim-earth);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Trail Notes</span></div><h2>Mudroom</h2><ul class="clean small"><li>Pack boots, rain shell, paper map, and extra water.</li><li>Keep pet ID, leash, and sensitive-stomach rations together.</li></ul></div></section>
-    <section id="view-workshop" class="view"><div class="card room-surface" style="--room-accent:var(--trim-metal);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Field Guides</span></div><h2>Workshop</h2><ul class="clean small"><li>Print the Emergency Sheet before storm season.</li><li>Keep JSON backups off-device and verify net tones before travel.</li></ul></div></section>
-    <section id="view-bio" class="view"><div class="card room-surface" style="--room-accent:var(--accent);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">KO4WSG</span></div><h2>House Note</h2><p class="small muted">Maintained by zerbatec (KO4WSG) as a zero-tracking community floorplan. No cookies, no analytics scripts, no ad trackers.</p></div></section>
-    <section id="view-worldclock" class="view"><div class="card room-surface" style="--room-accent:var(--accent);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted">Time Desk</span></div><h2>World Clock &amp; UTC</h2><div id="wc-grid" class="grid-2"></div></div></section>
-    <section id="view-calendar" class="view"><div class="card room-surface" style="--room-accent:var(--trim-earth);"><div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Floorplan</button><span class="mono small muted" id="cal-title">CALENDAR</span></div><h2>Calendar</h2><div class="table-wrap" id="cal-grid"></div></div></section>
-
-    <footer class="ftr">
-      <div class="ftr-top">
-        <span>KO4WSG &middot; No tracking ads; local sponsors labeled</span>
-        <span>Steward: ko4wsg@ko4wsg.com</span>
+    <section id="room-workshop" class="view">
+      <div class="panel">
+        <h2 style="margin:0 0 8px;font-family:Georgia,serif;">Workshop &amp; Audio Bench</h2>
+        <div class="bar-group" style="margin-bottom:10px;">
+          <label class="btn">Load local audio <input type="file" id="audio-files" accept="audio/*" multiple hidden /></label>
+          <button type="button" id="btn-audio-clear">Clear list</button>
+          <a class="btn" href="https://wcars-club.org/index.php/resources/nets/" target="_blank" rel="noopener noreferrer">WCARS Nets</a>
+          <a class="btn" href="https://www.youtube.com/@lionheartube" target="_blank" rel="noopener noreferrer">@lionheartube</a>
+        </div>
+        <div class="small muted" id="audio-now">Local playback only; files never leave your browser.</div>
+        <audio id="audio-player" controls style="width:100%;margin:8px 0;"></audio>
+        <div id="audio-list"></div>
+        <div id="cal-grid" style="margin-top:14px;"></div>
       </div>
-      <div class="ftr-links">
-        <a href="https://wcars-club.org/index.php/resources/nets/" target="_blank" rel="noopener noreferrer">WCARS Nets</a>
-        <a href="https://www.drivenc.gov/" target="_blank" rel="noopener noreferrer">DriveNC</a>
-        <a href="https://www.weather.gov/gsp/" target="_blank" rel="noopener noreferrer">NWS AVL</a>
-        <a href="https://meshtastic.org/" target="_blank" rel="noopener noreferrer">Meshtastic</a>
-      </div>
-    </footer>
+    </section>
   </main>
+
+  <footer>
+    <span>KO4WSG · zerbatec · Offline-first local notebook</span>
+    <span class="mono">ko4wsg@ko4wsg.com</span>
+  </footer>
 
   <script>
   (function(){
-    var NS = "ko4wsg_cozy_v1_";
-    var storageOk = true;
-    function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-    function g(k,f){ try{ var r=localStorage.getItem(NS+k); return r?JSON.parse(r):f; }catch(_){ storageOk=false; return f; } }
-    function s(k,v){ try{ localStorage.setItem(NS+k,JSON.stringify(v)); return true; }catch(_){ storageOk=false; return false; } }
-    function isHex(v){ return /^#[0-9a-fA-F]{6}$/.test(String(v||'')); }
+    var NS = "ko4wsg_baseline_v1_";
+    function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+    function read(k,d){ try{ var v=localStorage.getItem(NS+k); return v?JSON.parse(v):d; }catch(_){ return d; } }
+    function write(k,v){ try{ localStorage.setItem(NS+k,JSON.stringify(v)); }catch(_){} }
 
-    var palBtn = document.getElementById('btn-palette-toggle'), palDrawer = document.getElementById('palette-drawer');
-    var a11yBtn = document.getElementById('btn-a11y-toggle'), a11yDrawer = document.getElementById('a11y-drawer');
-    function setDrawer(which, open){
-      var isPal = which === 'palette';
-      var d = isPal?palDrawer:a11yDrawer, b = isPal?palBtn:a11yBtn;
-      var od = isPal?a11yDrawer:palDrawer, ob = isPal?a11yBtn:palBtn;
-      d.classList.toggle('open', open); b.classList.toggle('active', open); b.setAttribute('aria-expanded', open?'true':'false');
-      if(open){ od.classList.remove('open'); ob.classList.remove('active'); ob.setAttribute('aria-expanded','false'); }
-    }
-    function closeAllDrawers(){ setDrawer('palette', false); setDrawer('a11y', false); }
-    palBtn.addEventListener('click', function(){ setDrawer('palette', !palDrawer.classList.contains('open')); });
-    a11yBtn.addEventListener('click', function(){ setDrawer('a11y', !a11yDrawer.classList.contains('open')); });
-
-    var moreBtn = document.getElementById('btn-toggle-more'), morePanel = document.getElementById('more-panel');
-    moreBtn.addEventListener('click', function(){ var o = morePanel.classList.toggle('open'); moreBtn.setAttribute('aria-expanded', o?'true':'false'); });
-
-    document.addEventListener('click', function(e){
-      if(!e.target.closest || !e.target.closest('#top-hdr')) closeAllDrawers();
-      var v = e.target.closest ? e.target.closest('[data-view]') : null;
-      if(v){ e.preventDefault(); closeAllDrawers(); openView(v.getAttribute('data-view')); return; }
-      var rt = e.target.closest ? e.target.closest('[data-rt]') : null;
-      if(rt){ var sf = rt.closest('.room-surface'); if(sf){ sf.classList.toggle(rt.getAttribute('data-rt')); rt.classList.toggle('active'); } return; }
-      var sub = e.target.closest ? e.target.closest('[data-sub]') : null;
-      if(sub){ var bar = sub.parentElement, p = bar.parentElement; bar.querySelectorAll('.sub-btn').forEach(function(b){b.classList.remove('active');}); sub.classList.add('active'); p.querySelectorAll('.sub-panel').forEach(function(x){x.classList.remove('active');}); var t = document.getElementById('sub-'+sub.getAttribute('data-sub')); if(t) t.classList.add('active'); return; }
-      var pc = e.target.closest ? e.target.closest('#pc-card') : null;
-      if(pc && !e.target.closest('#pc-replies')) document.getElementById('pc-replies').classList.toggle('open');
+    var settingsBtn = document.getElementById('btn-settings');
+    var drawer = document.getElementById('settings-drawer');
+    function closeDrawer(){ drawer.classList.remove('open'); settingsBtn.setAttribute('aria-expanded','false'); }
+    settingsBtn.addEventListener('click', function(){
+      var open = drawer.classList.toggle('open');
+      settingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAllDrawers(); });
-    window.addEventListener('beforeprint', closeAllDrawers);
 
-    function openView(id){
-      document.querySelectorAll('.view').forEach(function(el){ el.classList.remove('active'); });
-      (document.getElementById('view-'+id) || document.getElementById('view-home')).classList.add('active');
-      try{ history.replaceState(null,'','#'+id); }catch(_){}
-      var m = document.getElementById('main-content'); if(m) m.focus({preventScroll:true});
+    function openRoom(name){
+      closeDrawer();
+      document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+      var target = document.getElementById('room-' + name) || document.getElementById('room-porch');
+      target.classList.add('active');
+      document.querySelectorAll('.room-nav button').forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-room') === name);
+      });
+      try{ history.replaceState(null,'','#'+name); }catch(_){}
       window.scrollTo(0,0);
     }
+    document.addEventListener('click', function(e){
+      var r = e.target.closest ? e.target.closest('[data-room]') : null;
+      if(r){ e.preventDefault(); openRoom(r.getAttribute('data-room')); }
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDrawer(); });
 
     var THEMES = [
       {cls:'', label:'Theme: Paper'},
@@ -560,98 +331,70 @@
       {cls:'theme-amber', label:'Theme: Amber'},
       {cls:'theme-contrast', label:'Theme: Contrast'}
     ];
-    var ti = g('theme_idx', 0); if(typeof ti!=='number'||ti<0||ti>=THEMES.length) ti=0;
-    function clearPal(){ ['--bg','--surface','--accent','--border','--text'].forEach(function(p){document.documentElement.style.removeProperty(p);}); }
-    function applyPal(){
-      var p=g('palette',null); if(!p) return;
-      [['bg','--bg','pal-bg'],['surface','--surface','pal-surface'],['accent','--accent','pal-accent'],['border','--border','pal-border'],['text','--text','pal-text']].forEach(function(x){
-        if(isHex(p[x[0]])){document.documentElement.style.setProperty(x[1],p[x[0]]);document.getElementById(x[2]).value=p[x[0]];}
-      });
-    }
-    function applyTheme(idx){
-      ti=idx%THEMES.length;
+    var ti = Number(read('theme', 0)) || 0;
+    function applyTheme(i){
+      ti = ((i % THEMES.length) + THEMES.length) % THEMES.length;
       document.body.classList.remove('theme-retro','theme-amber','theme-contrast');
       if(THEMES[ti].cls) document.body.classList.add(THEMES[ti].cls);
-      document.getElementById('btn-theme').textContent=THEMES[ti].label;
-      s('theme_idx',ti);
+      document.getElementById('btn-theme').textContent = THEMES[ti].label;
+      write('theme', ti);
     }
-    document.getElementById('btn-theme').addEventListener('click', function(){ closeAllDrawers(); clearPal(); s('palette',null); applyTheme(ti+1); });
-    document.getElementById('btn-pal-apply').addEventListener('click', function(){ s('palette',{bg:document.getElementById('pal-bg').value,surface:document.getElementById('pal-surface').value,accent:document.getElementById('pal-accent').value,border:document.getElementById('pal-border').value,text:document.getElementById('pal-text').value}); applyPal(); closeAllDrawers(); });
-    document.getElementById('btn-pal-reset').addEventListener('click', function(){ s('palette',null); clearPal(); closeAllDrawers(); });
-
-    var scale = g('scale', 100);
-    function setScale(v){ scale=Math.max(80,Math.min(140,Number(v)||100)); document.documentElement.style.setProperty('--font-size',(16*scale/100)+'px'); document.getElementById('scale-label').textContent=scale+'%'; s('scale',scale); }
-    document.getElementById('btn-font-dec').addEventListener('click', function(){ closeAllDrawers(); setScale(scale-10); });
-    document.getElementById('btn-font-inc').addEventListener('click', function(){ closeAllDrawers(); setScale(scale+10); });
-    document.getElementById('btn-print').addEventListener('click', function(){ closeAllDrawers(); openView('emergency'); window.print(); });
-    var printCardBtn = document.getElementById('btn-print-card'); if(printCardBtn) printCardBtn.addEventListener('click', function(){ closeAllDrawers(); window.print(); });
-
-    var A11Y = ['a11y-large','a11y-dyslexia','a11y-focus','a11y-calm','a11y-dim','a11y-single'], savedA11y = g('a11y',{});
-    A11Y.forEach(function(k){ var el=document.getElementById(k), ch=Boolean(savedA11y[k]); el.checked=ch; document.body.classList.toggle(k,ch); el.addEventListener('change', function(){ document.body.classList.toggle(k,el.checked); var c=g('a11y',{}); c[k]=el.checked; s('a11y',c); }); });
-
-    var TASKS = [
-      'Confirm your flashlight batteries and write one out-of-area contact on paper.',
-      'Check your handheld charger cable and keep a printed net card in your bag.',
-      'Test one local check-in note and export a JSON backup.'
-    ], tIdx=0;
-    document.getElementById('btn-next-prompt').addEventListener('click', function(){ tIdx=(tIdx+1)%TASKS.length; document.getElementById('daily-prompt').textContent=TASKS[tIdx]; });
-
-    var reloads = (Number(g('reloads',0))||0)+1; s('reloads',reloads);
-    document.getElementById('vis-readout').textContent = 'Browser reloads on this device: '+reloads;
-
-    document.getElementById('btn-ics').addEventListener('click', function(){
-      var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//KO4WSG//Net//EN','BEGIN:VEVENT','UID:wcars-monday@ko4wsg.com','DTSTART:20270104T010000Z','DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY=MO','SUMMARY:WCARS Net (146.910 MHz - verify PL tone)','END:VEVENT','END:VCALENDAR'].join('\r\n');
-      var b = new Blob([ics],{type:'text/calendar'}); var u = URL.createObjectURL(b); var a = document.createElement('a'); a.href=u; a.download='wcars-monday-net.ics'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(u);},1000);
+    document.getElementById('btn-theme').addEventListener('click', function(){
+      ['--bg','--surface','--accent','--text'].forEach(function(p){ document.documentElement.style.removeProperty(p); });
+      write('pal', null);
+      applyTheme(ti + 1);
     });
 
-    var ZONES = [['Local / ET','America/New_York'],['UTC','UTC'],['London','Europe/London'],['Lisbon','Europe/Lisbon'],['Los Angeles','America/Los_Angeles']];
-    function clock(){
+    function applyPal(){
+      var p = read('pal', null); if(!p) return;
+      if(p.bg) document.documentElement.style.setProperty('--bg', p.bg);
+      if(p.surface) document.documentElement.style.setProperty('--surface', p.surface);
+      if(p.accent) document.documentElement.style.setProperty('--accent', p.accent);
+      if(p.text) document.documentElement.style.setProperty('--text', p.text);
+    }
+    document.getElementById('btn-pal-save').addEventListener('click', function(){
+      write('pal', {
+        bg: document.getElementById('c-bg').value,
+        surface: document.getElementById('c-surface').value,
+        accent: document.getElementById('c-accent').value,
+        text: document.getElementById('c-text').value
+      });
+      applyPal(); closeDrawer();
+    });
+    document.getElementById('btn-pal-reset').addEventListener('click', function(){
+      ['--bg','--surface','--accent','--text'].forEach(function(p){ document.documentElement.style.removeProperty(p); });
+      write('pal', null); closeDrawer();
+    });
+
+    var scale = Number(read('scale', 100)) || 100;
+    function setScale(v){
+      scale = Math.max(85, Math.min(135, v));
+      document.documentElement.style.setProperty('--font-size', (16 * scale / 100) + 'px');
+      document.getElementById('scale-label').textContent = scale + '%';
+      write('scale', scale);
+    }
+    document.getElementById('btn-font-dec').addEventListener('click', function(){ setScale(scale - 10); });
+    document.getElementById('btn-font-inc').addEventListener('click', function(){ setScale(scale + 10); });
+    document.getElementById('btn-print').addEventListener('click', function(){ closeDrawer(); openRoom('emergency'); window.print(); });
+    document.getElementById('btn-print-em').addEventListener('click', function(){ window.print(); });
+
+    var OPTS = [['opt-large','a11y-large'],['opt-dyslexia','a11y-dyslexia'],['opt-focus','a11y-focus'],['opt-calm','a11y-calm']];
+    var savedOpts = read('opts', {});
+    OPTS.forEach(function(pair){
+      var el = document.getElementById(pair[0]), on = Boolean(savedOpts[pair[0]]);
+      el.checked = on; document.body.classList.toggle(pair[1], on);
+      el.addEventListener('change', function(){
+        document.body.classList.toggle(pair[1], el.checked);
+        savedOpts[pair[0]] = el.checked; write('opts', savedOpts);
+      });
+    });
+
+    function tick(){
       var n = new Date();
       var et = n.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
-      var dt = n.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'}).toUpperCase();
       var utc = n.toISOString().slice(11,16) + ' UTC';
-      var dEl = document.getElementById('btn-date'), cEl = document.getElementById('btn-clock'), bEl = document.getElementById('bunker-clock');
-      if(dEl) dEl.textContent = dt;
-      if(cEl) cEl.textContent = et + ' / ' + utc;
-      if(bEl) bEl.textContent = et + ' / ' + utc;
-      var wc = document.getElementById('wc-grid');
-      if(wc){
-        wc.innerHTML = ZONES.map(function(z){
-          var t = n.toLocaleTimeString('en-US',{timeZone:z[1],hour:'2-digit',minute:'2-digit',second:'2-digit'});
-          var d = n.toLocaleDateString('en-US',{timeZone:z[1],weekday:'short',month:'short',day:'numeric'});
-          return '<div class="notice" style="margin:0;"><strong>'+esc(z[0])+'</strong><div class="mono" style="font-size:1.1rem;color:var(--text);">'+esc(t)+'</div><div class="small muted">'+esc(d)+'</div></div>';
-        }).join('');
-      }
+      document.getElementById('hdr-clock').textContent = et + ' / ' + utc;
     }
-
-    function updateStatus(){
-      var np = document.getElementById('net-pill');
-      if(np){ var on = navigator.onLine; np.textContent = on ? 'Online' : 'Offline (device-local)'; np.className = on ? 'pill-ok' : 'pill-warn'; }
-      var sp = document.getElementById('storage-pill');
-      if(sp){ sp.hidden = false; sp.textContent = storageOk ? 'Storage OK' : 'Storage restricted'; sp.className = storageOk ? 'pill-ok' : 'pill-warn'; }
-    }
-    window.addEventListener('online', updateStatus); window.addEventListener('offline', updateStatus);
-
-    function renderPc(){
-      var arr = g('pc_replies', []), list = document.getElementById('pc-reply-list'), cnt = document.getElementById('pc-count');
-      if(cnt) cnt.textContent = arr.length;
-      if(list) list.innerHTML = arr.length ? arr.map(function(x){ return '<div style="padding:4px 0;border-bottom:1px dotted var(--border-soft);"><strong>'+esc(x.t)+'</strong> &middot; '+esc(x.m)+'</div>'; }).join('') : '<div class="muted">No replies saved on this device yet.</div>';
-    }
-    document.getElementById('btn-pc-reply').addEventListener('click', function(){
-      var inp = document.getElementById('pc-reply-input'), val = (inp.value||'').trim(); if(!val) return;
-      var arr = g('pc_replies', []); arr.unshift({t:new Date().toLocaleDateString(), m:val}); s('pc_replies', arr.slice(0,50)); inp.value=''; renderPc();
-    });
-
-    function renderChk(){ var arr = g('chk_log', []), el = document.getElementById('chk-log'); if(!el) return; el.innerHTML = arr.length ? arr.map(function(x){ return '<div class="notice" style="margin-bottom:6px;"><strong>'+esc(x.n)+'</strong> ('+esc(x.t)+')<br>'+esc(x.a)+'</div>'; }).join('') : '<div class="muted">No check-ins saved on this device yet.</div>'; }
-    document.getElementById('btn-add-chk').addEventListener('click', function(){
-      var n = (document.getElementById('chk-name').value||'').trim()||'Guest', a = (document.getElementById('chk-area').value||'').trim(); if(!a) return;
-      var arr = g('chk_log', []); arr.unshift({n:n, a:a, t:new Date().toLocaleString()}); s('chk_log', arr.slice(0,30)); document.getElementById('chk-area').value=''; renderChk();
-    });
-    document.getElementById('btn-chk-template').addEventListener('click', function(){
-      var mem = g('member', {});
-      document.getElementById('chk-name').value = mem.name || 'KO4WSG';
-      document.getElementById('chk-area').value = (mem.area || '28801') + ', listening on 146.910';
-    });
 
     var ZIPS = {'28801':[35.5951,-82.5515],'28804':[35.6371,-82.5612],'28704':[35.4832,-82.5337],'28739':[35.3187,-82.4609],'28786':[35.4887,-82.9887],'28202':[35.2271,-80.8431]};
     var REPS = [
@@ -660,63 +403,108 @@
       {name:'Blue Ridge Traffic',freq:'146.610 MHz',sched:'Nightly 9:00 PM ET',lat:35.595,lon:-82.552},
       {name:'Oasis',freq:'145.190 MHz',sched:'Sun 9:00 PM ET',lat:35.425,lon:-83.320}
     ];
-    function distMi(a1,o1,a2,o2){ var R=3958.8,r=Math.PI/180,da=(a2-a1)*r,d0=(o2-o1)*r,x=Math.sin(da/2)*Math.sin(da/2)+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(d0/2)*Math.sin(d0/2); return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); }
-    document.getElementById('btn-lookup-zip').addEventListener('click', function(){
-      var z=(document.getElementById('zip-input').value||'').trim().slice(0,5), coords=ZIPS[z], body=document.getElementById('rep-body'); if(!body) return;
-      if(!coords){ body.innerHTML=REPS.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="mono">'+esc(r.freq)+'</td><td>'+esc(r.sched)+'</td><td class="mono">ZIP not in table</td></tr>';}).join(''); return; }
-      body.innerHTML=REPS.map(function(r){return {name:r.name,freq:r.freq,sched:r.sched,d:distMi(coords[0],coords[1],r.lat,r.lon)};}).sort(function(a,b){return a.d-b.d;}).map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="mono">'+esc(r.freq)+'</td><td>'+esc(r.sched)+'</td><td class="mono">~'+r.d.toFixed(1)+' mi</td></tr>';}).join('');
-    });
-
-    function renderCls(){ var arr=g('classifieds',[]), el=document.getElementById('cls-list'); if(!el) return; el.innerHTML=arr.length?arr.map(function(x){return '<div class="notice" style="margin-bottom:8px;"><strong>'+esc(x.title)+'</strong> &middot; <span class="mono">'+esc(x.price)+'</span><div class="small muted">'+esc(x.cat)+' &middot; '+esc(x.contact)+'</div></div>';}).join(''):'<div class="small muted">No listings saved on this device yet.</div>'; }
-    document.getElementById('btn-add-cls').addEventListener('click', function(){
-      var t=(document.getElementById('cls-title').value||'').trim(); if(!t) return;
-      var arr=g('classifieds',[]); arr.unshift({title:t,price:(document.getElementById('cls-price').value||'Swap').trim(),cat:document.getElementById('cls-cat').value,contact:(document.getElementById('cls-contact').value||'').trim()});
-      s('classifieds',arr.slice(0,50)); document.getElementById('cls-title').value=''; document.getElementById('cls-price').value=''; document.getElementById('cls-contact').value=''; renderCls();
-    });
-
-    function renderMem(){ var m=g('member',{}), badge=document.getElementById('op-header-badge'); if(badge) badge.textContent=m.name?(m.name+(m.area?' ('+m.area+')':'')):'Check in as guest'; var nEl=document.getElementById('mem-name'), aEl=document.getElementById('mem-area'); if(nEl&&m.name) nEl.value=m.name; if(aEl&&m.area) aEl.value=m.area; }
-    document.getElementById('btn-save-mem').addEventListener('click', function(){ s('member',{name:(document.getElementById('mem-name').value||'').trim(),area:(document.getElementById('mem-area').value||'').trim()}); renderMem(); document.getElementById('mem-status').textContent='Saved on this device.'; });
-
-    var adEl=document.getElementById('attic-draft'); if(adEl) adEl.value=g('attic_draft','');
-    document.getElementById('btn-save-attic').addEventListener('click', function(){ s('attic_draft',document.getElementById('attic-draft').value||''); document.getElementById('attic-msg').textContent='Draft saved on this device.'; });
-
-    function renderRegrets(){ var arr=g('regrets',[]), el=document.getElementById('regret-list'); if(!el) return; el.innerHTML=arr.map(function(x){return '<div class="confession">'+esc(x.m)+'<div class="mono small muted">'+esc(x.t)+'</div></div>';}).join(''); }
-    document.getElementById('btn-add-regret').addEventListener('click', function(){ var inp=document.getElementById('regret-input'), v=(inp.value||'').trim(); if(!v) return; var arr=g('regrets',[]); arr.unshift({m:v,t:new Date().toLocaleString()}); s('regrets',arr.slice(0,50)); inp.value=''; renderRegrets(); });
-
-    function renderFood(){ var arr=g('food_notes',[]), el=document.getElementById('food-list'); if(!el) return; el.innerHTML=arr.map(function(x){return '<div class="notice" style="margin-bottom:6px;">'+esc(x.m)+' <span class="muted">('+esc(x.t)+')</span></div>';}).join(''); }
-    document.getElementById('btn-add-food').addEventListener('click', function(){ var inp=document.getElementById('food-input'), v=(inp.value||'').trim(); if(!v) return; var arr=g('food_notes',[]); arr.unshift({m:v,t:new Date().toLocaleDateString()}); s('food_notes',arr.slice(0,50)); inp.value=''; renderFood(); });
-
-    var audioUrls=[];
-    document.getElementById('wav-input').addEventListener('change', function(e){
-      var files=Array.prototype.slice.call(e.target.files||[]), list=document.getElementById('track-list'), player=document.getElementById('audio-el'), np=document.getElementById('now-playing');
-      files.forEach(function(f){ var u=URL.createObjectURL(f); audioUrls.push(u); var div=document.createElement('div'); div.className='track'; div.innerHTML='<span>'+esc(f.name)+'</span><span class="mono small muted">Play</span>'; div.addEventListener('click', function(){ player.src=u; player.play().catch(function(){}); if(np) np.textContent='Playing: '+f.name; }); if(list) list.appendChild(div); });
-    });
-    document.getElementById('btn-clear-audio').addEventListener('click', function(){
-      audioUrls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(_){}}); audioUrls=[]; var list=document.getElementById('track-list'); if(list) list.innerHTML=''; var player=document.getElementById('audio-el'); if(player){player.pause();player.removeAttribute('src');player.load();} var np=document.getElementById('now-playing'); if(np) np.textContent='Audio files stay in this browser.';
-    });
-
-    function renderCal(){
-      var n=new Date(), y=n.getFullYear(), m=n.getMonth(), title=document.getElementById('cal-title'), grid=document.getElementById('cal-grid');
-      if(title) title.textContent=n.toLocaleDateString('en-US',{month:'long',year:'numeric'}).toUpperCase();
-      if(!grid) return;
-      var first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
-      var html='<table><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody><tr>';
-      for(var i=0;i<first;i++) html+='<td></td>';
-      for(var d=1;d<=days;d++){ var today=d===n.getDate()?' style="background:var(--accent);color:#fff;font-weight:700;"':''; html+='<td'+today+'>'+d+'</td>'; if((first+d)%7===0&&d<days) html+='</tr><tr>'; }
-      html+='</tr></tbody></table>'; grid.innerHTML=html;
+    function renderReps(zip){
+      var c = ZIPS[(zip||'').trim().slice(0,5)];
+      var rows = REPS.map(function(r){
+        var d = null;
+        if(c){
+          var R=3958.8, rad=Math.PI/180, da=(r.lat-c[0])*rad, doff=(r.lon-c[1])*rad;
+          var a=Math.sin(da/2)*Math.sin(da/2)+Math.cos(c[0]*rad)*Math.cos(r.lat*rad)*Math.sin(doff/2)*Math.sin(doff/2);
+          d = 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+        }
+        return {name:r.name, freq:r.freq, sched:r.sched, d:d};
+      });
+      if(c) rows.sort(function(a,b){ return a.d - b.d; });
+      document.getElementById('rep-body').innerHTML = rows.map(function(r){
+        return '<tr><td>'+esc(r.name)+'</td><td class="mono">'+esc(r.freq)+'</td><td>'+esc(r.sched)+'</td><td class="mono">'+(r.d==null?'—':'~'+r.d.toFixed(1)+' mi')+'</td></tr>';
+      }).join('');
     }
+    document.getElementById('btn-zip').addEventListener('click', function(){
+      var z = document.getElementById('zip-input').value.trim();
+      if(z) document.getElementById('hdr-zip').textContent = z;
+      renderReps(z);
+    });
+
+    function renderList(key, targetId, fmt){
+      var arr = read(key, []);
+      document.getElementById(targetId).innerHTML = arr.map(fmt).join('');
+    }
+    function renderAll(){
+      renderList('pc','pc-list',function(x){ return '<div class="entry"><strong>'+esc(x.t)+'</strong> · '+esc(x.m)+'</div>'; });
+      renderList('chk','chk-list',function(x){ return '<div class="entry"><strong>'+esc(x.n)+'</strong> ('+esc(x.t)+') · '+esc(x.s)+'</div>'; });
+      renderList('swaps','swap-list',function(x){ return '<div class="entry"><strong>'+esc(x.title)+'</strong> <span class="mono small">['+esc(x.kind)+']</span><div class="small muted">'+esc(x.note)+'</div></div>'; });
+    }
+    document.getElementById('btn-pc-save').addEventListener('click', function(){
+      var el = document.getElementById('pc-input'), v = el.value.trim(); if(!v) return;
+      var arr = read('pc',[]); arr.unshift({t:new Date().toLocaleDateString(),m:v}); write('pc',arr.slice(0,40)); el.value=''; renderAll();
+    });
+    document.getElementById('btn-chk-save').addEventListener('click', function(){
+      var n = document.getElementById('chk-name').value.trim() || 'KO4WSG';
+      var s = document.getElementById('chk-status').value.trim(); if(!s) return;
+      var arr = read('chk',[]); arr.unshift({n:n,s:s,t:new Date().toLocaleTimeString()}); write('chk',arr.slice(0,30)); document.getElementById('chk-status').value=''; renderAll();
+    });
+    document.getElementById('btn-chk-fill').addEventListener('click', function(){
+      document.getElementById('chk-name').value = 'KO4WSG';
+      document.getElementById('chk-status').value = '28801 · monitoring 146.910';
+    });
+    document.getElementById('btn-swap-save').addEventListener('click', function(){
+      var title = document.getElementById('swap-title').value.trim(); if(!title) return;
+      var arr = read('swaps',[]);
+      arr.unshift({title:title, kind:document.getElementById('swap-kind').value, note:document.getElementById('swap-note').value.trim()});
+      write('swaps',arr.slice(0,50));
+      document.getElementById('swap-title').value=''; document.getElementById('swap-note').value=''; renderAll();
+    });
+
+    var draftEl = document.getElementById('draft-text');
+    draftEl.value = read('draft','');
+    document.getElementById('btn-draft-save').addEventListener('click', function(){
+      write('draft', draftEl.value);
+      document.getElementById('draft-status').textContent = 'Saved locally.';
+    });
+
+    var urls = [];
+    document.getElementById('audio-files').addEventListener('change', function(e){
+      var list = document.getElementById('audio-list'), player = document.getElementById('audio-player');
+      Array.prototype.slice.call(e.target.files||[]).forEach(function(f){
+        var u = URL.createObjectURL(f); urls.push(u);
+        var b = document.createElement('button'); b.type='button'; b.className='entry'; b.style.display='block'; b.style.width='100%'; b.style.textAlign='left';
+        b.textContent = f.name;
+        b.addEventListener('click', function(){ player.src=u; player.play().catch(function(){}); document.getElementById('audio-now').textContent='Playing: '+f.name; });
+        list.appendChild(b);
+      });
+    });
+    document.getElementById('btn-audio-clear').addEventListener('click', function(){
+      urls.forEach(function(u){ try{URL.revokeObjectURL(u);}catch(_){} }); urls=[];
+      document.getElementById('audio-list').innerHTML='';
+      var p = document.getElementById('audio-player'); p.pause(); p.removeAttribute('src'); p.load();
+      document.getElementById('audio-now').textContent='Local playback only; files never leave your browser.';
+    });
+
+    document.getElementById('btn-ics').addEventListener('click', function(){
+      var ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:20270104T010000Z','DURATION:PT1H','RRULE:FREQ=WEEKLY;BYDAY=MO','SUMMARY:WCARS Net (146.910 MHz)','END:VEVENT','END:VCALENDAR'].join('\r\n');
+      var a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download='wcars-net.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
 
     document.getElementById('btn-export').addEventListener('click', function(){
-      var data={}; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf(NS)===0) data[k.slice(NS.length)]=g(k.slice(NS.length),null); }
-      var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download='ko4wsg-cozy-backup.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(u);},1000);
+      var out = {};
+      for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k && k.indexOf(NS)===0) out[k.slice(NS.length)]=read(k.slice(NS.length),null); }
+      var a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})); a.download='ko4wsg-backup.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
     });
     document.getElementById('import-json').addEventListener('change', function(e){
-      var f=e.target.files&&e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var obj=JSON.parse(r.result); Object.keys(obj||{}).forEach(function(k){s(k,obj[k]);}); location.reload(); }catch(_){} }; r.readAsText(f);
+      var f = e.target.files && e.target.files[0]; if(!f) return;
+      var r = new FileReader(); r.onload = function(){ try{ var obj=JSON.parse(r.result); Object.keys(obj).forEach(function(k){ write(k,obj[k]); }); location.reload(); }catch(_){} }; r.readAsText(f);
     });
 
-    applyTheme(ti); applyPal(); setScale(scale); clock(); setInterval(clock,1000); updateStatus();
-    renderPc(); renderChk(); renderCls(); renderMem(); renderRegrets(); renderFood(); renderCal();
-    var h=(location.hash||'').replace('#',''); if(h&&document.getElementById('view-'+h)) openView(h);
+    var n = new Date(), y = n.getFullYear(), m = n.getMonth(), first = new Date(y,m,1).getDay(), days = new Date(y,m+1,0).getDate();
+    var cal = '<table><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody><tr>';
+    for(var i=0;i<first;i++) cal += '<td></td>';
+    for(var d=1;d<=days;d++){ cal += '<td'+(d===n.getDate()?' style="background:var(--accent);color:#fff;font-weight:700;"':'')+'>'+d+'</td>'; if((first+d)%7===0&&d<days) cal+='</tr><tr>'; }
+    document.getElementById('cal-grid').innerHTML = cal + '</tr></tbody></table>';
+
+    applyTheme(ti); applyPal(); setScale(scale); tick(); setInterval(tick,1000); renderReps('28801'); renderAll();
+    var hash = (location.hash||'').replace('#',''); if(hash) openRoom(hash);
   })();
   </script>
 </body>
