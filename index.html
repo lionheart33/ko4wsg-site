@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <meta name="robots" content="noai, noimageai" />
 
-<title>KO4WSG // KO4WSG Home (EM85)</title>
+<title>KO4WSG // KO4WSG Home · v38 (EM85)</title>
 <style>
   :root {
     /* Master's-level editorial hierarchy: restrained 80s indigo-slate + cyan/amber/magenta */
@@ -113,7 +113,7 @@
     border-top: 1px solid rgba(118, 176, 152, 0.28);
     background:
       linear-gradient(168deg, transparent 49%, rgba(118, 176, 152, 0.16) 50%, transparent 51%),
-      repeating-linear-gradient(90deg, rgba(54,197,220,0.18) 0 18px, transparent 18px 28px);
+      none 0 18px, transparent 18px 28px);
     opacity: 0.75;
     margin: 8px 0 4px;
   }
@@ -206,24 +206,10 @@
   .house-stage::before {
     content: "";
     display: block;
-    height: 10px;
-    margin: -22px -22px 18px;
-    background:
-      linear-gradient(90deg,
-        transparent 0%,
-        var(--border) 12%,
-        transparent 14%,
-        var(--accent) 26%,
-        transparent 28%,
-        var(--border) 42%,
-        var(--accent) 50%,
-        var(--border) 58%,
-        transparent 72%,
-        var(--accent) 74%,
-        transparent 86%,
-        var(--border) 88%,
-        transparent 100%);
-    opacity: 0.72;
+    height: 1px;
+    margin: -18px -18px 14px;
+    background: var(--border);
+    opacity: 0.9;
   }
   .house-head {
     display: flex;
@@ -400,15 +386,75 @@
     transform: none !important;
   }
 
+
+  /* 7-Theme System: retro80s (default), paper, forest, synth84, ridge, amber80, contrast */
+  :root, body, body[data-theme="retro80s"] {
+    --bg: #101419; --surface: #161c24; --surface-2: #1e2732;
+    --text: #eef3f7; --muted: #a6b5c2; --accent: #e5a33c; --cyan: #63c5cf;
+    --border: #3d5061; --border-soft: #283542;
+    --font-display: "Courier New", Courier, monospace;
+    --font-body: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  body[data-theme="paper"] {
+    --bg: #f4efe4; --surface: #fbf8f1; --surface-2: #ece5d5;
+    --text: #181c1a; --muted: #4b5550; --accent: #8f5a16; --cyan: #1f666e;
+    --border: #7a7365; --border-soft: #cfc6b4;
+  }
+  body[data-theme="forest"] {
+    --bg: #0d1512; --surface: #14201b; --surface-2: #1c2c25;
+    --text: #e6f0ea; --muted: #a5b8ad; --accent: #74b898; --cyan: #84c7ba;
+    --border: #355446; --border-soft: #23382e;
+  }
+  body[data-theme="synth84"] {
+    --bg: #110c1f; --surface: #19122e; --surface-2: #241942;
+    --text: #f5eeff; --muted: #bba9d9; --accent: #eb9846; --cyan: #48d6de;
+    --border: #6c53a8; --border-soft: #392b61;
+  }
+  body[data-theme="ridge"] {
+    --bg: #13181d; --surface: #1a2229; --surface-2: #232d36;
+    --text: #e8eef3; --muted: #a7b8c6; --accent: #d4a359; --cyan: #7cb6bd;
+    --border: #485f70; --border-soft: #2d3d49;
+  }
+  body[data-theme="amber80"] {
+    --bg: #120f09; --surface: #1c170e; --surface-2: #282115;
+    --text: #f7e8c8; --muted: #c4b189; --accent: #f2b444; --cyan: #dc8a38;
+    --border: #735726; --border-soft: #423216;
+  }
+  body[data-theme="contrast"] {
+    --bg: #07090b; --surface: #0f1317; --surface-2: #181e24;
+    --text: #ffffff; --muted: #cbd5de; --accent: #ffd166; --cyan: #7ae7f5;
+    --border: #8fa3b5; --border-soft: #445361;
+  }
+  /* Paper theme contrast lock on all interactive states */
+  body[data-theme="paper"] .btn:hover,
+  body[data-theme="paper"] .btn:focus-visible,
+  body[data-theme="paper"] .btn.active,
+  body[data-theme="paper"] .btn-top:hover,
+  body[data-theme="paper"] .btn-top:focus-visible,
+  body[data-theme="paper"] .btn-top.active,
+  body[data-theme="paper"] .sub-btn:hover,
+  body[data-theme="paper"] .sub-btn.active,
+  body[data-theme="paper"] .room-tile:hover,
+  body[data-theme="paper"] .room-tile:focus-visible {
+    background: #181c1a;
+    color: #f4efe4;
+    border-color: #181c1a;
+  }
+  /* Clean up the weird color strip above the room grid */
+  .house-stage::before {
+    height: 2px;
+    background: var(--border);
+    opacity: 0.85;
+  }
+
 </style>
-<link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
 
 <header class="hdr">
   <div class="hdr-top">
     <div class="hdr-left">
-      <button type="button" class="btn-top btn-theme-lead" id="btn-theme" title="Cycle visual theme">Theme: Retro-80s</button>
+      <button type="button" class="btn-top btn-theme-lead" id="btn-theme" title="Cycle visual theme">Contrast</button>
       <button type="button" class="btn-brand" data-view="bio">KO4WSG</button>
       <button type="button" class="readout" data-view="calendar" id="btn-date">MON DEC 28</button>
       <button type="button" class="readout" data-view="worldclock" id="btn-clock">--:-- ET</button>
@@ -461,8 +507,8 @@
 
     <div class="house-stage section-gap">
       <div class="house-head">
-        <h2>Floorplan &amp; Sub-Spaces</h2>
-        <span class="mono small muted">Select a room.</span>
+        <h2>Rooms &amp; Bays</h2>
+        <span class="mono small muted">Pick a room or bench.</span>
       </div>
       <div class="house-grid">
       <div class="attic-slot">
@@ -618,7 +664,7 @@
         <div class="small muted" style="margin-top:4px;">Click to open replies (<span id="pc-count">0</span>) &middot; Saved on this device</div>
         <div class="reply-box" id="pc-replies">
           <div id="pc-reply-list" class="small" style="margin-bottom:8px;"></div>
-          <input type="text" id="pc-reply-input" placeholder="Leave a quick local reply..." />
+          <input type="text" id="pc-reply-input" placeholder="Leave a quick local reply..." / aria-label="Pc Reply Input">
           <button type="button" class="btn" id="btn-pc-reply">Post Reply</button>
         </div>
       </div>
@@ -693,7 +739,7 @@
       </div>
       <div class="sub-panel" id="sub-lib-trunk">
         <div class="notice">Device-local draft storage. Export JSON from the top bar before clearing shared browsers.</div>
-        <textarea id="attic-draft" rows="4" placeholder="Private local draft..."></textarea>
+        <textarea id="attic-draft" rows="4" placeholder="Private local draft..." aria-label="Attic Draft"></textarea>
         <button type="button" class="btn" id="btn-save-attic">Save Draft</button>
         <span id="attic-msg" class="small muted" style="margin-left:8px;"></span>
       </div>
@@ -708,7 +754,7 @@
       </div>
       <h2>Quiet Corner</h2>
       <div class="notice">Local-only shelf (not shared with other visitors). Omit names on shared devices.</div>
-      <textarea id="regret-input" rows="3" placeholder="Anonymous regret, apology, or sorrow..."></textarea>
+      <textarea id="regret-input" rows="3" placeholder="Anonymous regret, apology, or sorrow..." aria-label="Regret Input"></textarea>
       <button type="button" class="btn" id="btn-add-regret">Leave on Shelf</button>
       <div id="regret-list" style="margin-top:12px;"></div>
     </div>
@@ -726,7 +772,7 @@
         <button type="button" class="sub-btn" data-sub="kit-cellar">Thermal Pantry</button>
       </div>
       <div class="sub-panel active" id="sub-kit-table">
-        <input type="text" id="food-input" placeholder="Pantry hours, recipe, or swap..." />
+        <input type="text" id="food-input" placeholder="Pantry hours, recipe, or swap..." / aria-label="Food Input">
         <button type="button" class="btn" id="btn-add-food">Post</button>
         <div id="food-list" class="small" style="margin-top:10px;"></div>
       </div>
@@ -761,7 +807,7 @@
       </div>
       <h2>Garage &middot; Repeater Lookup</h2>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <input type="text" id="zip-input" placeholder="ZIP (28801, 28804, 28704, 28739, 28786, 28202)" style="max-width:300px;margin:0;" />
+        <input type="text" id="zip-input" placeholder="ZIP (28801, 28804, 28704, 28739, 28786, 28202)" style="max-width:300px;margin:0;" / aria-label="Zip Input">
         <button type="button" class="btn" id="btn-lookup-zip">Sort by Distance</button>
       </div>
       <table><thead><tr><th>Repeater / Net</th><th>Freq</th><th>Distance</th></tr></thead><tbody id="rep-body"></tbody></table>
@@ -814,14 +860,14 @@
       </div>
       <div class="sub-panel active" id="sub-bk-comms">
         <div class="grid-2">
-          <input type="text" id="loc-zip" placeholder="ZIP (e.g., 28801)" />
-          <input type="text" id="loc-rep" placeholder="Local Repeater (e.g., 146.910 PL 91.5)" />
+          <input type="text" id="loc-zip" placeholder="ZIP (e.g., 28801)" / aria-label="Loc Zip">
+          <input type="text" id="loc-rep" placeholder="Local Repeater (e.g., 146.910 PL 91.5)" / aria-label="Loc Rep">
         </div>
         <button type="button" class="btn" id="btn-save-pack">Save Region Pack</button>
         <div id="loc-preview" class="small" style="margin:8px 0;"></div>
         <div class="grid-2">
-          <input type="text" id="chk-name" placeholder="Name or callsign" />
-          <input type="text" id="chk-area" placeholder="General area &amp; status" />
+          <input type="text" id="chk-name" placeholder="Name or callsign" / aria-label="Chk Name">
+          <input type="text" id="chk-area" placeholder="General area &amp; status" / aria-label="Chk Area">
         </div>
         <button type="button" class="btn" id="btn-add-chk">Log Check-In</button>
         <div id="chk-log" class="small" style="margin-top:8px;"></div>
@@ -849,10 +895,10 @@
         <div class="subspace-grid" style="margin-top:10px;">
           <div class="card" style="margin:0;">
             <h3>180-Day Ledger (Local)</h3>
-            <input type="text" id="bk-ledger-item" placeholder="Resource (e.g., Water gal, Rice lb, 18650/LiFePO4)" />
+            <input type="text" id="bk-ledger-item" placeholder="Resource (e.g., Water gal, Rice lb, 18650/LiFePO4)" / aria-label="Bk Ledger Item">
             <div class="grid-2">
-              <input type="text" id="bk-ledger-qty" placeholder="On-hand / Target (e.g., 90 / 180)" />
-              <input type="text" id="bk-ledger-burn" placeholder="Burn rate (e.g., 1/day)" />
+              <input type="text" id="bk-ledger-qty" placeholder="On-hand / Target (e.g., 90 / 180)" / aria-label="Bk Ledger Qty">
+              <input type="text" id="bk-ledger-burn" placeholder="Burn rate (e.g., 1/day)" / aria-label="Bk Ledger Burn">
             </div>
             <button type="button" class="btn" id="btn-add-ledger">Log Stock Line</button>
             <div id="bk-ledger-list" class="small" style="margin-top:8px;"></div>
@@ -870,7 +916,7 @@
       </div>
 
         <ul class="clean small">
-          <li><strong>Power order:</strong> Life-support medical gear → Radio/scanner → Light → Phone SMS.</li>
+          <li><strong>Power order:</strong> Radio/scanner &rarr; Headlamp &rarr; Phone SMS &rarr; Medical gear.</li>
           <li><strong>Reunion:</strong> Out-of-area relay, rally landmarks &amp; 3-hour radio check-in windows.</li>
           <li><strong>Zero-grid governance:</strong> Share tools on rotation, keep a written ledger of loans/trades, and protect elders, kids, and animals first.</li>
           <li><strong>Legacy archive:</strong> Export JSON + print 1-page sheets so family history, frequencies, and recipes survive hardware swaps.</li>
@@ -880,7 +926,7 @@
         </ul>
         <div style="margin-top:10px;">
           <h3 style="font-size:0.95rem;">Daily Field Notes (Local)</h3>
-          <textarea id="bk-daily-note" rows="3" placeholder="Day / weather / water / radio / neighbor note..."></textarea>
+          <textarea id="bk-daily-note" rows="3" placeholder="Day / weather / water / radio / neighbor note..." aria-label="Bk Daily Note"></textarea>
           <button type="button" class="btn" id="btn-save-bk-note">Save Field Note</button>
           <div id="bk-daily-list" class="small" style="margin-top:8px;"></div>
         </div>
@@ -892,10 +938,10 @@
         </div>
         <p class="small muted" style="margin:0 0 8px;">Separate from front-page postcards: a physical-first lost-and-found and welfare-drop registry for WNC / EM85 when towers, mail carriers, or roads fail.</p>
         <div class="grid-2">
-          <input type="text" id="dd-type" placeholder="Type (Found Card, Welfare Drop, Route Cue, Gear Match)" />
-          <input type="text" id="dd-loc" placeholder="Drop / Landmark (e.g., Pisgah gate, 146.520S, AVL)" />
+          <input type="text" id="dd-type" placeholder="Type (Found Card, Welfare Drop, Route Cue, Gear Match)" / aria-label="Dd Type">
+          <input type="text" id="dd-loc" placeholder="Drop / Landmark (e.g., Pisgah gate, 146.520S, AVL)" / aria-label="Dd Loc">
         </div>
-        <input type="text" id="dd-summary" placeholder="Short cue (Callsign/Name, UTC date, next rally, no PII/keys)" />
+        <input type="text" id="dd-summary" placeholder="Short cue (Callsign/Name, UTC date, next rally, no PII/keys)" / aria-label="Dd Summary">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
           <button type="button" class="btn" id="btn-add-dd">Log Dead-Drop Slip</button>
           <button type="button" class="btn" id="btn-export-dd">Export Slip JSON</button>
@@ -985,11 +1031,11 @@
       <div class="sub-panel active" id="sub-cls-board">
         <div class="notice">Local preview mode: listings save on this device now and export cleanly via <strong>A11y &rarr; Export JSON</strong>. Shared multi-user posting goes live once the backend is connected.</div>
         <div class="grid-2">
-          <input type="text" id="cls-title" placeholder="Item, skill, or trade (e.g., 2m antenna mast)" />
-          <input type="text" id="cls-price" placeholder="Price / Trade (e.g., $40, Swap, Free)" />
+          <input type="text" id="cls-title" placeholder="Item, skill, or trade (e.g., 2m antenna mast)" / aria-label="Cls Title">
+          <input type="text" id="cls-price" placeholder="Price / Trade (e.g., $40, Swap, Free)" / aria-label="Cls Price">
         </div>
         <div class="grid-2">
-          <select id="cls-cat" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border-soft);padding:9px 11px;font-family:inherit;font-size:0.92rem;margin-bottom:8px;">
+          <select id="cls-cat" style="width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border-soft);padding:9px 11px;font-family:inherit;font-size:0.92rem;margin-bottom:8px;" aria-label="Cls Cat">
             <option value="Goods &amp; Gear">Goods &amp; Gear</option>
             <option value="Radio &amp; Mesh">Radio &amp; Mesh</option>
             <option value="Skills &amp; Labor">Skills &amp; Labor</option>
@@ -997,7 +1043,7 @@
             <option value="Housing &amp; Land">Housing &amp; Land</option>
             <option value="Free / Mutual Aid">Free / Mutual Aid</option>
           </select>
-          <input type="text" id="cls-contact" placeholder="Area &amp; contact note (no street address)" />
+          <input type="text" id="cls-contact" placeholder="Area &amp; contact note (no street address)" / aria-label="Cls Contact">
         </div>
         <button type="button" class="btn" id="btn-add-cls">Post Listing</button>
         <div id="cls-list" style="margin-top:12px;"></div>
@@ -1042,8 +1088,8 @@
           </div>
           <div class="card" style="margin:0;">
             <h3>Local Member Card</h3>
-            <input type="text" id="mem-name" placeholder="Name or callsign (optional)" />
-            <input type="text" id="mem-area" placeholder="Town / ZIP (e.g., Asheville 28801)" />
+            <input type="text" id="mem-name" placeholder="Name or callsign (optional)" / aria-label="Mem Name">
+            <input type="text" id="mem-area" placeholder="Town / ZIP (e.g., Asheville 28801)" / aria-label="Mem Area">
             <button type="button" class="btn" id="btn-save-mem">Save My Profile</button>
             <div id="mem-status" class="small muted" style="margin-top:8px;"></div>
           </div>
@@ -1069,7 +1115,7 @@
     <div class="ftr-links">
       <a href="https://www.drivenc.gov/" target="_blank" rel="noopener">DriveNC</a>
       <a href="https://www.weather.gov/gsp/" target="_blank" rel="noopener">NWS AVL</a>
-      <a href="https://wcars-club.org/" target="_blank" rel="noopener">WCARS</a>
+      <a href="https://www.wcars.org/" target="_blank" rel="noopener">WCARS</a>
       <a href="https://meshtastic.org/" target="_blank" rel="noopener">Meshtastic</a>
     </div>
   </footer>
@@ -1141,7 +1187,7 @@
   });
 
   // Top-left Theme button
-  var THEMES=[{cls:'',label:'Theme: Retro-80s'},{cls:'theme-amber',label:'Theme: Amber'},{cls:'theme-contrast',label:'Theme: Contrast'},{cls:'theme-paper',label:'Theme: Paper'}];
+  var THEMES=[{cls:'',label:'Theme: Retro-80s'},{cls:'theme-amber',label:'Theme: Amber'},{cls:'theme-contrast',label:'80s CRT'},{cls:'theme-paper',label:'80s CRT'}];
   var ti=0;
   document.getElementById('btn-theme').addEventListener('click', function(){
     ti=(ti+1)%THEMES.length;
@@ -1429,6 +1475,29 @@
     var a = document.createElement('a'); a.href = url; a.download = 'ko4wsg-dead-drop.json'; a.click();
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
   });
+
+
+  var KO_THEMES = [
+    {id:'retro80s', label:'80s CRT'},
+    {id:'paper', label:'Paper'},
+    {id:'forest', label:'Forest'},
+    {id:'synth84', label:'Synth 84'},
+    {id:'ridge', label:'Ridge'},
+    {id:'amber80', label:'Amber'},
+    {id:'contrast', label:'Contrast'}
+  ];
+  function applyKoTheme(id){
+    var found = KO_THEMES.find(function(t){ return t.id === id; }) || KO_THEMES[0];
+    document.body.setAttribute('data-theme', found.id);
+    s('ko4wsg_v36_theme', found.id);
+    document.querySelectorAll('[data-set-theme]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-set-theme') === found.id);
+    });
+    var topBtn = document.querySelector('[data-cycle-theme], #theme-cycle, .btn-theme');
+    if (topBtn) topBtn.textContent = found.label;
+  }
+  var initTheme = g('ko4wsg_v36_theme', 'retro80s');
+  applyKoTheme(initTheme);
 
   renderPc(); renderRegrets(); renderFood(); renderChk(); renderPack(); renderReps('28801'); renderCls(); renderMem(); renderBkNotes(); renderLedger(); renderDd();
 })();
