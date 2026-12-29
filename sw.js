@@ -1,4 +1,4 @@
-const CACHE = "ko4wsg-v44";
+const CACHE = "ko4wsg-v44-1798535537513218000";
 /* v41 cache bust */
 const C='ko4wsg-e570ba4014';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest'])).then(()=>self.skipWaiting())));
