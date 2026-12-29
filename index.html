@@ -3,280 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KO4WSG // 80s Broadsheet</title>
+  <title>KO4WSG // Welcome</title>
   <style>
     :root {
-      --bg: #101518;
-      --surface: #171f24;
-      --surface-2: #1f2a30;
-      --lamp: #efe8d8;
-      --ink: #e6edf0;
-      --ink-lamp: #1b1712;
-      --muted: #8fa3ad;
-      --accent: #e09b3d;
-      --line: #2c3b44;
-      --ok: #59c18e;
+      --bg: #171412;
+      --surface: #231e1b;
+      --surface-2: #2d2723;
+      --lamp: #f6efe2;
+      --ink: #f3ede4;
+      --ink-lamp: #1e1813;
+      --muted: #b5a99c;
+      --accent: #e08a3c;
+      --line: #3d352f;
       --scale: 1;
     }
-    [data-theme="amber"] {
-      --bg: #120d08; --surface: #1b140d; --surface-2: #261c12;
-      --lamp: #f4dfb6; --ink: #ecc98c; --ink-lamp: #1c130a;
-      --muted: #a68552; --accent: #f2a93b; --line: #453422; --ok: #e5be5c;
+    [data-theme="crt"] {
+      --bg: #08120d; --surface: #0f1f18; --surface-2: #162b21;
+      --lamp: #dcf7e6; --ink: #a6e6be; --ink-lamp: #0b1812;
+      --muted: #659c7b; --accent: #45d48d; --line: #234535;
     }
-    [data-theme="phosphor"] {
-      --bg: #08120e; --surface: #0e1c16; --surface-2: #152920;
-      --lamp: #d9f5e5; --ink: #9ee3b9; --ink-lamp: #0b1711;
-      --muted: #588e70; --accent: #47d48d; --line: #224234; --ok: #7bf2b3;
-    }
-    [data-theme="paper"] {
-      --bg: #ded8cc; --surface: #efebe2; --surface-2: #e3ddd1;
-      --lamp: #ffffff; --ink: #1a1d1f; --ink-lamp: #1a1d1f;
-      --muted: #586066; --accent: #9e5419; --line: #b7afa0; --ok: #256e4a;
+    [data-theme="sunlit"] {
+      --bg: #e9e1d3; --surface: #f7f2e8; --surface-2: #ede4d5;
+      --lamp: #ffffff; --ink: #211b16; --ink-lamp: #211b16;
+      --muted: #64594e; --accent: #b85d19; --line: #c7baa6;
     }
     * { box-sizing: border-box; }
     html { font-size: calc(16px * var(--scale)); }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
-      font-family: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
-      line-height: 1.55;
+      font-family: Georgia, "Palatino Linotype", serif; line-height: 1.6;
     }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82em; }
     a { color: var(--accent); text-underline-offset: 2px; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0.9rem 0.95rem 2.5rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
 
     header.bar {
       position: sticky; top: 0; z-index: 20;
       background: var(--surface); border-bottom: 1px solid var(--line);
-      padding: 0.5rem 0.95rem;
+      padding: 0.55rem 1rem;
     }
     .bar-in {
-      max-width: 960px; margin: 0 auto;
+      max-width: 920px; margin: 0 auto;
       display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between;
     }
-    .status { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; font-size: 0.85rem; }
-    .dot { width: 8px; height: 8px; background: var(--ok); display: inline-block; }
-    .controls, nav.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    nav.tabs { margin: 0.85rem 0 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--line); }
-
+    .controls, nav.rooms { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    nav.rooms { margin: 0.9rem 0 1.1rem; }
     button, input {
-      font: inherit; font-size: 0.82rem; color: var(--ink);
+      font: inherit; font-size: 0.84rem; color: var(--ink);
       background: var(--surface-2); border: 1px solid var(--line);
-      border-radius: 2px; padding: 0.34rem 0.66rem; cursor: pointer;
+      border-radius: 6px; padding: 0.38rem 0.72rem; cursor: pointer;
     }
     input { cursor: text; }
-    button.on { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+    button.on { background: var(--accent); color: #14100d; border-color: var(--accent); font-weight: 700; }
 
     .panel { display: none; } .panel.on { display: block; }
     .drawer { display: none; margin-bottom: 0.9rem; } .drawer.on { display: block; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0.8rem; }
-    .box {
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
+    .card {
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: 2px; padding: 0.9rem 1rem; margin-bottom: 0.8rem;
-    }
-    .cell {
-      background: var(--surface-2); border: 1px solid var(--line);
-      border-radius: 2px; padding: 0.68rem 0.8rem; margin-top: 0.55rem;
+      border-radius: 10px; padding: 1.05rem 1.15rem; margin-bottom: 0.9rem;
     }
     .lamp {
       background: var(--lamp); color: var(--ink-lamp);
-      border: 1px solid var(--line); border-left: 4px solid var(--accent);
-      border-radius: 2px; padding: 0.72rem 0.85rem; margin-top: 0.55rem;
+      border: 1px solid var(--line); border-left: 5px solid var(--accent);
+      border-radius: 8px; padding: 0.8rem 0.95rem; margin-top: 0.65rem;
     }
-    h1, h2 { margin: 0 0 0.35rem; font-weight: 600; letter-spacing: 0.02em; }
-    h1 { font-size: 1.2rem; } h2 { font-size: 1rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.45rem; }
-    th, td { text-align: left; padding: 0.42rem 0.35rem; border-bottom: 1px solid var(--line); }
-    th { color: var(--muted); }
-    .note { border-left: 2px solid var(--accent); padding-left: 0.6rem; margin: 0.4rem 0; font-size: 0.86rem; }
-    .quick-links { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
+    .nook {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 8px; padding: 0.7rem 0.85rem; margin-top: 0.6rem;
+    }
+    h1, h2 { margin: 0 0 0.35rem; font-weight: 600; }
+    h1 { font-size: 1.55rem; } h2 { font-size: 1.12rem; }
+    .note { border-left: 3px solid var(--accent); padding-left: 0.65rem; margin: 0.45rem 0; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 0.5rem; }
+    th, td { text-align: left; padding: 0.45rem 0.35rem; border-bottom: 1px solid var(--line); }
     footer {
-      margin-top: 1.2rem; padding-top: 0.75rem; border-top: 1px solid var(--line);
+      margin-top: 1.3rem; padding-top: 0.8rem; border-top: 1px solid var(--line);
       display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center;
-      font-size: 0.82rem; color: var(--muted);
+      font-size: 0.84rem; color: var(--muted);
     }
-    .pill { border: 1px solid var(--line); background: var(--surface); padding: 0.18rem 0.58rem; }
+    .pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 0.2rem 0.65rem; }
   </style>
 </head>
 <body>
   <header class="bar">
     <div class="bar-in">
-      <div class="status">
-        <span class="dot" aria-hidden="true"></span>
-        <strong>KO4WSG</strong>
-        <span class="muted">28801 · EM85 · OFFLINE-FIRST</span>
-      </div>
+      <div><strong>KO4WSG</strong> <span class="muted mono">· Porch</span></div>
       <div class="controls">
-        <button id="t-theme" type="button">THEME: SLATE</button>
+        <button id="t-theme" type="button">Mood: Warm Lamp</button>
         <button id="t-size" type="button">A: 100%</button>
-        <button id="t-edit" type="button">EDIT</button>
+        <button id="t-edit" type="button">Edit</button>
       </div>
     </div>
   </header>
 
   <div class="wrap">
-    <nav class="tabs" aria-label="Sections">
-      <button class="tab on" data-p="front" type="button">FRONT PAGE</button>
-      <button class="tab" data-p="radio" type="button">RADIO &amp; NETS</button>
-      <button class="tab" data-p="library" type="button">LIBRARY</button>
-      <button class="tab" data-p="audio" type="button">AUDIO &amp; LOGS</button>
-      <button class="tab" data-p="emergency" type="button">EMERGENCY</button>
+    <nav class="rooms" aria-label="Rooms">
+      <button class="room on" data-p="front" type="button">Front Porch</button>
+      <button class="room" data-p="living" type="button">Living Room</button>
+      <button class="room" data-p="music" type="button">Music Room</button>
+      <button class="room" data-p="shack" type="button">Back Shack</button>
+      <button class="room" data-p="shelter" type="button">Shelter</button>
     </nav>
 
-    <section id="edit-drawer" class="box drawer">
-      <h2>LOCAL HEADER OVERRIDE (THIS BROWSER)</h2>
-      <div class="grid-2">
-        <label>POSTCARD LINE<br /><input id="cfg-quote" style="width:100%;" value="Keep the signal clean, verify tones with club rosters, and leave the porch light on." /></label>
-        <div class="controls" style="align-items:flex-end;">
-          <button id="cfg-save" type="button" class="on">SAVE</button>
-          <button id="cfg-reset" type="button">RESET</button>
-        </div>
+    <section id="edit-drawer" class="card drawer">
+      <h2>Porch Note Override (This Device)</h2>
+      <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+        <input id="cfg-quote" style="flex:1; min-width:220px;" value="Pull up a chair, put on a record, and leave a note before you head out." />
+        <button id="cfg-save" type="button" class="on">Save</button>
+        <button id="cfg-reset" type="button">Reset</button>
       </div>
     </section>
 
     <section id="p-front" class="panel on">
-      <div class="box">
-        <h1>KO4WSG // ASHEVILLE BROADSHEET</h1>
-        <div class="muted">Low-data, zero-tracking field index. Works online and from a saved/cached copy.</div>
-        <div class="quick-links">
-          <button type="button" data-go="radio">Check Nets</button>
-          <button type="button" data-go="emergency">Emergency Sheet</button>
-          <button type="button" data-go="audio">Audio &amp; Notes</button>
-          <a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">One X Playlist</a>
-          <a href="mailto:ko4wsg@ko4wsg.com">Email KO4WSG</a>
+      <div class="card">
+        <h1>Come on in.</h1>
+        <p class="muted" style="margin:0 0 0.75rem;">A quiet place to listen, read a draft, leave a note, or step into the back rooms when you need gear.</p>
+        <div class="controls">
+          <button type="button" class="on" data-go="music">Listen to One X</button>
+          <button type="button" data-go="living">Read &amp; Write</button>
+          <a href="mailto:ko4wsg@ko4wsg.com">Say Hello</a>
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="box">
-          <h2>ACTIVE FREQUENCIES (VERIFY ROSTERS)</h2>
-          <table>
-            <tr><th>NET</th><th>FREQ / ID</th><th>WINDOW</th></tr>
-            <tr><td>WCARS</td><td>146.910 MHz</td><td>Mon 20:00 ET</td></tr>
-            <tr><td>Simplex</td><td>146.520 MHz</td><td>:00–:05 hourly</td></tr>
-            <tr><td>LoRa Mesh</td><td>906.875 MHz</td><td>LongFast</td></tr>
-            <tr><td>DMR ID</td><td>3230515</td><td>Reference</td></tr>
-          </table>
+        <div class="card">
+          <h2>Reading Nook</h2>
+          <div class="lamp"><strong>Signals From the Basin:</strong> Short chapters and scenes built for a single phone scroll.</div>
+          <button type="button" data-go="living" style="margin-top:0.7rem;">Go to Living Room</button>
         </div>
-        <div class="box">
-          <h2>WRITER'S CORNER &amp; LINKS</h2>
-          <div class="lamp"><strong>Drafts:</strong> <em>Signals From the Basin</em> &amp; single-scroll WNC field sheets.</div>
-          <div class="cell"><strong>Media:</strong> <a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">aAlbum 1x (@KO4WSG)</a></div>
+        <div class="card">
+          <h2>Listening Corner</h2>
+          <p class="muted">Guitar loops, late-night sketches, and full sessions.</p>
+          <div class="nook"><a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">One X Playlist</a></div>
+          <button type="button" data-go="music" style="margin-top:0.7rem;">Open Music Room</button>
         </div>
       </div>
 
-      <div class="box">
-        <h2>LOCAL SCRATCHPAD (SAVED ON DEVICE)</h2>
-        <form id="note-form" style="display:flex; gap:0.4rem; margin-bottom:0.55rem;">
-          <input id="note-input" placeholder="Bug report, net check, or reminder..." style="flex:1;" />
-          <button type="submit" class="on">SAVE</button>
+      <div class="card">
+        <h2>Guestbook (Saved on Your Device)</h2>
+        <form id="note-form" style="display:flex; gap:0.4rem; margin-bottom:0.6rem;">
+          <input id="note-input" placeholder="Leave a note, reaction, or bug report..." style="flex:1;" />
+          <button type="submit" class="on">Post</button>
         </form>
         <div id="note-list"></div>
       </div>
     </section>
 
-    <section id="p-radio" class="panel">
-      <div class="box">
-        <h2>RADIO &amp; NET DIRECTORY</h2>
-        <div class="muted">Always verify PL/CTCSS tones, offsets, and active rosters with WCARS, BRARC, and club nets before TX.</div>
+    <section id="p-living" class="panel">
+      <div class="card">
+        <h2>Living Room</h2>
+        <div class="lamp"><strong>Writer's Corner:</strong> Drafts, notes, and stories from around town.</div>
+        <div class="nook">Local history shelves and longer essays live here—off the front porch.</div>
+      </div>
+    </section>
+
+    <section id="p-music" class="panel">
+      <div class="card">
+        <h2>Music Room</h2>
+        <div class="nook"><a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">One X Playlist</a> — tracks, loops, and recordings.</div>
+      </div>
+    </section>
+
+    <section id="p-shack" class="panel">
+      <div class="card">
+        <h2>Back Shack (Radio &amp; Nets)</h2>
+        <p class="muted">Tucked in the back. Always verify tones, offsets, and active rosters with club nets before transmitting.</p>
         <table>
-          <tr><th>SERVICE</th><th>CHANNEL / FREQ</th><th>NOTES</th></tr>
-          <tr><td>WCARS</td><td>146.910 MHz</td><td>Western Carolina regional net</td></tr>
-          <tr><td>2m Simplex</td><td>146.520 MHz</td><td>Outage check-in :00–:05</td></tr>
-          <tr><td>HF NVIS</td><td>7.078 / 7.245 MHz</td><td>Regional fallback</td></tr>
-          <tr><td>LoRa</td><td>906.875 MHz</td><td>MeshAVL / NC Mesh relays</td></tr>
+          <tr><th>Net</th><th>Freq / ID</th><th>Schedule</th></tr>
+          <tr><td>WCARS</td><td>146.910 MHz</td><td>Mon 20:00 ET</td></tr>
+          <tr><td>Simplex</td><td>146.520 MHz</td><td>:00–:05 hourly</td></tr>
+          <tr><td>LoRa</td><td>906.875 MHz</td><td>LongFast</td></tr>
+          <tr><td>DMR</td><td>3230515</td><td>Reference</td></tr>
         </table>
       </div>
     </section>
 
-    <section id="p-library" class="panel">
-      <div class="box">
-        <h2>LIBRARY &amp; ARCHIVES</h2>
-        <div class="lamp"><strong>Writer's Corner:</strong> Serialized Asheville/WNC notes and single-scroll PDFs.</div>
-        <div class="cell"><strong>Local History:</strong> 1916 Flood, 1930 debt repayment, Battery Park Hill, George Masa.</div>
+    <section id="p-shelter" class="panel">
+      <div class="card">
+        <h2>Shelter</h2>
+        <div class="nook">1 gal water/day · Never run generators indoors · Simplex check-in :00–:05 hourly.</div>
       </div>
     </section>
 
-    <section id="p-audio" class="panel">
-      <div class="box">
-        <h2>AUDIO &amp; SESSION LOGS</h2>
-        <div class="cell"><a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">One X Playlist (@KO4WSG)</a> — loops, sketches, and field recordings.</div>
-        <div class="cell"><strong>Bench:</strong> PSR-E473 · RC-5 · HeadRush Gigboard.</div>
-      </div>
-    </section>
-
-    <section id="p-emergency" class="panel">
-      <div class="box">
-        <h2>EMERGENCY SHEET</h2>
-        <div class="cell"><strong>Water:</strong> 1 gal/person/day minimum; settle, filter, or boil.</div>
-        <div class="cell"><strong>CO Safety:</strong> Never run generators or fuel heaters indoors.</div>
-        <div class="cell"><strong>Check-Ins:</strong> 146.520 MHz simplex at :00–:05 past the hour.</div>
-      </div>
-    </section>
-
-    <div class="box" style="margin-top:0.85rem;">
-      <div class="muted" style="display:flex; justify-content:space-between;">
-        <span>POSTCARD · 28801</span>
+    <div class="card">
+      <div class="muted mono" style="display:flex; justify-content:space-between;">
+        <span>POSTCARD</span>
         <span id="clock">ET / UTC</span>
       </div>
-      <p id="quote" style="margin:0.45rem 0 0;">Keep the signal clean, verify tones with club rosters, and leave the porch light on.</p>
+      <p id="quote" style="margin:0.45rem 0 0;">Pull up a chair, put on a record, and leave a note before you head out.</p>
     </div>
 
     <footer>
       <span>KO4WSG · <a href="mailto:ko4wsg@ko4wsg.com">ko4wsg@ko4wsg.com</a></span>
-      <span class="pill" id="visits">VISITS: 1 (LOCAL)</span>
+      <span class="pill mono" id="visits">Visits: 1 (local)</span>
     </footer>
   </div>
 
   <script>
-    const themes = [["", "THEME: SLATE"], ["amber", "THEME: AMBER"], ["phosphor", "THEME: PHOSPHOR"], ["paper", "THEME: BROADSHEET"]];
-    let ti = 0, scale = 1;
-    const tBtn = document.getElementById("t-theme");
-    function setTheme(i) {
-      ti = ((i % themes.length) + themes.length) % themes.length;
-      document.documentElement.dataset.theme = themes[ti][0];
-      tBtn.textContent = themes[ti][1];
-      localStorage.setItem("ko4wsg_v1_theme", String(ti));
+    const moods = [["", "Mood: Warm Lamp"], ["crt", "Mood: 80s CRT"], ["sunlit", "Mood: Sunlit"]];
+    let mi = 0, scale = 1;
+    const mBtn = document.getElementById("t-theme");
+    function setMood(i) {
+      mi = ((i % moods.length) + moods.length) % moods.length;
+      document.documentElement.dataset.theme = moods[mi][0];
+      mBtn.textContent = moods[mi][1];
+      localStorage.setItem("ko4wsg_porch_mood", String(mi));
     }
-    tBtn.onclick = () => setTheme(ti + 1);
-    setTheme(Number(localStorage.getItem("ko4wsg_v1_theme") || "0"));
+    mBtn.onclick = () => setMood(mi + 1);
+    setMood(Number(localStorage.getItem("ko4wsg_porch_mood") || "0"));
 
     const sBtn = document.getElementById("t-size");
     sBtn.onclick = () => { scale = scale >= 1.3 ? 1 : +(scale + 0.1).toFixed(2); document.documentElement.style.setProperty("--scale", scale); sBtn.textContent = `A: ${Math.round(scale * 100)}%`; };
     document.getElementById("t-edit").onclick = () => document.getElementById("edit-drawer").classList.toggle("on");
 
     function go(id) {
-      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.p === id));
+      document.querySelectorAll(".room").forEach(b => b.classList.toggle("on", b.dataset.p === id));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + id));
     }
-    document.querySelectorAll(".tab").forEach(b => b.onclick = () => go(b.dataset.p));
+    document.querySelectorAll(".room").forEach(b => b.onclick = () => go(b.dataset.p));
     document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 
     const qInp = document.getElementById("cfg-quote");
     function loadQuote() {
-      const q = localStorage.getItem("ko4wsg_v1_quote") || "Keep the signal clean, verify tones with club rosters, and leave the porch light on.";
+      const q = localStorage.getItem("ko4wsg_porch_quote") || "Pull up a chair, put on a record, and leave a note before you head out.";
       document.getElementById("quote").textContent = q;
       qInp.value = q;
     }
-    document.getElementById("cfg-save").onclick = () => { localStorage.setItem("ko4wsg_v1_quote", qInp.value.trim()); loadQuote(); };
-    document.getElementById("cfg-reset").onclick = () => { localStorage.removeItem("ko4wsg_v1_quote"); loadQuote(); };
+    document.getElementById("cfg-save").onclick = () => { localStorage.setItem("ko4wsg_porch_quote", qInp.value.trim()); loadQuote(); };
+    document.getElementById("cfg-reset").onclick = () => { localStorage.removeItem("ko4wsg_porch_quote"); loadQuote(); };
     loadQuote();
 
     const listEl = document.getElementById("note-list");
     function renderNotes() {
-      const items = JSON.parse(localStorage.getItem("ko4wsg_v1_notes") || '["Check 146.910 MHz roster & battery bank."]');
+      const items = JSON.parse(localStorage.getItem("ko4wsg_porch_notes") || '["Welcome in — drop a note or tell me what broke."]');
       listEl.innerHTML = items.map(x => `<div class="note">${x.replace(/</g, "&lt;")}</div>`).join("");
     }
     document.getElementById("note-form").onsubmit = (e) => {
       e.preventDefault(); const inp = document.getElementById("note-input"); if (!inp.value.trim()) return;
-      const items = JSON.parse(localStorage.getItem("ko4wsg_v1_notes") || "[]");
+      const items = JSON.parse(localStorage.getItem("ko4wsg_porch_notes") || "[]");
       items.unshift(inp.value.trim());
-      localStorage.setItem("ko4wsg_v1_notes", JSON.stringify(items.slice(0, 15))); inp.value = ""; renderNotes();
+      localStorage.setItem("ko4wsg_porch_notes", JSON.stringify(items.slice(0, 15))); inp.value = ""; renderNotes();
     };
     renderNotes();
 
-    const v = (Number(localStorage.getItem("ko4wsg_v1_visits") || "0") || 0) + 1;
-    localStorage.setItem("ko4wsg_v1_visits", String(v));
-    document.getElementById("visits").textContent = `VISITS: ${v} (LOCAL)`;
+    const v = (Number(localStorage.getItem("ko4wsg_porch_visits") || "0") || 0) + 1;
+    localStorage.setItem("ko4wsg_porch_visits", String(v));
+    document.getElementById("visits").textContent = `Visits: ${v} (local)`;
 
     function tick() {
       const now = new Date();
