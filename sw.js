@@ -1,4 +1,4 @@
-const CACHE = "ko4wsg-v2-3";
+const CACHE = "ko4wsg-v6.2-3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (e) => { e.waitUntil((async () => { const c = await caches.open(CACHE); await Promise.allSettled(ASSETS.map(a => c.add(a))); self.skipWaiting(); })()); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
