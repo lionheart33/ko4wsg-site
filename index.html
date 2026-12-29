@@ -31,7 +31,7 @@
     html { font-size: calc(16px * var(--scale)); }
     body {
       margin: 0; background: var(--bg); color: var(--ink);
-      font-family: Georgia, "Palatino Linotype", serif; line-height: 1.6;
+      font-family: ui-monospace, Menlo, Consolas, monospace; line-height: 1.6;
     }
     .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82em; }
     a { color: var(--accent); text-underline-offset: 2px; }
@@ -47,12 +47,12 @@
       max-width: 920px; margin: 0 auto;
       display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between;
     }
-    .controls, nav.rooms { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .controls, nav.rooms { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.35rem; }
     nav.rooms { margin: 0.9rem 0 1.1rem; }
     button, input {
       font: inherit; font-size: 0.84rem; color: var(--ink);
       background: var(--surface-2); border: 1px solid var(--line);
-      border-radius: 6px; padding: 0.38rem 0.72rem; cursor: pointer;
+      border-radius: 2px; padding: 0.38rem 0.72rem; cursor: pointer;
     }
     input { cursor: text; }
     button.on { background: var(--accent); color: #14100d; border-color: var(--accent); font-weight: 700; }
@@ -62,16 +62,16 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
     .card {
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: 10px; padding: 1.05rem 1.15rem; margin-bottom: 0.9rem;
+      border-radius: 2px; padding: 1.05rem 1.15rem; margin-bottom: 0.9rem;
     }
     .lamp {
       background: var(--lamp); color: var(--ink-lamp);
       border: 1px solid var(--line); border-left: 5px solid var(--accent);
-      border-radius: 8px; padding: 0.8rem 0.95rem; margin-top: 0.65rem;
+      border-radius: 2px; padding: 0.8rem 0.95rem; margin-top: 0.65rem;
     }
     .nook {
       background: var(--surface-2); border: 1px solid var(--line);
-      border-radius: 8px; padding: 0.7rem 0.85rem; margin-top: 0.6rem;
+      border-radius: 2px; padding: 0.7rem 0.85rem; margin-top: 0.6rem;
     }
     h1, h2 { margin: 0 0 0.35rem; font-weight: 600; }
     h1 { font-size: 1.55rem; } h2 { font-size: 1.12rem; }
@@ -83,7 +83,7 @@
       display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center;
       font-size: 0.84rem; color: var(--muted);
     }
-    .pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 0.2rem 0.65rem; }
+    .pill { border: 1px solid var(--line); background: var(--surface); border-radius: 2px; padding: 0.2rem 0.65rem; }
   </style>
 </head>
 <body>
