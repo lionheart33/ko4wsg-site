@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <meta name="robots" content="noai, noimageai" />
 
-<title>KO4WSG // KO4WSG Home · v39 (EM85)</title>
+<title>KO4WSG // Cozy Home (EM85)</title>
 <style>
   :root {
     /* Master's-level editorial hierarchy: restrained 80s indigo-slate + cyan/amber/magenta */
@@ -482,6 +482,32 @@
     transform: none !important;
   }
 
+
+  /* Cozy Home v40: subtle architectural framing, zero jerk/shift, full-screen house silhouette */
+  .house-stage::before,
+  .house-stage::after {
+    display: none !important;
+    content: none !important;
+  }
+  .house-wrap, .house-grid, .rooms-grid {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+  /* Subtle gable hairline on desktop only (CSS border, zero SVG/layout shift) */
+  @media (min-width: 900px) {
+    .house-stage {
+      border-top: 2px solid var(--border);
+      padding-top: 14px;
+    }
+  }
+  .room-tile, .card, .btn, .btn-top {
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    transform: none !important;
+  }
+  .room-tile:hover, .btn:hover, .btn-top:hover {
+    transform: none !important;
+  }
+
 </style>
   <link rel="manifest" href="manifest.webmanifest">
 </head>
@@ -507,16 +533,16 @@
   </div>
   <div class="a11y-drawer" id="a11y-drawer" aria-label="Accessibility and disability toggles">
     <div class="a11y-group">
-      <label><input type="checkbox" id="a11y-large"> Large Type</label>
-      <label><input type="checkbox" id="a11y-dyslexia"> Dyslexia / Spacing</label>
-      <label><input type="checkbox" id="a11y-focus"> Focus Rings</label>
-      <label><input type="checkbox" id="a11y-calm"> Calm / No Motion</label>
-      <label><input type="checkbox" id="a11y-dim"> Glare Dim</label>
-      <label><input type="checkbox" id="a11y-single"> Single Column</label>
+      <label><input type="checkbox" id="a11y-large" aria-label="Large text mode"> Large Type</label>
+      <label><input type="checkbox" id="a11y-dyslexia" aria-label="Dyslexia spacing mode"> Dyslexia / Spacing</label>
+      <label><input type="checkbox" id="a11y-focus" aria-label="High-visibility focus rings"> Focus Rings</label>
+      <label><input type="checkbox" id="a11y-calm" aria-label="Reduced motion mode"> Calm / No Motion</label>
+      <label><input type="checkbox" id="a11y-dim" aria-label="Glare dim overlay"> Glare Dim</label>
+      <label><input type="checkbox" id="a11y-single" aria-label="Single-column layout"> Single Column</label>
     </div>
     <div class="a11y-group">
       <button type="button" class="readout" id="btn-export">Export JSON</button>
-      <label class="readout" style="cursor:pointer;">Import JSON<input type="file" id="import-json" accept=".json" style="display:none;" /></label>
+      <label class="readout" style="cursor:pointer;">Import JSON<input type="file" id="import-json" accept=".json" style="display:none;" / aria-label="Import JSON backup file"></label>
     </div>
   </div>
 </header>
@@ -529,7 +555,7 @@
       <div>
         <div class="kicker">Knock Out 4 What&rsquo;s Good &middot; Grid EM85</div>
         <div class="ridge-rule" aria-hidden="true"></div>
-        <h1>KO4WSG Home</h1>
+        <h1>Cozy Home</h1>
         <p class="lede">Built on empathy, love in life, and real human connection &mdash; honoring architecture, nature, animals, and people while rejecting waste, pollution, mismanagement, and leaving anyone behind.</p>
       </div>
       <div class="telemetry-box">
@@ -543,8 +569,8 @@
 
     <div class="house-stage section-gap">
       <div class="house-head">
-        <h2>Rooms &amp; Bays</h2>
-        <span class="mono small muted">Pick a room or bench.</span>
+        <h2>Inside the House</h2>
+        <span class="mono small muted">Step into any room.</span>
       </div>
       <div class="house-grid">
       <div class="attic-slot">
@@ -675,11 +701,11 @@
       <div class="grid-2" style="align-items:center;">
         <label class="small muted" style="display:flex;align-items:center;gap:8px;">
           <span>Accent</span>
-          <input type="color" id="lab-accent" value="#e0a444" style="background:transparent;border:1px solid var(--border-soft);height:32px;width:56px;" />
+          <input type="color" id="lab-accent" value="#e0a444" style="background:transparent;border:1px solid var(--border-soft);height:32px;width:56px;" / aria-label="Accent color picker">
         </label>
         <label class="small muted" style="display:flex;align-items:center;gap:8px;">
           <span>Grid Density</span>
-          <select id="lab-grid-gap" style="margin:0;padding:6px 8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border-soft);">
+          <select id="lab-grid-gap" style="margin:0;padding:6px 8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border-soft);" aria-label="Grid density spacing">
             <option value="10px">Standard</option>
             <option value="6px">Compact</option>
             <option value="16px">Airy</option>
@@ -826,7 +852,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <a class="btn" href="https://www.youtube.com/@lionheartube" target="_blank" rel="noopener">@lionheartube &rarr;</a>
         <a class="btn" href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener">Playlist &rarr;</a>
-        <label class="btn" style="cursor:pointer;">+ Add WAV/Audio<input type="file" id="wav-input" accept="audio/*,.wav,.mp3,.m4a" multiple style="display:none;" /></label>
+        <label class="btn" style="cursor:pointer;">+ Add WAV/Audio<input type="file" id="wav-input" accept="audio/*,.wav,.mp3,.m4a" multiple style="display:none;" / aria-label="Load local WAV or MP3 audio file"></label>
         <button type="button" class="btn" id="btn-clear-audio">Clear Library</button>
       </div>
       <div class="small muted" id="now-playing">IndexedDB library when supported.</div>
@@ -1223,7 +1249,7 @@
   });
 
   // Top-left Theme button
-  var THEMES=[{cls:'',label:'Theme: Retro-80s'},{cls:'theme-amber',label:'Theme: Amber'},{cls:'theme-contrast',label:'80s CRT'},{cls:'theme-paper',label:'80s CRT'}];
+  var THEMES=[{cls:'',label:'Retro-80s'},{cls:'theme-amber',label:'Amber'},{cls:'theme-contrast',label:'80s CRT'},{cls:'theme-paper',label:'80s CRT'}];
   var ti=0;
   document.getElementById('btn-theme').addEventListener('click', function(){
     ti=(ti+1)%THEMES.length;
