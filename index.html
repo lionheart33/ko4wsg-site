@@ -581,7 +581,7 @@ button, .btn, [role="button"] {
 }
 
 
-/* KO4WSG 80s lock: red bunker, crisp mono, no button reflow */
+
 html, body { font-family: "Courier New", Courier, monospace !important; }
 button, .btn, a.btn { box-sizing: border-box; min-height: 36px; line-height: 1.1; white-space: nowrap; }
 #bunker-btn, .bunker-btn, [data-bunker], button[aria-label*="BUNKER" i], a[href*="bunker" i] {
@@ -593,6 +593,34 @@ button, .btn, a.btn { box-sizing: border-box; min-height: 36px; line-height: 1.1
 .back-top-btn {
   display: inline-flex; align-items: center; justify-content: center;
   padding: 8px 14px; border: 1px solid currentColor; text-decoration: none;
+}
+
+
+/* KO4WSG 80s CRT chassis lock */
+html, body {
+  background: #0d100e !important;
+  color: #f4d58d !important;
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace !important;
+}
+header, main, section, footer, .card, .panel, .box {
+  background: #141916 !important;
+  color: #f4d58d !important;
+  border-color: #3b4a40 !important;
+}
+a { color: #ffb703 !important; }
+button, .btn, a.btn {
+  background: #1d241f !important;
+  color: #f4d58d !important;
+  border: 1px solid #526658 !important;
+  border-radius: 2px !important;
+  min-height: 36px;
+  white-space: nowrap;
+}
+#bunker-btn, .bunker-btn, [data-bunker], button[aria-label*="BUNKER" i], a[href*="bunker" i] {
+  background: #b91c1c !important;
+  border-color: #f87171 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
 }
 
 </style>
@@ -995,19 +1023,6 @@ button, .btn, a.btn { box-sizing: border-box; min-height: 36px; line-height: 1.1
       </div>
     </div>
   </section>
-
-  <section id="bunker" class="panel" aria-label="Grid-Down Bunker">
-  <h2>Bunker (Simple Plan)</h2>
-  <ol>
-    <li><strong>Get safe &amp; warm:</strong> Move to an inside room or lower floor and put on layers.</li>
-    <li><strong>Water &amp; food:</strong> Drink bottled or stored water and eat ready-to-eat food.</li>
-    <li><strong>Check in:</strong> Text or call your person. If cell service is out, turn on a battery radio.</li>
-  </ol>
-  <details>
-    <summary>More details (radio &amp; power)</summary>
-    <p>Local ham/mesh notes and backup power checklists live here for operators.</p>
-  </details>
-</section>
 
   <section id="view-worldclock" class="view">
     <div class="card room-surface" style="--room-accent:var(--accent);">
