@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>KO4WSG // Cozy House (EM85)</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
   <style>
     :root {
       --bg: #0c0f0e; --surface: #151a18; --surface-2: #1d2420;
@@ -14,17 +15,16 @@
     }
     [data-theme="crt-p31"] { --bg: #050d08; --surface: #0b1b11; --surface-2: #122a1b; --ink: #7dffb3; --muted: #4b9c6d; --line: #23633e; --accent: #39ff88; }
     [data-theme="crt-amber"] { --bg: #120b04; --surface: #1e1409; --surface-2: #2b1d0e; --ink: #ffbe55; --muted: #b57d2b; --line: #6e4816; --accent: #ffd166; }
-    [data-theme="teletext"] { --bg: #081236; --surface: #0f205c; --surface-2: #172f80; --ink: #ffffff; --muted: #a4b9ff; --line: #4c72ff; --accent: #ffe600; }
     [data-theme="braun-80s"] { --bg: #dcd6c8; --surface: #f3f0ea; --surface-2: #e5dfd3; --ink: #171717; --muted: #57534c; --line: #8f887b; --accent: #d95d00; }
     [data-theme="paper"] { --bg: #ece6da; --surface: #faf8f4; --surface-2: #e4ddd0; --ink: #151515; --muted: #524d45; --line: #33302b; --accent: #9e2a2b; }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); overflow-x: hidden; line-height: 1.5; }
     a { color: var(--accent); }
-    .shell { max-width: 840px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
+    .shell { max-width: 820px; margin: 0 auto; padding: 12px; display: grid; gap: 12px; }
 
     .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); padding: 8px 10px; }
-    .brand { min-width: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .call { font-weight: 700; letter-spacing: 0.08em; }
     .em { color: var(--muted); font-size: 0.85rem; }
 
@@ -42,10 +42,9 @@
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .scale-group { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
     .scale-val { min-width: 50px; text-align: center; font-variant-numeric: tabular-nums; }
-    .theme-btn { min-width: 112px; }
     .theme-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
-    .nav { display: flex; flex-wrap: wrap; gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 8px; }
+    .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 8px; }
     .tab.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
     .tab.vault { background: var(--bunker-bg); border-color: var(--bunker-line); color: var(--bunker-ink); font-weight: 700; }
 
@@ -54,8 +53,9 @@
     .room.vault { background: #1a0b0b; border: 2px solid var(--bunker-line); color: #fff2f0; }
     .nook { margin-top: 12px; padding: 12px; border: 1px solid var(--line); background: var(--surface-2); }
     .nook h3 { margin: 0 0 4px; font-size: 0.95em; color: var(--accent); }
+    .steps { margin: 8px 0 0; padding-left: 20px; }
 
-    .note-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .note-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
     .note-form input { flex: 1 1 200px; min-width: 0; height: var(--h); padding: 0 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 13px; }
     .note-list { display: grid; gap: 6px; margin-top: 10px; }
     .note-item { padding: 8px 10px; border: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -70,17 +70,17 @@
     <header class="topbar">
       <div class="brand"><span class="call">KO4WSG</span><span class="em">EM85 · 28801</span></div>
       <button type="button" class="bunker-btn" data-r="bunker">BUNKER</button>
-      <button type="button" id="menu-btn" aria-expanded="false">MENU</button>
+      <button type="button" id="menu-btn" aria-expanded="false" aria-controls="drawer">MENU</button>
     </header>
 
-    <section class="drawer" id="drawer">
+    <section class="drawer" id="drawer" aria-label="Controls">
       <div class="row">
         <span class="em" id="clock">--:-- ET / --:--Z</span>
         <span class="em" id="visits">Visits: 1 (local)</span>
         <span class="scale-group">
-          <button type="button" id="a-down">A-</button>
+          <button type="button" id="a-down" aria-label="Decrease text size">A-</button>
           <span class="scale-val" id="a-val">100%</span>
-          <button type="button" id="a-up">A+</button>
+          <button type="button" id="a-up" aria-label="Increase text size">A+</button>
         </span>
         <button type="button" id="print-btn">Print</button>
       </div>
@@ -88,82 +88,65 @@
         <button type="button" class="theme-btn active" data-t="retro-80s">Retro 80s</button>
         <button type="button" class="theme-btn" data-t="crt-p31">CRT P31</button>
         <button type="button" class="theme-btn" data-t="crt-amber">CRT Amber</button>
-        <button type="button" class="theme-btn" data-t="teletext">Teletext</button>
         <button type="button" class="theme-btn" data-t="braun-80s">Braun 80s</button>
         <button type="button" class="theme-btn" data-t="paper">Paper</button>
       </div>
     </section>
 
     <nav class="nav" aria-label="Rooms">
-      <button type="button" class="tab vault" data-r="bunker">Bunker</button>
       <button type="button" class="tab active" data-r="porch">Porch</button>
-      <button type="button" class="tab" data-r="mailbox">Mailbox</button>
       <button type="button" class="tab" data-r="living">Living Room</button>
       <button type="button" class="tab" data-r="kitchen">Kitchen</button>
       <button type="button" class="tab" data-r="garage">Garage</button>
       <button type="button" class="tab" data-r="shack">Radio Shack</button>
-      <button type="button" class="tab" data-r="outside">Outside World</button>
+      <button type="button" class="tab vault" data-r="bunker">Bunker</button>
     </nav>
 
     <main>
-      <section class="room vault" id="r-bunker">
-        <h2>Bunker</h2>
-        <p>Shelter fallback if power or cell service drops: stay warm, use stored water, check in with family, and keep a battery radio handy.</p>
-      </section>
-
       <section class="room active" id="r-porch">
         <h2>Porch</h2>
-        <p>Asheville / EM85 front step. Step in, check the sky, and pick a room.</p>
-        <div class="nook">
-          <h3>Postcard</h3>
-          <p id="stamp">EM85 · “jmf quote”</p>
-        </div>
-      </section>
-
-      <section class="room" id="r-mailbox">
-        <h2>Mailbox</h2>
-        <p>Local notes saved only in this browser.</p>
-        <form class="note-form" id="mail-form">
-          <input id="mail-input" type="text" placeholder="Leave a local note..." />
-          <button type="submit">Post</button>
-        </form>
-        <div class="note-list" id="mail-list"></div>
+        <p>Asheville / EM85 front step. Zero feeds, zero tracking—pick a room or step straight in.</p>
+        <div class="nook"><h3>Postcard</h3><p id="stamp">EM85 · “jmf quote”</p></div>
       </section>
 
       <section class="room" id="r-living">
         <h2>Living Room</h2>
-        <p>Music, stories, and slow room company.</p>
-        <div class="nook"><h3>Bedroom (Quiet Nook)</h3><p>Lights low, no feeds, no alerts.</p></div>
+        <p>Music, stories, and slow company. Tonight's prompt: what song still stops you mid-room?</p>
+        <div class="nook"><h3>Bedroom (Quiet Nook)</h3><p>Lights low, short reads, no counters.</p></div>
       </section>
 
       <section class="room" id="r-kitchen">
         <h2>Kitchen</h2>
-        <p>Recipes, coffee talk, and seasonal swaps.</p>
-        <div class="nook"><h3>Bathroom (Reset Nook)</h3><p>Quiet reset and everyday care.</p></div>
+        <p>Warm food, coffee talk, and local notes saved only in this browser.</p>
+        <form class="note-form" id="mail-form">
+          <label for="mail-input" class="em">Mailbox</label>
+          <input id="mail-input" type="text" placeholder="Leave a note for the next visitor..." />
+          <button type="submit">Post</button>
+        </form>
+        <div class="note-list" id="mail-list"></div>
+        <div class="nook"><h3>Bathroom (Reset Nook)</h3><p>Unclench your jaw, drink water, take 30 seconds.</p></div>
       </section>
 
       <section class="room" id="r-garage">
         <h2>Garage</h2>
-        <p>Weekend builds, bikes, and road-trip notes.</p>
-        <div class="nook"><h3>Mudroom</h3><p>Boots off, coats dry, trail gear staged.</p></div>
-        <div class="nook"><h3>Basement</h3><p>Records, games, and hangout space.</p></div>
+        <p>Weekend builds, bikes, and road-trip stories in plain language.</p>
+        <div class="nook"><h3>Mudroom</h3><p>Dry boots, trail layers, staged for tomorrow.</p></div>
+        <div class="nook"><h3>Basement</h3><p>Records, games, and room to spread out.</p></div>
       </section>
 
       <section class="room" id="r-shack">
         <h2>Radio Shack</h2>
         <p>KO4WSG · DMR 3230515 · WCARS 146.910 MHz · Simplex 146.520 MHz.</p>
-        <div class="nook"><h3>Treehouse</h3><p>Lookout sketches and ridge views.</p></div>
-        <div class="nook"><h3>Attic</h3><p>Old postcards, local history, and keepsakes.</p></div>
+        <div class="nook"><h3>Treehouse &amp; Attic</h3><p>Ridge sketches, old postcards, and WNC history.</p></div>
       </section>
 
-      <section class="room" id="r-outside">
-        <h2>Outside World</h2>
-        <p>
-          <a href="https://www.drivenc.gov/" target="_blank" rel="noopener">DriveNC</a> ·
-          <a href="https://www.weather.gov/gsp/" target="_blank" rel="noopener">NWS AVL</a> ·
-          <a href="https://wcars-club.org/" target="_blank" rel="noopener">WCARS</a> ·
-          <a href="https://meshtastic.org/" target="_blank" rel="noopener">Meshtastic</a>
-        </p>
+      <section class="room vault" id="r-bunker">
+        <h2>Bunker — Life-Safety Mode</h2>
+        <ol class="steps">
+          <li><strong>Shelter &amp; warmth:</strong> Move inside/lower, layer up, keep one light source.</li>
+          <li><strong>Water &amp; check-in:</strong> Drink stored water; text or call one person, then switch to a battery radio.</li>
+          <li><strong>Outside exits:</strong> <a href="https://www.drivenc.gov/" target="_blank" rel="noopener">DriveNC</a> · <a href="https://www.weather.gov/gsp/" target="_blank" rel="noopener">NWS AVL</a> · <a href="https://wcars-club.org/" target="_blank" rel="noopener">WCARS</a> · <a href="https://meshtastic.org/" target="_blank" rel="noopener">Meshtastic</a></li>
+        </ol>
       </section>
     </main>
 
@@ -185,20 +168,22 @@
       document.querySelectorAll("[data-r]").forEach((el) => el.addEventListener("click", () => openRoom(el.dataset.r)));
 
       const drawer = document.getElementById("drawer"), menuBtn = document.getElementById("menu-btn");
+      drawer.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
       menuBtn.addEventListener("click", () => menuBtn.setAttribute("aria-expanded", String(drawer.classList.toggle("open"))));
 
       const tBtns = [...document.querySelectorAll("[data-t]")];
       function setTheme(t) {
         document.body.dataset.theme = t; document.documentElement.dataset.theme = t;
-        localStorage.setItem("ko4wsg_t", t);
+        localStorage.setItem("ko4wsg_t_final", t);
         tBtns.forEach((b) => b.classList.toggle("active", b.dataset.t === t));
       }
       tBtns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
-      setTheme(localStorage.getItem("ko4wsg_t") || "retro-80s");
+      setTheme(localStorage.getItem("ko4wsg_t_final") || "retro-80s");
 
-      let scale = Number(localStorage.getItem("ko4wsg_s") || "1") || 1;
+      let scale = Number(localStorage.getItem("ko4wsg_s_final") || "1") || 1;
       const aVal = document.getElementById("a-val");
-      function applyScale() { document.documentElement.style.setProperty("--scale", String(scale)); aVal.textContent = Math.round(scale * 100) + "%"; localStorage.setItem("ko4wsg_s", String(scale)); }
+      function applyScale() { document.documentElement.style.setProperty("--scale", String(scale)); aVal.textContent = Math.round(scale * 100) + "%"; localStorage.setItem("ko4wsg_s_final", String(scale)); }
       document.getElementById("a-down").addEventListener("click", () => { scale = Math.max(0.85, +(scale - 0.05).toFixed(2)); applyScale(); });
       document.getElementById("a-up").addEventListener("click", () => { scale = Math.min(1.35, +(scale + 0.05).toFixed(2)); applyScale(); });
       applyScale();
@@ -206,13 +191,28 @@
       document.getElementById("print-btn").addEventListener("click", () => window.print());
 
       const list = document.getElementById("mail-list");
-      function render() { const a = JSON.parse(localStorage.getItem("ko4wsg_m") || "[]"); list.innerHTML = a.length ? a.map((x) => `<div class="note-item">${x.replace(/</g, "&lt;")}</div>`).join("") : `<div class="note-item">Mailbox empty.</div>`; }
-      document.getElementById("mail-form").addEventListener("submit", (e) => { e.preventDefault(); const inp = document.getElementById("mail-input"); const v = inp.value.trim(); if (!v) return; const a = JSON.parse(localStorage.getItem("ko4wsg_m") || "[]"); a.unshift(v); localStorage.setItem("ko4wsg_m", JSON.stringify(a.slice(0, 20))); inp.value = ""; render(); });
+      function render() {
+        const a = JSON.parse(localStorage.getItem("ko4wsg_m_final") || "[]");
+        list.innerHTML = "";
+        if (!a.length) { const d = document.createElement("div"); d.className = "note-item"; d.textContent = "Mailbox empty."; list.appendChild(d); return; }
+        a.forEach((x) => { const d = document.createElement("div"); d.className = "note-item"; d.textContent = x; list.appendChild(d); });
+      }
+      document.getElementById("mail-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("mail-input"); const v = inp.value.trim(); if (!v) return;
+        const a = JSON.parse(localStorage.getItem("ko4wsg_m_final") || "[]"); a.unshift(v);
+        localStorage.setItem("ko4wsg_m_final", JSON.stringify(a.slice(0, 20))); inp.value = ""; render();
+      });
       render();
 
-      const v = (Number(localStorage.getItem("ko4wsg_v") || "0") || 0) + 1; localStorage.setItem("ko4wsg_v", String(v));
+      const v = (Number(localStorage.getItem("ko4wsg_v_final") || "0") || 0) + 1; localStorage.setItem("ko4wsg_v_final", String(v));
       document.getElementById("visits").textContent = `Visits: ${v} (local)`;
-      function tick() { const now = new Date(); const et = now.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }); document.getElementById("clock").textContent = `${et} ET / ${now.toISOString().slice(11, 16)}Z`; document.getElementById("stamp").textContent = `${now.toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", year: "numeric" })} · EM85 · “jmf quote”`; }
+      function tick() {
+        const now = new Date();
+        const et = now.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
+        document.getElementById("clock").textContent = `${et} ET / ${now.toISOString().slice(11, 16)}Z`;
+        document.getElementById("stamp").textContent = `${now.toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", year: "numeric" })} · EM85 · “jmf quote”`;
+      }
       tick(); setInterval(tick, 30000);
     })();
   </script>
