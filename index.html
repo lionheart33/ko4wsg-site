@@ -1,514 +1,187 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#141412" />
-  <meta name="description" content="KO4WSG — Low-data, zero-tracking Western North Carolina amateur radio and community broadsheet." />
-  <title>KO4WSG — Broadsheet (v18)</title>
-  <style>
-    :root {
-      --bg: #f3efe4;
-      --paper: #faf7f0;
-      --ink: #141412;
-      --muted: #525049;
-      --rule: #141412;
-      --accent: #8f2d1b;
-      --ok: #1f5c36;
-      --maxw: 780px;
-      --pad: clamp(14px, 3.5vw, 28px);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0f111c" />
+<meta name="description" content="KO4WSG — The Cozy House (EM85). Zero-tracking Asheville & Western NC community broadsheet, amateur radio hub, and offline-ready house." />
+<title>KO4WSG // The Cozy House (EM85) — v24</title>
+<style>
+  :root {
+    --bg: #0f111c;
+    --surface: #161827;
+    --surface-2: #1f2236;
+    --border: #36c5dc;
+    --border-soft: rgba(164, 178, 224, 0.24);
+    --panel-sheen: rgba(54, 197, 220, 0.055);
+    --text: #f3f5fc;
+    --muted: #aab3d1;
+    --accent: #f0a43b;
+    --cyan: #36c5dc;
+    --magenta: #c468c8;
+    --ok: #58c78b;
+    --shadow-tint: rgba(196, 104, 200, 0.34);
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111210;
-        --paper: #191a17;
-        --ink: #ece8dc;
-        --muted: #b3aea0;
-        --rule: #6f6c62;
-        --accent: #e06d53;
-        --ok: #68b684;
-      }
-    }
+    /* Room trim accents */
+    --trim-earth: #e5b76b;
+    --trim-water: #36c5dc;
+    --trim-fire: #f0a43b;
+    --trim-air: #c468c8;
+    --trim-metal: #77b8e8;
 
-    *, *::before, *::after { box-sizing: border-box; }
+    /* Isolated Bunker palette */
+    --red-bg: #17070b;
+    --red-surface: #250c12;
+    --red-surface-2: #341018;
+    --red-border: #d94a5a;
+    --red-accent: #ff7f8e;
+    --red-text: #fff0f2;
 
-    html { -webkit-text-size-adjust: 100%; }
+    --font-size: 16px;
+    --line-height: 1.65;
+  }
 
-    body {
-      margin: 0;
-      padding: var(--pad);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size: clamp(14px, 1.05vw + 11px, 16px);
-      line-height: 1.55;
-      overflow-x: hidden;
-    }
+  body.theme-amber {
+    --bg: #130f0c; --surface: #1b1612; --surface-2: #251e18;
+    --border: #e8a748; --border-soft: rgba(232, 167, 72, 0.26);
+    --panel-sheen: rgba(232, 167, 72, 0.055);
+    --text: #f6ede0; --muted: #c8b69b; --accent: #36c5dc; --cyan: #e8a748;
+    --shadow-tint: rgba(232, 167, 72, 0.28);
+  }
+  body.theme-contrast {
+    --bg: #000000; --surface: #0a0a0a; --surface-2: #151515;
+    --border: #ffffff; --border-soft: rgba(255, 255, 255, 0.55);
+    --panel-sheen: rgba(255, 255, 255, 0.06);
+    --text: #ffffff; --muted: #e6e6e6; --accent: #ffd54f; --cyan: #ffffff;
+    --shadow-tint: rgba(255, 255, 255, 0.22);
+  }
+  body.theme-paper {
+    --bg: #f3ede0; --surface: #fffdf8; --surface-2: #ece4d4;
+    --border: #253342; --border-soft: rgba(37, 51, 66, 0.24);
+    --panel-sheen: rgba(37, 51, 66, 0.045);
+    --text: #16181c; --muted: #4e5663; --accent: #9a5716; --cyan: #253342;
+    --shadow-tint: rgba(37, 51, 66, 0.16);
+  }
 
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--ink);
-      color: var(--paper);
-      padding: 8px 12px;
-      z-index: 100;
-    }
-    .skip-link:focus { left: 8px; top: 8px; }
+  /* Accessibility states */
+  body.a11y-large { --font-size: 19px; }
+  body.a11y-dyslexia { font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif; --line-height: 1.92; letter-spacing: 0.03em; }
+  body.a11y-focus *:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 3px; }
+  body.a11y-calm { background-image: none !important; }
+  body.a11y-calm * { transition: none !important; }
+  body.a11y-dim { filter: brightness(0.86); }
+  body.a11y-single .grid-2,
+  body.a11y-single .subspace-grid,
+  body.a11y-single .deck-grid { grid-template-columns: 1fr !important; }
 
-    .sheet {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      background: var(--paper);
-      border: 2px solid var(--rule);
-      padding: clamp(14px, 3vw, 26px);
-    }
+  .room-surface.room-lamp { background: #0c0e18; border-color: var(--border-soft); }
+  .room-surface.room-serif { font-family: Georgia, "Times New Roman", serif; }
+  .room-surface.room-trim-alt { border-top-color: var(--trim-water) !important; border-left-color: var(--trim-water) !important; }
 
-    header.masthead {
-      border-bottom: 3px double var(--rule);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: var(--font-size); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(180deg, rgba(16, 36, 32, 0.22) 0%, rgba(15, 17, 28, 0.92) 34%, var(--bg) 100%),
+      linear-gradient(to right, var(--panel-sheen) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--panel-sheen) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: var(--line-height);
+    overflow-x: hidden;
+  }
 
-    .kicker {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: #11101c; padding: 8px 12px; z-index: 200; font-weight: 700;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
 
-    h1 {
-      margin: 6px 0 4px;
-      font-family: Georgia, "Times New Roman", Times, serif;
-      font-size: clamp(1.75rem, 5vw, 2.75rem);
-      line-height: 1.08;
-      letter-spacing: -0.01em;
-    }
+  .ridge-rule {
+    height: 14px;
+    border-top: 1px solid rgba(118, 176, 152, 0.28);
+    background:
+      linear-gradient(168deg, transparent 49%, rgba(118, 176, 152, 0.16) 50%, transparent 51%),
+      repeating-linear-gradient(90deg, rgba(54,197,220,0.18) 0 18px, transparent 18px 28px);
+    opacity: 0.75;
+    margin: 8px 0 4px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
 
-    .subhead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+  /* Sticky top bar */
+  header.hdr {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(22, 24, 39, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid var(--border);
+  }
+  body.theme-paper header.hdr { background: rgba(255, 253, 248, 0.97); }
+  body.theme-contrast header.hdr { background: #000000; }
 
-    nav.tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 14px 0 18px;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 10px;
-    }
+  .hdr-top {
+    max-width: 1020px; margin: 0 auto; padding: 8px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .hdr-left, .hdr-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
-    button, input, textarea, select {
-      font: inherit;
-      color: var(--ink);
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: 0;
-    }
+  .btn-top {
+    background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border);
+    padding: 6px 10px; min-height: 36px; font-size: 0.78rem; cursor: pointer; font-family: inherit;
+    touch-action: manipulation;
+  }
+  .btn-top:hover, .btn-top.active, .btn-top[aria-expanded="true"] {
+    background: var(--cyan); color: #091018; border-color: var(--cyan); font-weight: 700;
+  }
+  .btn-theme-lead { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .btn-brand {
+    background: var(--surface); color: var(--text); border: 1.5px solid var(--border-soft);
+    padding: 6px 10px; min-height: 36px; font-weight: 700; letter-spacing: 0.08em; font-size: 0.84rem; cursor: pointer;
+  }
+  .btn-bunker {
+    background: #8f2224; color: #fff6f6; border: 1.5px solid #d94a5a;
+    font-weight: 700; cursor: pointer; padding: 6px 10px; min-height: 36px; font-size: 0.78rem;
+  }
+  .readout {
+    background: transparent; color: var(--muted); border: 1px solid var(--border-soft);
+    padding: 5px 8px; min-height: 34px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.73rem; cursor: pointer;
+  }
+  .readout:hover { color: var(--text); border-color: var(--cyan); }
 
-    button {
-      cursor: pointer;
-      padding: 8px 12px;
-      min-height: 40px;
-      touch-action: manipulation;
-    }
+  /* Popovers / Drawers */
+  .popover-drawer {
+    display: none; max-width: 1020px; margin: 0 auto; padding: 12px 16px;
+    background: var(--surface); border-top: 1px solid var(--border-soft);
+    border-bottom: 1.5px solid var(--border); font-size: 0.82rem; position: relative; z-index: 95;
+  }
+  .popover-drawer.open { display: block; }
+  .a11y-drawer.open { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .a11y-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .a11y-group label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--muted); min-height: 34px; }
+  .a11y-group label:hover { color: var(--text); }
 
-    button[aria-pressed="true"], button.primary {
-      background: var(--ink);
-      color: var(--paper);
-      font-weight: 700;
-    }
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .palette-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; color: var(--muted); }
+  .palette-field input[type="color"] { width: 100%; height: 36px; padding: 2px; background: var(--surface-2); border: 1px solid var(--border-soft); cursor: pointer; }
 
-    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 84px; }
+  .section-gap { margin-bottom: 24px; }
+  .view { display: none; }
+  .view.active { display: block; }
 
-    section[hidden] { display: none; }
-
-    h2 {
-      font-family: Georgia, "Times New Roman", Times, serif;
-      font-size: 1.25rem;
-      margin: 0 0 10px;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 4px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
-    label { font-size: 0.85rem; font-weight: 700; }
-
-    input, textarea, select {
-      padding: 8px 10px;
-      width: 100%;
-      min-height: 40px;
-    }
-
-    textarea { min-height: 84px; resize: vertical; }
-
-    .card {
-      border: 1px solid var(--rule);
-      padding: 12px;
-      margin-bottom: 10px;
-      background: var(--bg);
-    }
-
-    .meta { font-size: 0.8rem; color: var(--muted); }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--rule);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 440px;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      border: 1px solid var(--rule);
-      padding: 6px 8px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .status { font-size: 0.85rem; color: var(--ok); min-height: 1.2em; margin-top: 6px; }
-
-    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-
-    footer {
-      margin-top: 22px;
-      padding-top: 12px;
-      border-top: 2px solid var(--rule);
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-    }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to broadsheet</a>
-
-  <div class="sheet">
-    <header class="masthead">
-      <div class="kicker">
-        <span>WNC / Asheville Dispatch</span>
-        <span id="net-state">Offline-Ready</span>
-        <span id="op-badge">Guest</span>
-      </div>
-      <h1>KO4WSG BROADSHEET</h1>
-      <p class="subhead">Zero-tracking amateur radio log, local directory, postcards, and dispatches — v18</p>
-    </header>
-
-    <nav class="tabs" aria-label="Sections">
-      <button type="button" data-tab="checkin" aria-pressed="true">Check-In Log</button>
-      <button type="button" data-tab="repeaters" aria-pressed="false">Repeaters</button>
-      <button type="button" data-tab="postcards" aria-pressed="false">Postcards</button>
-      <button type="button" data-tab="fiction" aria-pressed="false">Dispatch Fiction</button>
-      <button type="button" data-tab="operator" aria-pressed="false">Operator Pass</button>
-    </nav>
-
-    <main id="main">
-      <section id="tab-checkin">
-        <h2>Emergency &amp; Net Check-In</h2>
-        <form id="checkin-form">
-          <div class="grid-2">
-            <div class="field">
-              <label for="ci-call">Callsign / Handle</label>
-              <input id="ci-call" name="call" required maxlength="24" placeholder="KO4WSG" />
-            </div>
-            <div class="field">
-              <label for="ci-status">Status</label>
-              <select id="ci-status" name="status">
-                <option value="OK / Solar">OK / Solar</option>
-                <option value="Battery / QRP">Battery / QRP</option>
-                <option value="Relay Needed">Relay Needed</option>
-                <option value="Travel / Mobile">Travel / Mobile</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="ci-note">Traffic / Location Note</label>
-            <input id="ci-note" name="note" maxlength="160" placeholder="Asheville ridge, 2m simplex clear" />
-          </div>
-          <button type="submit" class="primary">Log Check-In</button>
-          <div class="status" id="ci-msg" role="status" aria-live="polite"></div>
-        </form>
-        <div id="ci-list" class="row-actions" style="display:block;"></div>
-      </section>
-
-      <section id="tab-repeaters" hidden>
-        <h2>Western NC Reference Frequencies</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Service</th>
-                <th>Freq / Mode</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>NOAA Weather</td>
-                <td>162.400 / 162.550 FM</td>
-                <td>Verify local WNC transmitter</td>
-              </tr>
-              <tr>
-                <td>2m Calling</td>
-                <td>146.520 FM</td>
-                <td>Simplex emergency &amp; trail</td>
-              </tr>
-              <tr>
-                <td>70cm Calling</td>
-                <td>446.000 FM</td>
-                <td>Short-range UHF simplex</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="tab-postcards" hidden>
-        <h2>Community Postcards</h2>
-        <form id="card-form">
-          <div class="field">
-            <label for="pc-to">To / Sector</label>
-            <input id="pc-to" required maxlength="60" placeholder="Blue Ridge / Base" />
-          </div>
-          <div class="field">
-            <label for="pc-body">Message</label>
-            <textarea id="pc-body" required maxlength="400" placeholder="Short note for the board..."></textarea>
-          </div>
-          <button type="submit" class="primary">Pin Postcard</button>
-        </form>
-        <div id="pc-list"></div>
-      </section>
-
-      <section id="tab-fiction" hidden>
-        <h2>Serialized Dispatch — Ch. 1</h2>
-        <article class="card">
-          <p class="meta">Grid-Down Notes · Local Archive</p>
-          <p>Before dusk settled into the hollows, the repeater tail stayed crisp for three seconds longer than usual. Someone on a hilltop battery bank had keyed up just to prove the copper still carried a voice.</p>
-        </article>
-      </section>
-
-      <section id="tab-operator" hidden>
-        <h2>Local Operator Profile (Device-Only)</h2>
-        <p class="meta">Stored only in this browser's <code>localStorage</code>. Static GitHub Pages has no central auth server.</p>
-        <form id="op-form">
-          <div class="grid-2">
-            <div class="field">
-              <label for="op-call">Callsign</label>
-              <input id="op-call" maxlength="16" placeholder="KO4WSG" />
-            </div>
-            <div class="field">
-              <label for="op-pass">Local Passphrase (hashed locally)</label>
-              <input id="op-pass" type="password" autocomplete="new-password" placeholder="Optional lock" />
-            </div>
-          </div>
-          <div class="row-actions">
-            <button type="submit" class="primary">Save Profile</button>
-            <button type="button" id="export-btn">Export JSON</button>
-            <button type="button" id="clear-btn">Wipe Local Data</button>
-          </div>
-          <div class="status" id="op-msg" role="status" aria-live="polite"></div>
-        </form>
-      </section>
-    </main>
-
-    <footer>
-      <span>KO4WSG Static Broadsheet</span>
-      <span id="storage-note">Local storage ready</span>
-    </footer>
-  </div>
-
-  <script>
-    (function () {
-      const NS = "ko4wsg_v18_";
-      const tabs = Array.from(document.querySelectorAll("[data-tab]"));
-      const sections = {
-        checkin: document.getElementById("tab-checkin"),
-        repeaters: document.getElementById("tab-repeaters"),
-        postcards: document.getElementById("tab-postcards"),
-        fiction: document.getElementById("tab-fiction"),
-        operator: document.getElementById("tab-operator")
-      };
-
-      function safeGet(key, fallback) {
-        try {
-          const raw = localStorage.getItem(NS + key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (_) {
-          return fallback;
-        }
-      }
-
-      function safeSet(key, value) {
-        try {
-          localStorage.setItem(NS + key, JSON.stringify(value));
-          return true;
-        } catch (_) {
-          return false;
-        }
-      }
-
-      function setTab(name) {
-        tabs.forEach((btn) => {
-          const active = btn.dataset.tab === name;
-          btn.setAttribute("aria-pressed", String(active));
-        });
-        Object.entries(sections).forEach(([k, el]) => {
-          el.hidden = k !== name;
-        });
-      }
-
-      tabs.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
-
-      function esc(str) {
-        const d = document.createElement("div");
-        d.textContent = String(str || "");
-        return d.innerHTML;
-      }
-
-      function renderCheckins() {
-        const items = safeGet("checkins", []);
-        const host = document.getElementById("ci-list");
-        if (!items.length) {
-          host.innerHTML = '<p class="meta">No local check-ins logged yet.</p>';
-          return;
-        }
-        host.innerHTML = items.map((it) =>
-          '<div class="card"><strong>' + esc(it.call) + '</strong> · ' + esc(it.status) +
-          '<div class="meta">' + esc(it.time) + '</div><div>' + esc(it.note) + '</div></div>'
-        ).join("");
-      }
-
-      function renderPostcards() {
-        const items = safeGet("postcards", []);
-        const host = document.getElementById("pc-list");
-        if (!items.length) {
-          host.innerHTML = '<p class="meta">No postcards pinned yet.</p>';
-          return;
-        }
-        host.innerHTML = items.map((it) =>
-          '<div class="card"><strong>To: ' + esc(it.to) + '</strong>' +
-          '<div class="meta">' + esc(it.time) + '</div><div>' + esc(it.body) + '</div></div>'
-        ).join("");
-      }
-
-      function syncOperatorBadge() {
-        const op = safeGet("operator", null);
-        document.getElementById("op-badge").textContent = op && op.call ? op.call : "Guest";
-        if (op && op.call) document.getElementById("op-call").value = op.call;
-        if (op && op.call && !document.getElementById("ci-call").value) {
-          document.getElementById("ci-call").value = op.call;
-        }
-      }
-
-      document.getElementById("checkin-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const call = document.getElementById("ci-call").value.trim().toUpperCase();
-        const status = document.getElementById("ci-status").value;
-        const note = document.getElementById("ci-note").value.trim();
-        const items = safeGet("checkins", []);
-        items.unshift({ call, status, note, time: new Date().toLocaleString() });
-        safeSet("checkins", items.slice(0, 100));
-        document.getElementById("ci-note").value = "";
-        document.getElementById("ci-msg").textContent = "Logged locally.";
-        renderCheckins();
-      });
-
-      document.getElementById("card-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const to = document.getElementById("pc-to").value.trim();
-        const body = document.getElementById("pc-body").value.trim();
-        const items = safeGet("postcards", []);
-        items.unshift({ to, body, time: new Date().toLocaleString() });
-        safeSet("postcards", items.slice(0, 100));
-        document.getElementById("pc-body").value = "";
-        renderPostcards();
-      });
-
-      async function sha256Hex(text) {
-        if (!text || !window.crypto || !crypto.subtle) return "";
-        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
-      }
-
-      document.getElementById("op-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const call = document.getElementById("op-call").value.trim().toUpperCase();
-        const pass = document.getElementById("op-pass").value;
-        const hash = pass ? await sha256Hex(pass) : (safeGet("operator", {}) || {}).hash || "";
-        safeSet("operator", { call, hash });
-        document.getElementById("op-pass").value = "";
-        document.getElementById("op-msg").textContent = "Saved in this browser.";
-        syncOperatorBadge();
-      });
-
-      document.getElementById("export-btn").addEventListener("click", () => {
-        const payload = JSON.stringify({
-          exportedAt: new Date().toISOString(),
-          operator: safeGet("operator", null),
-          checkins: safeGet("checkins", []),
-          postcards: safeGet("postcards", [])
-        }, null, 2);
-        const blob = new Blob([payload], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "ko4wsg-backup.json";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
-
-      document.getElementById("clear-btn").addEventListener("click", () => {
-        ["checkins", "postcards", "operator"].forEach((k) => {
-          try { localStorage.removeItem(NS + k); } catch (_) {}
-        });
-        syncOperatorBadge();
-        renderCheckins();
-        renderPostcards();
-        document.getElementById("op-msg").textContent = "Cleared local data.";
-      });
-
-      function updateNet() {
-        document.getElementById("net-state").textContent = navigator.onLine ? "Online" : "Offline";
-      }
-      window.addEventListener("online", updateNet);
-      window.addEventListener("offline", updateNet);
-      updateNet();
-
-      syncOperatorBadge();
-      renderCheckins();
-      renderPostcards();
-    })();
-  </script>
-</body>
-</html>
+  /* Masthead & Status Strip */
+  .masthead {
+    background: var(--surface); border: 2px solid var(--border);
+    box-shadow: 0 6px 0 var(--shadow-tint);
+    padding: 22px 24px; display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 18px; align-items: end;
+  }
+  @media (max-width: 760px) { .masthead { grid-template-columns: 1fr; padding: 18px; } }
+  .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+  .masthead h1 { margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.12; }
+  .lede { margin: 0; color: var(--muted); max-width: 54ch; font-size: 0.98rem; }
+  .telemetry-box { border-left: 2px solid var(--accent); padding-left: 14px; font-size: 0.84rem; color: var(--muted); }
+  .telemetry-box strong { color: var(--text); display: block; font-size: 0.95rem; margin-bottom: 2px
