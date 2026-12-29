@@ -1,4 +1,4 @@
-const CACHE_NAME = "ko4wsg-house-v2";
+const CACHE_NAME = "ko4wsg-house-v3";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["/", "/index.html"]).catch(() => {})));

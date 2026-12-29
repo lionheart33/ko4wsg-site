@@ -19,14 +19,14 @@
     [data-theme="paper"] { --bg: #ece6da; --surface: #faf8f4; --surface-2: #e4ddd0; --ink: #151515; --muted: #524d45; --line: #33302b; --accent: #9e2a2b; }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); overflow-x: hidden; line-height: 1.5; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); overflow-x: hidden; line-height: 1.55; }
     a { color: var(--accent); }
-    .shell { max-width: 820px; margin: 0 auto; padding: 12px; display: grid; gap: 10px; }
+    .shell { max-width: 820px; margin: 0 auto; padding: 14px; display: grid; gap: 0; }
 
-    .roof { width: 100%; height: 34px; display: block; color: var(--line); }
-    .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); padding: 8px 10px; }
+    .roof { width: 100%; height: 64px; display: block; color: var(--line); }
+    .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; padding: 8px 12px; }
     .brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .call { font-weight: 700; letter-spacing: 0.08em; }
+    .call { font-weight: 700; letter-spacing: 0.1em; }
     .em { color: var(--muted); font-size: 0.85rem; }
 
     button, .btn {
@@ -38,36 +38,39 @@
     }
     .bunker-btn { background: var(--bunker-bg); border-color: var(--bunker-line); color: var(--bunker-ink); font-weight: 700; min-width: 104px; }
 
-    .drawer { display: none; background: var(--surface); border: 1px solid var(--line); padding: 10px; gap: 8px; }
+    .drawer { display: none; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; padding: 10px 12px; gap: 8px; }
     .drawer.open { display: grid; }
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .scale-group { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
     .scale-val { min-width: 50px; text-align: center; font-variant-numeric: tabular-nums; }
     .theme-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
-    .nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 8px; }
+    .nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 8px 10px; }
     @media (max-width: 640px) { .nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .tab.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
-    .room { display: none; padding: 16px; border: 1px solid var(--line); background: var(--surface); font-size: calc(15px * var(--scale)); }
+    .room { display: none; padding: 20px; border: 1px solid var(--line); border-top: 0; background: var(--surface); font-size: calc(15px * var(--scale)); }
     .room.active { display: block; }
     .room.vault { background: #1a0b0b; border: 2px solid var(--bunker-line); color: #fff2f0; }
-    .nook, details.nook { position: relative; margin-top: 12px; padding: 12px; border: 1px solid var(--line); background: var(--surface-2); overflow: hidden; }
+
+    .postcard { position: relative; margin-top: 14px; padding: 18px 20px; border: 1px solid var(--line); background: var(--surface-2); overflow: hidden; }
+    .postcard::before { content: ""; position: absolute; inset: 6px; border: 1px dashed var(--line); pointer-events: none; opacity: 0.55; }
+    .watermark { position: absolute; right: 14px; top: 10px; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.22em; color: var(--accent); opacity: 0.14; pointer-events: none; user-select: none; }
+    .postcard-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.85em; color: var(--muted); margin-bottom: 10px; }
+    .postcard-quote { margin: 0 0 12px; font-style: italic; }
+
+    .nook, details.nook { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface-2); }
     .nook h3, details.nook summary { margin: 0 0 4px; font-size: 0.95em; color: var(--accent); cursor: pointer; font-weight: 700; }
-    .watermark { position: absolute; right: 10px; bottom: 6px; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); opacity: 0.16; pointer-events: none; user-select: none; }
     .steps { margin: 8px 0 0; padding-left: 20px; }
 
-    .note-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+    .note-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
     .note-form input { flex: 1 1 200px; min-width: 0; height: var(--h); padding: 0 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 13px; }
     .note-list { display: grid; gap: 6px; margin-top: 10px; }
     .note-item { padding: 8px 10px; border: 1px solid var(--line); overflow-wrap: anywhere; }
 
-    .stack { display: grid; gap: 8px; }
-    .stack-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); }
-    footer { background: var(--surface); border: 1px solid var(--line); padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; }
-
+    .foundation { border: 1px solid var(--line); border-top: 0; background: var(--surface-2); padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; }
     @media print {
-      .roof, .drawer, .nav, #menu-btn, .bunker-btn, .note-form, footer .btn { display: none !important; }
+      .roof, .drawer, .nav, #menu-btn, .bunker-btn, .note-form, .foundation .btn { display: none !important; }
       .room { display: none !important; border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
       #r-bunker, #r-shack { display: block !important; page-break-inside: avoid; }
     }
@@ -75,9 +78,10 @@
 </head>
 <body id="top" data-theme="retro-80s">
   <div class="shell">
-    <svg class="roof" viewBox="0 0 820 34" preserveAspectRatio="none" aria-hidden="true">
-      <polygon points="0,34 410,4 820,34" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2" />
-      <rect x="385" y="6" width="50" height="10" fill="currentColor" fill-opacity="0.35" />
+    <svg class="roof" viewBox="0 0 820 64" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="4,64 410,8 816,64" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2" />
+      <rect x="615" y="16" width="44" height="30" fill="var(--surface)" stroke="currentColor" stroke-width="2" />
+      <line x1="207" y1="36" x2="613" y2="36" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
     </svg>
 
     <header class="topbar">
@@ -117,64 +121,59 @@
     <main>
       <section class="room active" id="r-porch">
         <h2>Porch</h2>
-        <p>Asheville / EM85 front step. Zero feeds, zero tracking—pick a room or step straight in.</p>
-        <div class="nook">
+        <p>Asheville / EM85 front step. Zero feeds, zero tracking.</p>
+        <div class="postcard">
           <span class="watermark" aria-hidden="true">PC-001</span>
-          <h3>Featured Postcard — Jennifer Fulford</h3>
-          <p id="quote-line">“Scientist quote slot — paste exact verified line before morning.”</p>
-          <p class="em" id="stamp">EM85 · Postcard PC-001</p>
+          <div class="postcard-head"><span>FROM: JENNIFER FULFORD</span><span id="stamp">EM85 · PC-001</span></div>
+          <p class="postcard-quote" id="quote-line">“Scientist quote — insert verified line.”</p>
+          <div class="em">KO4WSG · DMR 3230515 · 146.910 MHz · <a href="mailto:ko4wsg@ko4wsg.com">ko4wsg@ko4wsg.com</a></div>
         </div>
       </section>
 
       <section class="room" id="r-living">
         <h2>Living Room</h2>
-        <p>Live loops, acoustic sessions, and slow company (<a href="https://www.youtube.com/@lionheartube" target="_blank" rel="noopener">@lionheartube</a>).</p>
-        <div class="nook"><h3>Bedroom (Quiet Nook)</h3><p>Lights low, short reads, no counters.</p></div>
+        <p><a href="https://www.youtube.com/@lionheartube" target="_blank" rel="noopener">@lionheartube</a> · live loops, acoustic sessions, slow company.</p>
+        <div class="nook"><h3>Bedroom</h3><p>Lights low, short reads, no counters.</p></div>
       </section>
 
       <section class="room" id="r-kitchen">
         <h2>Kitchen</h2>
-        <p>Warm food, coffee talk, and browser-local Mailbox / Dead-Drop notes.</p>
+        <p>Browser-local Mailbox &amp; Dead-Drop.</p>
         <form class="note-form" id="mail-form">
           <label for="mail-input" class="em">Mailbox</label>
-          <input id="mail-input" type="text" placeholder="Leave a note or dead-drop..." />
+          <input id="mail-input" type="text" placeholder="Leave a note..." />
           <button type="submit">Post</button>
           <button type="button" id="export-btn">Export JSON</button>
         </form>
         <div class="note-list" id="mail-list"></div>
-        <div class="nook"><h3>Bathroom (Reset Nook)</h3><p>Unclench your jaw, drink water, take 30 seconds.</p></div>
+        <div class="nook"><h3>Bathroom</h3><p>30-second reset: unclench your jaw, drink water.</p></div>
       </section>
 
       <section class="room" id="r-garage">
         <h2>Garage</h2>
-        <p>Weekend builds, cargo e-bike runs, and WNC road-trip notes in plain language.</p>
-        <details class="nook"><summary>Field Power &amp; Rig Notes (Tucked)</summary><p>Keep daily rooms calm; stow V2L, solar, and inverter logs in your offline binder.</p></details>
-        <div class="nook"><h3>Mudroom</h3><p>Dry boots, trail layers, staged for tomorrow.</p></div>
+        <p>Builds, cargo e-bike runs, and WNC routes.</p>
+        <details class="nook"><summary>Rig &amp; Power Notes</summary><p>Stow V2L, solar, and inverter logs in your offline binder.</p></details>
+        <div class="nook"><h3>Mudroom</h3><p>Boots, layers, staged for tomorrow.</p></div>
         <div class="nook"><h3>Basement</h3><p>Records, games, and room to spread out.</p></div>
       </section>
 
       <section class="room" id="r-shack">
         <h2>Radio Shack</h2>
-        <p>KO4WSG · DMR 3230515 · WCARS 146.910 MHz · Simplex 146.520 MHz · Meshtastic US 915 MHz Slot 0 (906.875 MHz).</p>
+        <p>KO4WSG · DMR 3230515 · WCARS 146.910 MHz · Simplex 146.520 MHz · Meshtastic 906.875 MHz.</p>
         <div class="nook"><h3>Treehouse &amp; Attic</h3><p>Ridge sketches, postcards, BBS index, and WNC history.</p></div>
       </section>
 
       <section class="room vault" id="r-bunker">
-        <h2>Bunker — Life-Safety Mode</h2>
+        <h2>Bunker</h2>
         <ol class="steps">
           <li><strong>Shelter &amp; warmth:</strong> Move inside/lower, layer up, keep one light source.</li>
           <li><strong>Water &amp; check-in:</strong> Drink stored water; text or call one person, then switch to a battery radio.</li>
-          <li><strong>Outside exits:</strong> <a href="https://www.drivenc.gov/" target="_blank" rel="noopener">DriveNC</a> · <a href="https://www.weather.gov/gsp/" target="_blank" rel="noopener">NWS AVL</a> · <a href="https://wcars-club.org/" target="_blank" rel="noopener">WCARS</a> · <a href="https://meshtastic.org/" target="_blank" rel="noopener">Meshtastic</a></li>
+          <li><strong>Exits:</strong> <a href="https://www.drivenc.gov/" target="_blank" rel="noopener">DriveNC</a> · <a href="https://www.weather.gov/gsp/" target="_blank" rel="noopener">NWS AVL</a> · <a href="https://wcars-club.org/" target="_blank" rel="noopener">WCARS</a> · <a href="https://meshtastic.org/" target="_blank" rel="noopener">Meshtastic</a></li>
         </ol>
       </section>
     </main>
 
-    <section class="stack">
-      <div class="stack-row"><strong>Email</strong><a href="mailto:ko4wsg@ko4wsg.com">ko4wsg@ko4wsg.com</a></div>
-      <div class="stack-row"><strong>Radio</strong><span class="em">KO4WSG · DMR 3230515 · 146.910 MHz</span></div>
-    </section>
-
-    <footer><span class="em">No ads · No tracking · KO4WSG</span><a class="btn" href="#top">Back to Top</a></footer>
+    <footer class="foundation"><span class="em">No ads · No tracking · KO4WSG</span><a class="btn" href="#top">Back to Top</a></footer>
   </div>
 
   <script>
@@ -194,15 +193,15 @@
       const tBtns = [...document.querySelectorAll("[data-t]")];
       function setTheme(t) {
         document.body.dataset.theme = t; document.documentElement.dataset.theme = t;
-        localStorage.setItem("ko4wsg_t_v2", t);
+        localStorage.setItem("ko4wsg_t_v3", t);
         tBtns.forEach((b) => b.classList.toggle("active", b.dataset.t === t));
       }
       tBtns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
-      setTheme(localStorage.getItem("ko4wsg_t_v2") || "retro-80s");
+      setTheme(localStorage.getItem("ko4wsg_t_v3") || "retro-80s");
 
-      let scale = Number(localStorage.getItem("ko4wsg_s_v2") || "1") || 1;
+      let scale = Number(localStorage.getItem("ko4wsg_s_v3") || "1") || 1;
       const aVal = document.getElementById("a-val");
-      function applyScale() { document.documentElement.style.setProperty("--scale", String(scale)); aVal.textContent = Math.round(scale * 100) + "%"; localStorage.setItem("ko4wsg_s_v2", String(scale)); }
+      function applyScale() { document.documentElement.style.setProperty("--scale", String(scale)); aVal.textContent = Math.round(scale * 100) + "%"; localStorage.setItem("ko4wsg_s_v3", String(scale)); }
       document.getElementById("a-down").addEventListener("click", () => { scale = Math.max(0.85, +(scale - 0.05).toFixed(2)); applyScale(); });
       document.getElementById("a-up").addEventListener("click", () => { scale = Math.min(1.35, +(scale + 0.05).toFixed(2)); applyScale(); });
       applyScale();
@@ -210,7 +209,7 @@
       document.getElementById("print-btn").addEventListener("click", () => window.print());
 
       const list = document.getElementById("mail-list");
-      function getNotes() { return JSON.parse(localStorage.getItem("ko4wsg_m_v2") || "[]"); }
+      function getNotes() { return JSON.parse(localStorage.getItem("ko4wsg_m_v3") || "[]"); }
       function render() {
         const a = getNotes();
         list.innerHTML = "";
@@ -221,7 +220,7 @@
         e.preventDefault();
         const inp = document.getElementById("mail-input"); const v = inp.value.trim(); if (!v) return;
         const a = getNotes(); a.unshift(v);
-        localStorage.setItem("ko4wsg_m_v2", JSON.stringify(a.slice(0, 50))); inp.value = ""; render();
+        localStorage.setItem("ko4wsg_m_v3", JSON.stringify(a.slice(0, 50))); inp.value = ""; render();
       });
       document.getElementById("export-btn").addEventListener("click", () => {
         const blob = new Blob([JSON.stringify({ callsign: "KO4WSG", grid: "EM85", postcard: "PC-001", notes: getNotes() }, null, 2)], { type: "application/json" });
@@ -231,7 +230,7 @@
       });
       render();
 
-      const v = (Number(localStorage.getItem("ko4wsg_v_v2") || "0") || 0) + 1; localStorage.setItem("ko4wsg_v_v2", String(v));
+      const v = (Number(localStorage.getItem("ko4wsg_v_v3") || "0") || 0) + 1; localStorage.setItem("ko4wsg_v_v3", String(v));
       document.getElementById("visits").textContent = `Visits: ${v} (local)`;
       function tick() {
         const now = new Date();
