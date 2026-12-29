@@ -509,7 +509,6 @@
   }
 
 
-/* KO4WSG 80s typography + dramatic full-page themes */
 :root {
   --font-80s: "Courier New", Courier, "Lucida Console", ui-monospace, monospace;
 }
@@ -596,7 +595,6 @@ button, .btn, a.btn { box-sizing: border-box; min-height: 36px; line-height: 1.1
 }
 
 
-/* KO4WSG 80s CRT chassis lock */
 html, body {
   background: #0d100e !important;
   color: #f4d58d !important;
@@ -621,6 +619,28 @@ button, .btn, a.btn {
   border-color: #f87171 !important;
   color: #ffffff !important;
   font-weight: 700 !important;
+}
+
+
+/* KO4WSG v42: crisp 80s bezel + locked red bunker */
+:root {
+  --bg-80s: #0c0f0e;
+  --panel-80s: #151a18;
+  --ink-80s: #f2e8cf;
+  --line-80s: #3f4d46;
+  --amber-80s: #ffb000;
+}
+html, body {
+  background: var(--bg-80s);
+  color: var(--ink-80s);
+  font-family: "Courier New", Courier, "Lucida Console", monospace;
+  overflow-x: hidden;
+}
+.bunker-btn, #bunker-btn, [data-bunker], button[aria-label*="BUNKER" i] {
+  background: #b91c1c;
+  border: 1px solid #f87171;
+  color: #fff;
+  font-weight: 700;
 }
 
 </style>
