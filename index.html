@@ -1,315 +1,513 @@
 <!doctype html>
-<html lang="en" data-theme="synth80">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self';" />
-  <title>ko4wsg.com — Retro-80s Broadsheet (v11)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#141412" />
+  <meta name="description" content="KO4WSG — Low-data, zero-tracking Western North Carolina amateur radio and community broadsheet." />
+  <title>KO4WSG — Broadsheet (v18)</title>
   <style>
     :root {
-      --bg: #12101d; --surface: #1b182b; --surface-2: #24203a;
-      --ink: #f4efe8; --muted: #b7b0c9;
-      --rule: #49d6e8; --hair: #3a3554;
-      --accent: #f09a37; --accent-2: #c96bb8;
-      --scale: 1;
+      --bg: #f3efe4;
+      --paper: #faf7f0;
+      --ink: #141412;
+      --muted: #525049;
+      --rule: #141412;
+      --accent: #8f2d1b;
+      --ok: #1f5c36;
+      --maxw: 780px;
+      --pad: clamp(14px, 3.5vw, 28px);
     }
-    html[data-theme="paper"] {
-      --bg: #f6f3ec; --surface: #fffdf9; --surface-2: #efeae0;
-      --ink: #1a201d; --muted: #4b5558;
-      --rule: #2a4858; --hair: #c8c1b4;
-      --accent: #b86b28; --accent-2: #6f4c6b;
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111210;
+        --paper: #191a17;
+        --ink: #ece8dc;
+        --muted: #b3aea0;
+        --rule: #6f6c62;
+        --accent: #e06d53;
+        --ok: #68b684;
+      }
     }
-    html[data-theme="amber"] {
-      --bg: #19110a; --surface: #24180f; --surface-2: #312115;
-      --ink: #fae3c2; --muted: #cca97c;
-      --rule: #e59a3c; --hair: #5c3d22;
-      --accent: #ffbe55; --accent-2: #d47a9a;
-    }
-    html[data-theme="contrast"] {
-      --bg: #000000; --surface: #0b0b0b; --surface-2: #161616;
-      --ink: #ffffff; --muted: #dcdcdc;
-      --rule: #f2b84b; --hair: #7a7a7a;
-      --accent: #f2b84b; --accent-2: #7ce2f5;
-    }
-    * { box-sizing: border-box; }
-    html { font-size: calc(16px * var(--scale)); scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
     body {
-      margin: 0; padding-top: 3.8rem;
-      background:
-        linear-gradient(180deg, color-mix(in srgb, var(--rule) 8%, transparent) 1px, transparent 1px),
-        var(--bg);
-      background-size: 100% 2.4rem;
+      margin: 0;
+      padding: var(--pad);
+      background: var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Georgia, serif;
-      line-height: 1.6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: clamp(14px, 1.05vw + 11px, 16px);
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-    .skip-link { position: fixed; left: -9999px; top: 0; z-index: 300; background: var(--accent); color: #111; font-weight: 700; padding: .5rem .85rem; }
-    .skip-link:focus { left: .6rem; top: .6rem; }
-    .a11y-bar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
-      padding: .45rem .8rem; background: var(--surface); border-bottom: 2px solid var(--rule); font-size: .88rem;
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 12px;
+      z-index: 100;
     }
-    .a11y-group { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
-    button, input, textarea, select {
-      font: inherit; color: var(--ink); background: var(--surface-2);
-      border: 1px solid var(--rule); border-radius: 2px; padding: .34rem .62rem;
-    }
-    button { cursor: pointer; }
-    button:hover { border-color: var(--accent); }
-    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 3px solid var(--accent); outline-offset: 2px;
-    }
-    button.primary { background: var(--accent); color: #141118; border-color: var(--accent); font-weight: 700; }
-    button.ghost { background: transparent; }
-    .drawer {
-      display: none; position: fixed; top: 3.6rem; right: .8rem; z-index: 250;
-      width: min(21rem, calc(100vw - 1.6rem)); background: var(--surface);
-      border: 2px solid var(--accent-2); box-shadow: 6px 6px 0 color-mix(in srgb, var(--rule) 35%, transparent); padding: .9rem;
-    }
-    .drawer.open { display: block; }
-    .drawer-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .55rem; }
-    .wrap { max-width: 62rem; margin: 0 auto; padding: 1.1rem 1rem 3.5rem; }
-    header.masthead {
-      background: var(--surface);
+    .skip-link:focus { left: 8px; top: 8px; }
+
+    .sheet {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      background: var(--paper);
       border: 2px solid var(--rule);
-      box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent-2) 45%, transparent);
-      padding: 1rem 1.2rem; margin-bottom: 1rem;
+      padding: clamp(14px, 3vw, 26px);
     }
-    .kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--rule); }
-    h1 { margin: .3rem 0 .25rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 5.5vw, 3.25rem); letter-spacing: .02em; }
-    .deck { margin: 0; color: var(--muted); max-width: 52ch; }
-    .strip {
-      display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: .85rem; padding-top: .65rem;
-      border-top: 1px dashed var(--hair); font-size: .84rem; color: var(--muted);
+
+    header.masthead {
+      border-bottom: 3px double var(--rule);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
-    .strip strong { color: var(--accent); }
-    nav.floorplan { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.25rem; }
-    nav.floorplan button[aria-pressed="true"] { background: var(--rule); color: #0e1017; border-color: var(--rule); font-weight: 700; }
-    .room { display: none; background: var(--surface); border: 1px solid var(--hair); border-top: 4px solid var(--accent); padding: 1.2rem; }
-    .room.active { display: block; }
-    .room-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; border-bottom: 1px solid var(--hair); padding-bottom: .5rem; margin-bottom: .9rem; }
-    .room-head h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
-    .card { background: var(--surface-2); border: 1px solid var(--hair); border-left: 4px solid var(--rule); padding: .95rem 1.05rem; }
-    .card.featured { border-left-color: var(--accent); grid-column: 1 / -1; }
-    .card h3 { margin: 0 0 .35rem; color: var(--accent); font-size: 1.08rem; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .83rem; color: var(--muted); }
-    .postcard { background: var(--surface-2); border: 1px solid var(--rule); border-top: 4px solid var(--accent-2); padding: .9rem 1rem; }
-    .postcard-top { display: flex; justify-content: space-between; gap: .5rem; font-size: .8rem; color: var(--rule); border-bottom: 1px dashed var(--hair); padding-bottom: .35rem; margin-bottom: .5rem; }
-    form.panel-form { display: grid; gap: .6rem; max-width: 38rem; margin: .85rem 0; }
-    form.panel-form label { display: grid; gap: .25rem; font-size: .92rem; }
-    ul.log { padding-left: 1.2rem; margin: 0 0 1rem; }
-    ul.log li { margin-bottom: .5rem; }
-    .sr-live { min-height: 1.2em; color: var(--rule); font-size: .85rem; margin: 0 0 .5rem; }
+
+    .kicker {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h1 {
+      margin: 6px 0 4px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .subhead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 18px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 10px;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 0;
+    }
+
+    button {
+      cursor: pointer;
+      padding: 8px 12px;
+      min-height: 40px;
+      touch-action: manipulation;
+    }
+
+    button[aria-pressed="true"], button.primary {
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    section[hidden] { display: none; }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.25rem;
+      margin: 0 0 10px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    label { font-size: 0.85rem; font-weight: 700; }
+
+    input, textarea, select {
+      padding: 8px 10px;
+      width: 100%;
+      min-height: 40px;
+    }
+
+    textarea { min-height: 84px; resize: vertical; }
+
+    .card {
+      border: 1px solid var(--rule);
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+
+    .meta { font-size: 0.8rem; color: var(--muted); }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border: 1px solid var(--rule);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .status { font-size: 0.85rem; color: var(--ok); min-height: 1.2em; margin-top: 6px; }
+
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
     footer {
-      margin-top: 2.2rem; padding: .9rem 1.1rem;
-      background: var(--surface); border-top: 3px solid var(--rule);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .88rem; color: var(--muted);
-    }
-    footer a { color: var(--accent); }
-    @media print {
-      .a11y-bar, .drawer, nav.floorplan, form.panel-form, button, .sr-live { display: none !important; }
-      body { padding-top: 0; background: #fff; color: #000; }
-      .room { display: block !important; border: none; page-break-inside: avoid; }
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 2px solid var(--rule);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-room">Skip to main room</a>
-  <div class="a11y-bar" role="region" aria-label="Accessibility and theme controls">
-    <div class="a11y-group">
-      <button type="button" id="theme-cycle">Theme: Retro-80s</button>
-      <button type="button" id="font-down" aria-label="Decrease text size">A-</button>
-      <span id="font-readout" class="mono">100%</span>
-      <button type="button" id="font-up" aria-label="Increase text size">A+</button>
-    </div>
-    <div class="a11y-group">
-      <button type="button" id="drawer-toggle" aria-expanded="false" aria-controls="color-drawer">Custom Colors</button>
-      <button type="button" id="print-sheet">Print</button>
-    </div>
-  </div>
-  <aside id="color-drawer" class="drawer" aria-label="Custom palette overrides">
-    <div class="drawer-row"><strong>Palette Override</strong><button type="button" id="reset-colors" class="ghost">Reset</button></div>
-    <div class="drawer-row"><label for="c-bg">Background</label><input type="color" id="c-bg" value="#12101d" /></div>
-    <div class="drawer-row"><label for="c-ink">Text Ink</label><input type="color" id="c-ink" value="#f4efe8" /></div>
-    <div class="drawer-row"><label for="c-acc">Accent</label><input type="color" id="c-acc" value="#f09a37" /></div>
-    <p class="mono" id="contrast-note" style="margin:.25rem 0 0;"></p>
-  </aside>
-  <div class="wrap">
+  <a class="skip-link" href="#main">Skip to broadsheet</a>
+
+  <div class="sheet">
     <header class="masthead">
-      <div class="kicker"><span>Asheville &amp; WNC · Grid EM85</span><span>Zero Tracking · Low Data · v11</span></div>
-      <h1>KO4WSG.COM</h1>
-      <p class="deck">Retro-future broadsheet floorplan: community voice notes, welfare check-ins, mesh relays, and WNC postcards.</p>
-      <div class="strip">
-        <span>Active Room: <strong id="strip-room">Front Porch</strong></span>
-        <span>Saved Check-Ins: <strong id="strip-logs">0</strong></span>
-        <span>Postcards: <strong id="strip-cards">0</strong></span>
+      <div class="kicker">
+        <span>WNC / Asheville Dispatch</span>
+        <span id="net-state">Offline-Ready</span>
+        <span id="op-badge">Guest</span>
       </div>
+      <h1>KO4WSG BROADSHEET</h1>
+      <p class="subhead">Zero-tracking amateur radio log, local directory, postcards, and dispatches — v18</p>
     </header>
-    <nav class="floorplan" aria-label="House rooms">
-      <button type="button" data-room="porch" aria-pressed="true">01 Front Porch</button>
-      <button type="button" data-room="radio" aria-pressed="false">02 Radio Room</button>
-      <button type="button" data-room="checkins" aria-pressed="false">03 Check-In Desk</button>
-      <button type="button" data-room="mesh" aria-pressed="false">04 Mesh Loft</button>
-      <button type="button" data-room="study" aria-pressed="false">05 Postcard Study</button>
+
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" data-tab="checkin" aria-pressed="true">Check-In Log</button>
+      <button type="button" data-tab="repeaters" aria-pressed="false">Repeaters</button>
+      <button type="button" data-tab="postcards" aria-pressed="false">Postcards</button>
+      <button type="button" data-tab="fiction" aria-pressed="false">Dispatch Fiction</button>
+      <button type="button" data-tab="operator" aria-pressed="false">Operator Pass</button>
     </nav>
-    <p class="sr-live" id="status-live" role="status" aria-live="polite"></p>
-    <main id="main-room">
-      <section id="room-porch" class="room active" aria-labelledby="h-porch">
-        <div class="room-head"><h2 id="h-porch">Front Porch — Dispatch No. 01</h2><span class="mono">EM85 BROADSHEET</span></div>
-        <div class="grid">
-          <article class="card featured">
-            <h3>Serialized Fiction — Dispatch No. 01</h3>
-            <p>When the fiber trunks went quiet above the French Broad, the people who kept showing up wrote down the time, the bearing, and who was still accounted for.</p>
-          </article>
-          <article class="card">
-            <h3>zerbatec repeater</h3>
-            <p class="mono">Local VHF/UHF listing · lowercase directory entry</p>
-            <p>Community voice reference for Asheville &amp; WNC. Confirm coordination and net schedules on-air.</p>
-          </article>
-          <article class="card">
-            <h3>House Charter</h3>
-            <p class="mono">Privacy &amp; Low-Bandwidth Covenant</p>
-            <p>No cookies, no analytics, no personal power telemetry, and no station hardware inventory on the front page.</p>
-          </article>
-        </div>
-      </section>
-      <section id="room-radio" class="room" aria-labelledby="h-radio">
-        <div class="room-head"><h2 id="h-radio">Radio Room — Directory &amp; Nets</h2><span class="mono">VERIFY ON-AIR</span></div>
-        <div class="a11y-group" role="group" aria-label="Filter directory">
-          <button type="button" class="filter-btn primary" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="voice">Voice</button>
-          <button type="button" class="filter-btn" data-filter="nets">Nets</button>
-        </div>
-        <div class="grid" id="radio-grid" style="margin-top:.85rem;">
-          <article class="card" data-kind="voice"><h3>zerbatec repeater</h3><p class="mono">Voice · WNC Directory</p><p>Verify tones, offsets, and active net windows on-air before transmitting.</p></article>
-          <article class="card" data-kind="nets"><h3>Regional Nets &amp; EmComm</h3><p class="mono">Nets · Buncombe &amp; Blue Ridge</p><p>Welfare traffic, weather relays, and simplex check-in coordination.</p></article>
-        </div>
-      </section>
-      <section id="room-checkins" class="room" aria-labelledby="h-checkins">
-        <div class="room-head"><h2 id="h-checkins">Check-In Desk — Welfare &amp; Net Log</h2><span class="mono">LOCALSTORAGE + .TXT</span></div>
-        <ul class="log" id="checkin-log"></ul>
-        <form class="panel-form" id="checkin-form">
-          <label>Name or Callsign <input name="who" required placeholder="e.g. KO4WSG / Neighbor" /></label>
-          <label>Grid or Area <input name="grid" placeholder="e.g. EM85 / East Asheville" /></label>
-          <label>Tag <select name="tag"><option value="CLEAR">CLEAR</option><option value="WELFARE">WELFARE</option><option value="NET">NET</option></select></label>
-          <label>Status / Note <textarea name="msg" rows="2" required placeholder="Clear, welfare check, or net note"></textarea></label>
-          <div class="a11y-group">
-            <button type="submit" class="primary">Log Check-In</button>
-            <button type="button" id="export-log">Export .txt</button>
-            <button type="button" id="import-trigger" class="ghost">Import .txt</button>
-            <button type="button" id="clear-log" class="ghost">Clear Local</button>
-            <input type="file" id="import-file" accept=".txt,text/plain" hidden />
+
+    <main id="main">
+      <section id="tab-checkin">
+        <h2>Emergency &amp; Net Check-In</h2>
+        <form id="checkin-form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="ci-call">Callsign / Handle</label>
+              <input id="ci-call" name="call" required maxlength="24" placeholder="KO4WSG" />
+            </div>
+            <div class="field">
+              <label for="ci-status">Status</label>
+              <select id="ci-status" name="status">
+                <option value="OK / Solar">OK / Solar</option>
+                <option value="Battery / QRP">Battery / QRP</option>
+                <option value="Relay Needed">Relay Needed</option>
+                <option value="Travel / Mobile">Travel / Mobile</option>
+              </select>
+            </div>
           </div>
+          <div class="field">
+            <label for="ci-note">Traffic / Location Note</label>
+            <input id="ci-note" name="note" maxlength="160" placeholder="Asheville ridge, 2m simplex clear" />
+          </div>
+          <button type="submit" class="primary">Log Check-In</button>
+          <div class="status" id="ci-msg" role="status" aria-live="polite"></div>
         </form>
+        <div id="ci-list" class="row-actions" style="display:block;"></div>
       </section>
-      <section id="room-mesh" class="room" aria-labelledby="h-mesh">
-        <div class="room-head"><h2 id="h-mesh">Mesh Loft — Off-Grid &amp; Offline Mirrors</h2><span class="mono">RIDGE RELAYS</span></div>
-        <div class="grid">
-          <article class="card"><h3>MeshAVL &amp; NC Mesh</h3><p>Regional telemetry and short-message etiquette for ridge-line relays.</p></article>
-          <article class="card"><h3>AREDN &amp; Print Manuals</h3><p>Microwave link notes, Kiwix mirrors, and single-column pocket reference sheets.</p></article>
+
+      <section id="tab-repeaters" hidden>
+        <h2>Western NC Reference Frequencies</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Freq / Mode</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NOAA Weather</td>
+                <td>162.400 / 162.550 FM</td>
+                <td>Verify local WNC transmitter</td>
+              </tr>
+              <tr>
+                <td>2m Calling</td>
+                <td>146.520 FM</td>
+                <td>Simplex emergency &amp; trail</td>
+              </tr>
+              <tr>
+                <td>70cm Calling</td>
+                <td>446.000 FM</td>
+                <td>Short-range UHF simplex</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
-      <section id="room-study" class="room" aria-labelledby="h-study">
-        <div class="room-head"><h2 id="h-study">Postcard Study — Dispatches &amp; Archives</h2><span class="mono">WNC MEMORY</span></div>
-        <form class="panel-form" id="postcard-form">
-          <label>Preset <select id="postcard-preset">
-            <option value="">Custom dispatch</option>
-            <option value="Flood of 1916 — Swannanoa &amp; French Broad high-water marks remembered.">1916 Flood Note</option>
-            <option value="1930 Banking History — Asheville's multi-decade civic recovery.">1930 Civic Note</option>
-            <option value="Blue Ridge Ridge-Line — Clear skies, pack water, check UV.">Trail Postcard</option>
-          </select></label>
-          <label>Postmark / Route <input name="route" placeholder="e.g. EM85 · I-40 / Blue Ridge" /></label>
-          <label>Message <textarea name="body" rows="2" required placeholder="Short mountain or highway postcard"></textarea></label>
-          <div class="a11y-group">
-            <button type="submit" class="primary">Pin Postcard</button>
-            <button type="button" id="export-postcards">Export Postcards .txt</button>
+
+      <section id="tab-postcards" hidden>
+        <h2>Community Postcards</h2>
+        <form id="card-form">
+          <div class="field">
+            <label for="pc-to">To / Sector</label>
+            <input id="pc-to" required maxlength="60" placeholder="Blue Ridge / Base" />
           </div>
+          <div class="field">
+            <label for="pc-body">Message</label>
+            <textarea id="pc-body" required maxlength="400" placeholder="Short note for the board..."></textarea>
+          </div>
+          <button type="submit" class="primary">Pin Postcard</button>
         </form>
-        <div class="grid" id="postcard-rack"></div>
+        <div id="pc-list"></div>
+      </section>
+
+      <section id="tab-fiction" hidden>
+        <h2>Serialized Dispatch — Ch. 1</h2>
+        <article class="card">
+          <p class="meta">Grid-Down Notes · Local Archive</p>
+          <p>Before dusk settled into the hollows, the repeater tail stayed crisp for three seconds longer than usual. Someone on a hilltop battery bank had keyed up just to prove the copper still carried a voice.</p>
+        </article>
+      </section>
+
+      <section id="tab-operator" hidden>
+        <h2>Local Operator Profile (Device-Only)</h2>
+        <p class="meta">Stored only in this browser's <code>localStorage</code>. Static GitHub Pages has no central auth server.</p>
+        <form id="op-form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="op-call">Callsign</label>
+              <input id="op-call" maxlength="16" placeholder="KO4WSG" />
+            </div>
+            <div class="field">
+              <label for="op-pass">Local Passphrase (hashed locally)</label>
+              <input id="op-pass" type="password" autocomplete="new-password" placeholder="Optional lock" />
+            </div>
+          </div>
+          <div class="row-actions">
+            <button type="submit" class="primary">Save Profile</button>
+            <button type="button" id="export-btn">Export JSON</button>
+            <button type="button" id="clear-btn">Wipe Local Data</button>
+          </div>
+          <div class="status" id="op-msg" role="status" aria-live="polite"></div>
+        </form>
       </section>
     </main>
+
     <footer>
-      <span>No cookies · No analytics · Zero tracking</span>
-      <span><a href="KO4WSG_Community___Accessible_Radio_Page.html">Accessible Radio Companion</a> · ko4wsg.com · v11</span>
+      <span>KO4WSG Static Broadsheet</span>
+      <span id="storage-note">Local storage ready</span>
     </footer>
   </div>
+
   <script>
-    (function(){
-      const THEMES = ["synth80","paper","amber","contrast"];
-      const LABELS = { synth80:"Retro-80s", paper:"Paper", amber:"Amber", contrast:"Contrast" };
-      const DEFAULTS = {
-        synth80: { bg:"#12101d", ink:"#f4efe8", acc:"#f09a37" },
-        paper:   { bg:"#f6f3ec", ink:"#1a201d", acc:"#b86b28" },
-        amber:   { bg:"#19110a", ink:"#fae3c2", acc:"#ffbe55" },
-        contrast:{ bg:"#000000", ink:"#ffffff", acc:"#f2b84b" }
+    (function () {
+      const NS = "ko4wsg_v18_";
+      const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+      const sections = {
+        checkin: document.getElementById("tab-checkin"),
+        repeaters: document.getElementById("tab-repeaters"),
+        postcards: document.getElementById("tab-postcards"),
+        fiction: document.getElementById("tab-fiction"),
+        operator: document.getElementById("tab-operator")
       };
-      const PREF_KEY="ko4wsg_v11_prefs", LOG_KEY="ko4wsg_v11_log", CARD_KEY="ko4wsg_v11_cards";
-      const html=document.documentElement, live=document.getElementById("status-live");
-      const themeBtn=document.getElementById("theme-cycle"), readout=document.getElementById("font-readout");
-      const drawer=document.getElementById("color-drawer"), drawerBtn=document.getElementById("drawer-toggle");
-      const state=Object.assign({theme:"synth80",scale:1,custom:null},JSON.parse(localStorage.getItem(PREF_KEY)||"{}"));
-      function hexLum(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||"");if(!m)return .5;const c=[0,2,4].map(i=>{const v=parseInt(m[1].slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;});return .2126*c[0]+.7152*c[1]+.0722*c[2];}
-      function ratio(a,b){const l1=Math.max(hexLum(a),hexLum(b)),l2=Math.min(hexLum(a),hexLum(b));return ((l1+.05)/(l2+.05)).toFixed(1)+":1";}
-      function applyPrefs(){
-        const t = THEMES.includes(state.theme)?state.theme:"synth80";
-        html.setAttribute("data-theme",t);
-        html.style.setProperty("--scale",String(state.scale||1));
-        themeBtn.textContent="Theme: "+(LABELS[t]||"Retro-80s");
-        readout.textContent=Math.round((state.scale||1)*100)+"%";
-        if(state.custom){
-          html.style.setProperty("--bg",state.custom.bg);
-          html.style.setProperty("--ink",state.custom.ink);
-          html.style.setProperty("--accent",state.custom.accent);
-        } else {
-          html.style.removeProperty("--bg"); html.style.removeProperty("--ink"); html.style.removeProperty("--accent");
+
+      function safeGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(NS + key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
         }
-        const d = DEFAULTS[t];
-        const bg = state.custom ? state.custom.bg : d.bg;
-        const ink = state.custom ? state.custom.ink : d.ink;
-        document.getElementById("c-bg").value = bg;
-        document.getElementById("c-ink").value = ink;
-        document.getElementById("c-acc").value = state.custom ? state.custom.accent : d.acc;
-        document.getElementById("contrast-note").textContent="Approx. text contrast: "+ratio(bg,ink);
-        localStorage.setItem(PREF_KEY,JSON.stringify(state));
       }
-      themeBtn.addEventListener("click",()=>{state.custom=null;state.theme=THEMES[(THEMES.indexOf(state.theme)+1)%THEMES.length];applyPrefs();live.textContent="Switched to "+LABELS[state.theme]+" theme.";});
-      document.getElementById("font-up").addEventListener("click",()=>{state.scale=Math.min(1.5,+(state.scale+.1).toFixed(2));applyPrefs();});
-      document.getElementById("font-down").addEventListener("click",()=>{state.scale=Math.max(.85,+(state.scale-.1).toFixed(2));applyPrefs();});
-      document.getElementById("print-sheet").addEventListener("click",()=>window.print());
-      drawerBtn.addEventListener("click",()=>{const o=drawer.classList.toggle("open");drawerBtn.setAttribute("aria-expanded",String(o));});
-      ["c-bg","c-ink","c-acc"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{state.custom={bg:document.getElementById("c-bg").value,ink:document.getElementById("c-ink").value,accent:document.getElementById("c-acc").value};applyPrefs();}));
-      document.getElementById("reset-colors").addEventListener("click",()=>{state.custom=null;applyPrefs();});
-      const roomBtns=Array.from(document.querySelectorAll("nav.floorplan button")),rooms=Array.from(document.querySelectorAll(".room")),stripRoom=document.getElementById("strip-room");
-      function openRoom(t){
-        const btn=roomBtns.find(b=>b.getAttribute("data-room")===t)||roomBtns[0];
-        roomBtns.forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
-        rooms.forEach(r=>r.classList.toggle("active",r.id==="room-"+btn.getAttribute("data-room")));
-        stripRoom.textContent=btn.textContent.replace(/^\d+\s+/,"");
-        live.textContent="Opened "+stripRoom.textContent+".";
+
+      function safeSet(key, value) {
+        try {
+          localStorage.setItem(NS + key, JSON.stringify(value));
+          return true;
+        } catch (_) {
+          return false;
+        }
       }
-      roomBtns.forEach(btn=>btn.addEventListener("click",()=>openRoom(btn.getAttribute("data-room"))));
-      const filterBtns=Array.from(document.querySelectorAll(".filter-btn")),radioCards=Array.from(document.querySelectorAll("#radio-grid .card"));
-      filterBtns.forEach(btn=>btn.addEventListener("click",()=>{const f=btn.getAttribute("data-filter");filterBtns.forEach(b=>b.classList.toggle("primary",b===btn));radioCards.forEach(c=>{c.style.display=(f==="all"||c.getAttribute("data-kind")===f)?"":"none";});}));
-      const logEl=document.getElementById("checkin-log"), stripLogs=document.getElementById("strip-logs");
-      let logs=JSON.parse(localStorage.getItem(LOG_KEY)||"null")||["[UTC / Local] NET — Net control / station status: no active alerts posted.","[Protocol] CLEAR — Name or callsign, grid/area, welfare status, traffic summary."];
-      function renderLogs(){logEl.innerHTML="";logs.forEach(line=>{const li=document.createElement("li");li.textContent=line;logEl.appendChild(li);});stripLogs.textContent=String(logs.length);localStorage.setItem(LOG_KEY,JSON.stringify(logs));}
-      document.getElementById("checkin-form").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target);const stamp=new Date().toISOString().slice(0,16).replace("T"," ")+"Z";logs.unshift("["+stamp+"] "+(fd.get("tag")||"CLEAR")+" — "+String(fd.get("who")||"").trim()+(String(fd.get("grid")||"").trim()?" ("+String(fd.get("grid")||"").trim()+")":"")+": "+String(fd.get("msg")||"").trim());renderLogs();e.target.reset();});
-      document.getElementById("export-log").addEventListener("click",()=>{const blob=new Blob([logs.join("\n")+"\n"],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ko4wsg-checkins.txt";a.click();URL.revokeObjectURL(url);});
-      const impFile=document.getElementById("import-file");
-      document.getElementById("import-trigger").addEventListener("click",()=>impFile.click());
-      impFile.addEventListener("change",async()=>{const f=impFile.files&&impFile.files[0];if(!f)return;logs=(await f.text()).split(/\r?\n/).map(s=>s.trim()).filter(Boolean).concat(logs);renderLogs();impFile.value="";});
-      document.getElementById("clear-log").addEventListener("click",()=>{logs=[];renderLogs();});
-      const rack=document.getElementById("postcard-rack"), stripCards=document.getElementById("strip-cards");
-      let cards=JSON.parse(localStorage.getItem(CARD_KEY)||"null")||[{route:"EM85 · Blue Ridge",stamp:"ARCHIVE",body:"1916 Flood & 1930 Civic Notes — keep dispatches short, factual, and offline-readable."}];
-      function renderCards(){rack.innerHTML="";cards.forEach(c=>{const art=document.createElement("article");art.className="postcard";const top=document.createElement("div");top.className="postcard-top";const s1=document.createElement("span"),s2=document.createElement("span");s1.textContent=c.route||"EM85";s2.textContent=c.stamp||"FIELD";top.append(s1,s2);const p=document.createElement("p");p.textContent=c.body;art.append(top,p);rack.appendChild(art);});stripCards.textContent=String(cards.length);localStorage.setItem(CARD_KEY,JSON.stringify(cards));}
-      const preset=document.getElementById("postcard-preset"),cardForm=document.getElementById("postcard-form");
-      preset.addEventListener("change",()=>{if(preset.value)cardForm.elements.body.value=preset.value;});
-      cardForm.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(cardForm);cards.unshift({route:String(fd.get("route")||"EM85").trim(),stamp:new Date().toISOString().slice(0,10),body:String(fd.get("body")||"").trim()});renderCards();cardForm.reset();preset.value="";});
-      document.getElementById("export-postcards").addEventListener("click",()=>{const txt=cards.map(c=>"["+c.stamp+"] "+c.route+" — "+c.body).join("\n\n")+"\n";const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ko4wsg-postcards.txt";a.click();URL.revokeObjectURL(url);});
-      renderLogs();renderCards();applyPrefs();
+
+      function setTab(name) {
+        tabs.forEach((btn) => {
+          const active = btn.dataset.tab === name;
+          btn.setAttribute("aria-pressed", String(active));
+        });
+        Object.entries(sections).forEach(([k, el]) => {
+          el.hidden = k !== name;
+        });
+      }
+
+      tabs.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+
+      function esc(str) {
+        const d = document.createElement("div");
+        d.textContent = String(str || "");
+        return d.innerHTML;
+      }
+
+      function renderCheckins() {
+        const items = safeGet("checkins", []);
+        const host = document.getElementById("ci-list");
+        if (!items.length) {
+          host.innerHTML = '<p class="meta">No local check-ins logged yet.</p>';
+          return;
+        }
+        host.innerHTML = items.map((it) =>
+          '<div class="card"><strong>' + esc(it.call) + '</strong> · ' + esc(it.status) +
+          '<div class="meta">' + esc(it.time) + '</div><div>' + esc(it.note) + '</div></div>'
+        ).join("");
+      }
+
+      function renderPostcards() {
+        const items = safeGet("postcards", []);
+        const host = document.getElementById("pc-list");
+        if (!items.length) {
+          host.innerHTML = '<p class="meta">No postcards pinned yet.</p>';
+          return;
+        }
+        host.innerHTML = items.map((it) =>
+          '<div class="card"><strong>To: ' + esc(it.to) + '</strong>' +
+          '<div class="meta">' + esc(it.time) + '</div><div>' + esc(it.body) + '</div></div>'
+        ).join("");
+      }
+
+      function syncOperatorBadge() {
+        const op = safeGet("operator", null);
+        document.getElementById("op-badge").textContent = op && op.call ? op.call : "Guest";
+        if (op && op.call) document.getElementById("op-call").value = op.call;
+        if (op && op.call && !document.getElementById("ci-call").value) {
+          document.getElementById("ci-call").value = op.call;
+        }
+      }
+
+      document.getElementById("checkin-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const call = document.getElementById("ci-call").value.trim().toUpperCase();
+        const status = document.getElementById("ci-status").value;
+        const note = document.getElementById("ci-note").value.trim();
+        const items = safeGet("checkins", []);
+        items.unshift({ call, status, note, time: new Date().toLocaleString() });
+        safeSet("checkins", items.slice(0, 100));
+        document.getElementById("ci-note").value = "";
+        document.getElementById("ci-msg").textContent = "Logged locally.";
+        renderCheckins();
+      });
+
+      document.getElementById("card-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const to = document.getElementById("pc-to").value.trim();
+        const body = document.getElementById("pc-body").value.trim();
+        const items = safeGet("postcards", []);
+        items.unshift({ to, body, time: new Date().toLocaleString() });
+        safeSet("postcards", items.slice(0, 100));
+        document.getElementById("pc-body").value = "";
+        renderPostcards();
+      });
+
+      async function sha256Hex(text) {
+        if (!text || !window.crypto || !crypto.subtle) return "";
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      document.getElementById("op-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const call = document.getElementById("op-call").value.trim().toUpperCase();
+        const pass = document.getElementById("op-pass").value;
+        const hash = pass ? await sha256Hex(pass) : (safeGet("operator", {}) || {}).hash || "";
+        safeSet("operator", { call, hash });
+        document.getElementById("op-pass").value = "";
+        document.getElementById("op-msg").textContent = "Saved in this browser.";
+        syncOperatorBadge();
+      });
+
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const payload = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          operator: safeGet("operator", null),
+          checkins: safeGet("checkins", []),
+          postcards: safeGet("postcards", [])
+        }, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ko4wsg-backup.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      document.getElementById("clear-btn").addEventListener("click", () => {
+        ["checkins", "postcards", "operator"].forEach((k) => {
+          try { localStorage.removeItem(NS + k); } catch (_) {}
+        });
+        syncOperatorBadge();
+        renderCheckins();
+        renderPostcards();
+        document.getElementById("op-msg").textContent = "Cleared local data.";
+      });
+
+      function updateNet() {
+        document.getElementById("net-state").textContent = navigator.onLine ? "Online" : "Offline";
+      }
+      window.addEventListener("online", updateNet);
+      window.addEventListener("offline", updateNet);
+      updateNet();
+
+      syncOperatorBadge();
+      renderCheckins();
+      renderPostcards();
     })();
   </script>
 </body>
