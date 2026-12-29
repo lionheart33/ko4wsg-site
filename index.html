@@ -267,7 +267,7 @@
     cursor: pointer; text-align: left; width: 100%;
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
-  .room-tile:hover { transform: translateY(-2px); border-color: var(--a, var(--accent)); }
+  .room-tile:hover { transform: none; border-color: var(--a, var(--accent)); }
   .room-top { font-weight: 600; font-size: 0.96rem; display: flex; justify-content: space-between; }
   .room-hook { font-size: 0.82rem; color: var(--muted); }
   .room-sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; text-transform: uppercase; color: var(--a, var(--accent)); }
@@ -371,6 +371,33 @@
     --bg: #14110b; --surface: #1e1910; --surface-2: #292216;
     --text: #f5e7c8; --muted: #c2b08a; --accent: #f0b44c; --cyan: #d98a3c;
     --border: #6e5528; --border-soft: #423318; --panel-sheen: rgba(240,180,76,0.06);
+  }
+
+
+  /* Audit fix: prevent layout shift / jumping on Jump Points, buttons, and tiles */
+  .btn, .btn-top, .sub-btn, .btn-bunker, .readout {
+    transform: none !important;
+    box-sizing: border-box;
+    border-style: solid;
+  }
+  .btn:hover, .btn-top:hover, .sub-btn:hover, .btn-bunker:hover {
+    transform: none !important;
+  }
+  /* Keep default first-paint palette minimal & fast (retro-80s slate/amber, zero heavy gradients) */
+  body, body[data-theme="retro80s"] {
+    --bg: #11151a;
+    --surface: #171d24;
+    --surface-2: #1f2731;
+    --text: #e9eef2;
+    --muted: #a6b4c0;
+    --accent: #e0a444;
+    --cyan: #67b8c4;
+    --border: #3c4d5c;
+    --border-soft: #293540;
+  }
+  /* Clean straight geometry on Jump Points container */
+  .jump-bar, .jump-points, [class*="jump"] {
+    transform: none !important;
   }
 
 </style>
@@ -1334,7 +1361,7 @@
       s('ko4wsg_v29_theme', t);
     });
   });
-  var savedT = g('ko4wsg_v29_theme', null);
+  var savedT = g('ko4wsg_v29_theme', 'retro80s');
   if (savedT) document.body.setAttribute('data-theme', savedT);
   var labAcc = document.getElementById('lab-accent');
   var labGap = document.getElementById('lab-grid-gap');
