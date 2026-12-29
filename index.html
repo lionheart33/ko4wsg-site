@@ -580,10 +580,25 @@ button, .btn, [role="button"] {
   flex: 0 0 auto;
 }
 
+
+/* KO4WSG 80s lock: red bunker, crisp mono, no button reflow */
+html, body { font-family: "Courier New", Courier, monospace !important; }
+button, .btn, a.btn { box-sizing: border-box; min-height: 36px; line-height: 1.1; white-space: nowrap; }
+#bunker-btn, .bunker-btn, [data-bunker], button[aria-label*="BUNKER" i], a[href*="bunker" i] {
+  background: #b91c1c !important;
+  border-color: #f87171 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+.back-top-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 14px; border: 1px solid currentColor; text-decoration: none;
+}
+
 </style>
   <link rel="manifest" href="manifest.webmanifest">
 </head>
-<body>
+<body id="top">
 
 <header class="hdr">
   <div class="hdr-top">
@@ -981,117 +996,18 @@ button, .btn, [role="button"] {
     </div>
   </section>
 
-  <section id="view-bunker" class="view bunker-view">
-    <div class="card">
-      <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Exit Red</button><span class="mono small" id="bunker-clock">ET / UTC</span></div>
-      <h2>Basement / Bunker (EM85)</h2>
-      <p class="small" style="margin:0 0 8px;"><strong>Unity Note:</strong> Storms like Helene test every ridge and road, and they also prove how quickly neighbors show up when the lights go out.</p>
-      <div class="notice">Verify bleach label % (plain unscented sodium hypochlorite) and current NWS/county advisories before relying on field notes.</div>
-      <div class="subspace-tabs">
-        <button type="button" class="sub-btn active" data-sub="bk-comms">Comms &amp; Check-Ins</button>
-        <button type="button" class="sub-btn" data-sub="bk-water">Water &amp; CO</button>
-        <button type="button" class="sub-btn" data-sub="bk-salvage">Salvage &amp; Reunion</button>
-      </div>
-      <div class="sub-panel active" id="sub-bk-comms">
-        <div class="grid-2">
-          <input type="text" id="loc-zip" placeholder="ZIP (e.g., 28801)" / aria-label="Loc Zip">
-          <input type="text" id="loc-rep" placeholder="Local Repeater (e.g., 146.910 PL 91.5)" / aria-label="Loc Rep">
-        </div>
-        <button type="button" class="btn" id="btn-save-pack">Save Region Pack</button>
-        <div id="loc-preview" class="small" style="margin:8px 0;"></div>
-        <div class="grid-2">
-          <input type="text" id="chk-name" placeholder="Name or callsign" / aria-label="Chk Name">
-          <input type="text" id="chk-area" placeholder="General area &amp; status" / aria-label="Chk Area">
-        </div>
-        <button type="button" class="btn" id="btn-add-chk">Log Check-In</button>
-        <div id="chk-log" class="small" style="margin-top:8px;"></div>
-      </div>
-      <div class="sub-panel" id="sub-bk-water">
-        <table><thead><tr><th>Topic</th><th>Baseline</th></tr></thead><tbody>
-          <tr><td><strong>Rule of 3s</strong></td><td>3 min airway &middot; 3 hrs shelter &middot; 3 days water &middot; 3 weeks food</td></tr>
-          <tr><td><strong>Water</strong></td><td>1 gal/person/day; boil 1 min (3 min &gt;6,500 ft) or verify label dosing</td></tr>
-          <tr><td><strong>CO Safety</strong></td><td>Generators &amp; stoves outdoors &ge;20 ft from openings</td></tr>
-        </tbody></table>
-      </div>
-      <div class="sub-panel" id="sub-bk-salvage">
-      <div class="card" style="margin-top:12px;border-left-color:var(--red);">
-        <h3>6-Month All-Season Grid-Down Blueprint (WNC / EM85)</h3>
-        <p class="small muted" style="margin:0 0 8px;">Scenario baseline: permanent grid compromise, zero federal/regional relief to Western North Carolina, 180-day horizon.</p>
-        <table>
-          <thead><tr><th>Season</th><th>Primary Threat</th><th>Countermeasure</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Winter</strong></td><td>Pipe freeze, ice load, hypothermia</td><td>Drain lines, 100% wool/canvas layers, radiant/thermal mass, low-draw DC heat.</td></tr>
-            <tr><td><strong>Spring</strong></td><td>Landslides, turbid runoff, mold</td><td>Multi-stage filtration + boil, drainage trenches, cross-ventilation, seed/sprout stock.</td></tr>
-            <tr><td><strong>Summer</strong></td><td>Heat stress, spoilage, UV fatigue</td><td>Shade tarps, evaporative/night cooling, root/cellar storage, strict UV protection.</td></tr>
-            <tr><td><strong>Autumn</strong></td><td>Mast/forage window, early frost</td><td>Preserve calories, firewood cure, roof/gutter debris clear, battery bank top-off.</td></tr>
-          </tbody>
-        </table>
-        <div class="subspace-grid" style="margin-top:10px;">
-          <div class="card" style="margin:0;">
-            <h3>180-Day Ledger (Local)</h3>
-            <input type="text" id="bk-ledger-item" placeholder="Resource (e.g., Water gal, Rice lb, 18650/LiFePO4)" / aria-label="Bk Ledger Item">
-            <div class="grid-2">
-              <input type="text" id="bk-ledger-qty" placeholder="On-hand / Target (e.g., 90 / 180)" / aria-label="Bk Ledger Qty">
-              <input type="text" id="bk-ledger-burn" placeholder="Burn rate (e.g., 1/day)" / aria-label="Bk Ledger Burn">
-            </div>
-            <button type="button" class="btn" id="btn-add-ledger">Log Stock Line</button>
-            <div id="bk-ledger-list" class="small" style="margin-top:8px;"></div>
-          </div>
-          <div class="card" style="margin:0;">
-            <h3>Postcard Dispatch Protocol</h3>
-            <p class="small muted" style="margin:0 0 6px;">When networks vanish, postcards become physical proof-of-life and route breadcrumbs—not just keepsakes.</p>
-            <ul class="clean small" style="margin:0;">
-              <li><strong>Fields:</strong> Callsign/Name, Grid/Landmark, UTC Date, Status (OK/NEED), Next Rally.</li>
-              <li><strong>Carrier:</strong> Runner, e-bike trailer, or hiker handoff; seal in dry sleeve.</li>
-              <li><strong>Archive:</strong> Photograph/transcribe into local JSON when power allows.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-        <ul class="clean small">
-          <li><strong>Power order:</strong><p class="small">Life-support &amp; medical gear first (oxygen, CPAP, powered meds), then radio, light, phone. Register with your utility and a neighbor.</p> Radio/scanner &rarr; Headlamp &rarr; Phone SMS &rarr; Medical gear.</li>
-          <li><strong>Reunion:</strong> Out-of-area relay, rally landmarks &amp; 3-hour radio check-in windows.</li>
-          <li><strong>Zero-grid governance:</strong> Share tools on rotation, keep a written ledger of loans/trades, and protect elders, kids, and animals first.</li>
-          <li><strong>Legacy archive:</strong> Export JSON + print 1-page sheets so family history, frequencies, and recipes survive hardware swaps.</li>
-          <li><strong>Simple fortress:</strong> Static single-file delivery, CSP + no-referrer headers, bounded JSON imports, rate-limited local actions, and vouching/moderation before any public write API.</li>
-          <li><strong>Field PDFs (Direct Sales):</strong> Sell phone-scroll RF, water, and power PDFs directly (Stripe/Gumroad/local pack) to fund offline mirrors.</li>
-          <li><strong>Grid-Down Survival Matrix:</strong> Day-0 comms blackout &rarr; 72-hr boil/CO/shelter &rarr; 14-day ration/trade ledger &rarr; multi-month V2L/solar rotation.</li>
-        </ul>
-        <div style="margin-top:10px;">
-          <h3 style="font-size:0.95rem;">Daily Field Notes (Local)</h3>
-          <textarea id="bk-daily-note" rows="3" placeholder="Day / weather / water / radio / neighbor note..." aria-label="Bk Daily Note"></textarea>
-          <button type="button" class="btn" id="btn-save-bk-note">Save Field Note</button>
-          <div id="bk-daily-list" class="small" style="margin-top:8px;"></div>
-        </div>
-      </div>
-      <div class="card" style="margin-top:12px;border-left-color:var(--red);" id="bunker-dead-drop">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-          <h3>Dead-Drop &amp; Lost-Post (Bunker Mail)</h3>
-          <span class="badge">OFF-GRID · RECON</span>
-        </div>
-        <p class="small muted" style="margin:0 0 8px;">Separate from front-page postcards: a physical-first lost-and-found and welfare-drop registry for WNC / EM85 when towers, mail carriers, or roads fail.</p>
-        <div class="grid-2">
-          <input type="text" id="dd-type" placeholder="Type (Found Card, Welfare Drop, Route Cue, Gear Match)" / aria-label="Dd Type">
-          <input type="text" id="dd-loc" placeholder="Drop / Landmark (e.g., Pisgah gate, 146.520S, AVL)" / aria-label="Dd Loc">
-        </div>
-        <input type="text" id="dd-summary" placeholder="Short cue (Callsign/Name, UTC date, next rally, no PII/keys)" / aria-label="Dd Summary">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-          <button type="button" class="btn" id="btn-add-dd">Log Dead-Drop Slip</button>
-          <button type="button" class="btn" id="btn-export-dd">Export Slip JSON</button>
-        </div>
-        <div id="dd-list" class="small" style="margin-top:8px;"></div>
-        <ul class="clean small" style="margin-top:10px;">
-          <li><strong>Chain of custody:</strong> Seal slips in dry sleeves; never put home addresses, bank details, or frequencies-of-opsec in plaintext drops.</li>
-          <li><strong>Reconciliation:</strong> Match against RF/mesh welfare logs by UTC timestamp + landmark, then merge into the master ledger.</li>
-          <li><strong>Unclaimed hold:</strong> Flag uncollected slips after 14 days for runner/relay handoff or archival retirement.</li>
-        </ul>
-      </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
+  <section id="bunker" class="panel" aria-label="Grid-Down Bunker">
+  <h2>Bunker (Simple Plan)</h2>
+  <ol>
+    <li><strong>Get safe &amp; warm:</strong> Move to an inside room or lower floor and put on layers.</li>
+    <li><strong>Water &amp; food:</strong> Drink bottled or stored water and eat ready-to-eat food.</li>
+    <li><strong>Check in:</strong> Text or call your person. If cell service is out, turn on a battery radio.</li>
+  </ol>
+  <details>
+    <summary>More details (radio &amp; power)</summary>
+    <p>Local ham/mesh notes and backup power checklists live here for operators.</p>
+  </details>
+</section>
 
   <section id="view-worldclock" class="view">
     <div class="card room-surface" style="--room-accent:var(--accent);">
@@ -1252,7 +1168,9 @@ button, .btn, [role="button"] {
       <a href="https://wcars-club.org/" target="_blank" rel="noopener">WCARS</a>
       <a href="https://meshtastic.org/" target="_blank" rel="noopener">Meshtastic</a>
     </div>
-  </footer>
+  
+<div class="footer-meta">No ads &middot; No tracking. <a class="back-top-btn" href="#top">Back to Top</a></div>
+</footer>
 </main>
 
 <script>
