@@ -1,4 +1,4 @@
-const CACHE = "ko4wsg-v1";
+const CACHE = "ko4wsg-v3";
 const ASSETS = ["/", "/index.html"];
 
 self.addEventListener("install", (e) => {
