@@ -570,6 +570,16 @@ body[data-theme] select {
 }
 body[data-theme] a { color: var(--accent) !important; }
 
+
+/* Lock button geometry across themes */
+button, .btn, [role="button"] {
+  box-sizing: border-box;
+  min-height: 36px;
+  line-height: 1;
+  border-width: 1px;
+  flex: 0 0 auto;
+}
+
 </style>
   <link rel="manifest" href="manifest.webmanifest">
 </head>
