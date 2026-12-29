@@ -1,15 +1,3121 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KO4WSG // Under Construction</title>
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1211;color:#d6ddd9;font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:24px}
-  main{max-width:40ch;border:1px solid #2b3532;padding:24px}
-  h1{margin:0 0 8px;font-size:18px;font-weight:600}
-  p{margin:0;color:#9aa7a1}
-</style>
-<main>
-  <h1>Under Construction</h1>
-  <p>KO4WSG · EM85 · Back soon.</p>
-</main>
+<!DOCTYPE html>
+<html lang="en" data-theme="gamble84" data-griddown="false" data-blueprint="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>KO4WSG — v1.8 (Final 1.x Neighborhood Platform)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --scale: 1;
+      --lh: 1.56;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Times, serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --radius: 6px;
+      --bw: 1px;
+      --stroke-w: 1.5;
+      --room-accent: var(--accent);
+      --bunker-bg: #261513;
+      --bunker-border: #a84232;
+      --bunker-ink: #f7e4e0;
+      --bunker-muted: #d6a9a1;
+      --gazette-bg: var(--surface);
+      --gazette-surface: var(--surface-2);
+    }
+
+    /* 1. Gamble '84 (Default — Soft warm oiled-walnut charcoal x Pasadena Craftsman) */
+    :root, html[data-theme="gamble84"], body[data-theme="gamble84"] {
+      --bg: #1a1613;
+      --surface: #251f1b;
+      --surface-2: #312923;
+      --hdr-bg: #1e1916;
+      --input-bg: #13100d;
+      --border: #4f4438;
+      --border-soft: #3a3128;
+      --text: #f3ead9;
+      --muted: #c2b39c;
+      --accent: #d99d4e;
+      --accent-ink: #1a1613;
+      --link: #64aa9a;
+      --hover-bg: #3b322b;
+      --hover-ink: #f3ead9;
+      --peg: #120f0c;
+      --peg-ring: #d99d4e;
+      --radius: 6px;
+      --stroke-w: 1.5;
+      --gazette-bg: #231e19;
+      --gazette-surface: #2e2721;
+    }
+
+    /* 2. Fallingwater (Light sandstone) */
+    html[data-theme="fallingwater"], body[data-theme="fallingwater"] {
+      --bg: #f2ebdf;
+      --surface: #fbf7f0;
+      --surface-2: #e7dfd0;
+      --hdr-bg: #f6f0e6;
+      --input-bg: #fbf7f0;
+      --border: #bfb39e;
+      --border-soft: #d7cebe;
+      --text: #22241f;
+      --muted: #56594f;
+      --accent: #a83c2b;
+      --accent-ink: #fbf7f0;
+      --link: #355e4c;
+      --hover-bg: #dfd6c5;
+      --hover-ink: #22241f;
+      --peg: #a83c2b;
+      --peg-ring: #22241f;
+      --radius: 2px;
+      --stroke-w: 1.75;
+      --bunker-bg: #f7e9e6;
+      --bunker-border: #a83c2b;
+      --bunker-ink: #38120c;
+      --bunker-muted: #6c291f;
+      --gazette-bg: #f4eee2;
+      --gazette-surface: #e8e0d0;
+    }
+
+    /* 3. Villa Savoye (Light plaster) */
+    html[data-theme="villa-savoye"], body[data-theme="villa-savoye"] {
+      --bg: #eff1f2;
+      --surface: #fafbfc;
+      --surface-2: #e3e7ea;
+      --hdr-bg: #f5f7f8;
+      --input-bg: #fafbfc;
+      --border: #bbc3c9;
+      --border-soft: #d5dce0;
+      --text: #182128;
+      --muted: #4b5761;
+      --accent: #275d8f;
+      --accent-ink: #fafbfc;
+      --link: #4e6e46;
+      --hover-bg: #d9e0e5;
+      --hover-ink: #182128;
+      --peg: #275d8f;
+      --peg-ring: #182128;
+      --radius: 2px;
+      --stroke-w: 1.45;
+      --bunker-bg: #f7ecea;
+      --bunker-border: #a13a2d;
+      --bunker-ink: #36120d;
+      --bunker-muted: #6b2920;
+      --gazette-bg: #f3f4f5;
+      --gazette-surface: #e6eaed;
+    }
+
+    /* 4. Farnsworth (Light misty river) */
+    html[data-theme="farnsworth"], body[data-theme="farnsworth"] {
+      --bg: #e9eef0;
+      --surface: #f7fafb;
+      --surface-2: #dde4e7;
+      --hdr-bg: #f0f4f6;
+      --input-bg: #f7fafb;
+      --border: #b6c2c7;
+      --border-soft: #cfdadf;
+      --text: #171f24;
+      --muted: #4b5861;
+      --accent: #33665d;
+      --accent-ink: #f7fafb;
+      --link: #2f5a73;
+      --hover-bg: #d2dce0;
+      --hover-ink: #171f24;
+      --peg: #33665d;
+      --peg-ring: #171f24;
+      --radius: 0px;
+      --stroke-w: 1.25;
+      --bunker-bg: #f6ebe9;
+      --bunker-border: #9a3428;
+      --bunker-ink: #34110c;
+      --bunker-muted: #682820;
+      --gazette-bg: #eef2f4;
+      --gazette-surface: #dfe6e9;
+    }
+
+    /* 5. Bauhaus (Light drafting paper) */
+    html[data-theme="bauhaus"], body[data-theme="bauhaus"] {
+      --bg: #f4f1ea;
+      --surface: #fdfcf8;
+      --surface-2: #e8e3d8;
+      --hdr-bg: #f8f6f0;
+      --input-bg: #fdfcf8;
+      --border: #c2bbb0;
+      --border-soft: #dbd5ca;
+      --text: #151515;
+      --muted: #4c4a44;
+      --accent: #c43627;
+      --accent-ink: #fdfcf8;
+      --link: #1e4ea3;
+      --hover-bg: #ded8cb;
+      --hover-ink: #151515;
+      --peg: #1e4ea3;
+      --peg-ring: #c43627;
+      --radius: 0px;
+      --stroke-w: 1.7;
+      --bunker-bg: #f8eae8;
+      --bunker-border: #c43627;
+      --bunker-ink: #380f0b;
+      --bunker-muted: #6d241c;
+      --gazette-bg: #f5f1e8;
+      --gazette-surface: #e8e2d5;
+    }
+
+    /* 6. Barragán (Dark dusk plaster) */
+    html[data-theme="barragan"], body[data-theme="barragan"] {
+      --bg: #23191e;
+      --surface: #302229;
+      --surface-2: #3d2c34;
+      --hdr-bg: #281d22;
+      --input-bg: #1a1216;
+      --border: #634855;
+      --border-soft: #4a353f;
+      --text: #f6ede4;
+      --muted: #cdb9b0;
+      --accent: #df6b8b;
+      --accent-ink: #23191e;
+      --link: #e6a94b;
+      --hover-bg: #49343e;
+      --hover-ink: #f6ede4;
+      --peg: #e6a94b;
+      --peg-ring: #df6b8b;
+      --radius: 0px;
+      --stroke-w: 1.65;
+      --gazette-bg: #2a1e24;
+      --gazette-surface: #36272f;
+    }
+
+    /* 7. Nakagin '72 (Dark capsule steel) */
+    html[data-theme="nakagin"], body[data-theme="nakagin"] {
+      --bg: #14181e;
+      --surface: #1d232c;
+      --surface-2: #272f3b;
+      --hdr-bg: #181d24;
+      --input-bg: #0e1116;
+      --border: #435061;
+      --border-soft: #313b47;
+      --text: #eaf0f4;
+      --muted: #a6b4c2;
+      --accent: #e59d3e;
+      --accent-ink: #14181e;
+      --link: #5ab4c4;
+      --hover-bg: #313b4a;
+      --hover-ink: #eaf0f4;
+      --peg: #5ab4c4;
+      --peg-ring: #e59d3e;
+      --radius: 2px;
+      --stroke-w: 1.5;
+      --gazette-bg: #1a2028;
+      --gazette-surface: #242c37;
+    }
+
+    /* 8. Koshino (Dark poured concrete) */
+    html[data-theme="koshino"], body[data-theme="koshino"] {
+      --bg: #1b1d1f;
+      --surface: #25282b;
+      --surface-2: #303438;
+      --hdr-bg: #202225;
+      --input-bg: #141618;
+      --border: #4e5359;
+      --border-soft: #393d42;
+      --text: #eceae4;
+      --muted: #9aa1a8;
+      --accent: #d4b47a;
+      --accent-ink: #1b1d1f;
+      --link: #b4bac0;
+      --hover-bg: #3a3f44;
+      --hover-ink: #eceae4;
+      --peg: #d4b47a;
+      --peg-ring: #9aa1a8;
+      --radius: 1px;
+      --stroke-w: 1.35;
+      --gazette-bg: #222528;
+      --gazette-surface: #2c3034;
+    }
+
+    /* 9. Katsura (Dark cedar night) */
+    html[data-theme="katsura"], body[data-theme="katsura"] {
+      --bg: #181a15;
+      --surface: #22251e;
+      --surface-2: #2d3127;
+      --hdr-bg: #1c1f18;
+      --input-bg: #121410;
+      --border: #4b5241;
+      --border-soft: #373d30;
+      --text: #efe9d8;
+      --muted: #b5b09b;
+      --accent: #d47a47;
+      --accent-ink: #181a15;
+      --link: #7ea16b;
+      --hover-bg: #383d31;
+      --hover-ink: #efe9d8;
+      --peg: #d47a47;
+      --peg-ring: #7ea16b;
+      --radius: 2px;
+      --stroke-w: 1.4;
+      --gazette-bg: #1f221b;
+      --gazette-surface: #2a2e25;
+    }
+
+    /* 10. Phosphor CRT (Dark CRT glass) */
+    html[data-theme="crt84"], body[data-theme="crt84"] {
+      --bg: #07110d;
+      --surface: #0f1f18;
+      --surface-2: #162e24;
+      --hdr-bg: #0a1712;
+      --input-bg: #050c09;
+      --border: #2a5946;
+      --border-soft: #1b3b2e;
+      --text: #c7f4d8;
+      --muted: #7ab896;
+      --accent: #f0ab4c;
+      --accent-ink: #07110d;
+      --link: #55dc96;
+      --hover-bg: #1d3c2f;
+      --hover-ink: #c7f4d8;
+      --peg: #55dc96;
+      --peg-ring: #f0ab4c;
+      --radius: 2px;
+      --stroke-w: 1.5;
+      --gazette-bg: #0c1a14;
+      --gazette-surface: #142820;
+    }
+
+    /* Subtle dark-ink lock on all light themes for hover/focus/active */
+    html[data-theme="fallingwater"] .btn:hover, html[data-theme="fallingwater"] .btn-top:hover, html[data-theme="fallingwater"] .room-tile:hover,
+    html[data-theme="villa-savoye"] .btn:hover, html[data-theme="villa-savoye"] .btn-top:hover, html[data-theme="villa-savoye"] .room-tile:hover,
+    html[data-theme="farnsworth"] .btn:hover, html[data-theme="farnsworth"] .btn-top:hover, html[data-theme="farnsworth"] .room-tile:hover,
+    html[data-theme="bauhaus"] .btn:hover, html[data-theme="bauhaus"] .btn-top:hover, html[data-theme="bauhaus"] .room-tile:hover {
+      color: var(--text);
+      background: var(--hover-bg);
+    }
+
+    /* Blueprint Grid Overlay Easter Egg */
+    html[data-blueprint="true"] body {
+      background-image:
+        linear-gradient(to right, rgba(128, 160, 180, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(128, 160, 180, 0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Pure Black OLED Grid-Down Mode */
+    html[data-griddown="true"], body[data-griddown="true"] {
+      --bg: #000000 !important;
+      --surface: #070707 !important;
+      --surface-2: #121212 !important;
+      --hdr-bg: #000000 !important;
+      --input-bg: #000000 !important;
+      --border: #ffd54f !important;
+      --border-soft: #8c701b !important;
+      --text: #ffffff !important;
+      --muted: #ffd54f !important;
+      --accent: #ffd54f !important;
+      --accent-ink: #000000 !important;
+      --link: #ffd54f !important;
+      --hover-bg: #241c05 !important;
+      --hover-ink: #ffffff !important;
+      --peg: #ffd54f !important;
+      --peg-ring: #ffd54f !important;
+      --bunker-bg: #000000 !important;
+      --bunker-border: #ffd54f !important;
+      --bunker-ink: #ffffff !important;
+      --bunker-muted: #ffd54f !important;
+      --gazette-bg: #000000 !important;
+      --gazette-surface: #121212 !important;
+    }
+    html[data-griddown="true"] *, body[data-griddown="true"] * {
+      transition: none !important;
+      animation: none !important;
+    }
+    html[data-griddown="true"] [data-requires-internet="true"],
+    body[data-griddown="true"] [data-requires-internet="true"] {
+      display: none !important;
+    }
+
+    html {
+      font-size: calc(16px * var(--scale));
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: var(--lh);
+      overflow-x: hidden;
+    }
+    body.font-mono { --font-body: var(--font-mono); }
+    body.font-serif { --font-body: var(--font-serif); }
+    body.spacing-wide { --lh: 1.85; letter-spacing: 0.02em; }
+    body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .serif { font-family: var(--font-serif); }
+    .mono { font-family: var(--font-mono); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.5rem 0.9rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      z-index: 10000;
+      border-radius: var(--radius);
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* TOP BAR */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: var(--hdr-bg);
+      border-bottom: 1.5px solid var(--border);
+      padding: 0.42rem 0.75rem;
+    }
+    .hdr-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.55rem;
+    }
+    .hdr-left, .hdr-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.36rem;
+    }
+    .brand-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      padding: 0.24rem 0.5rem;
+      background: var(--surface);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+    }
+    .brand-callsign {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand-grid {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .hdr-landmark-btn {
+      background: transparent;
+      border: none;
+      color: var(--link);
+      padding: 0.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transform: none;
+    }
+    .hdr-landmark-btn:hover { color: var(--accent); transform: none; }
+
+    .btn, .btn-top {
+      font: inherit;
+      font-size: 0.76rem;
+      padding: 0.3rem 0.58rem;
+      min-height: 2.05rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.34rem;
+      transform: none;
+    }
+    .btn:hover, .btn-top:hover {
+      background: var(--hover-bg);
+      color: var(--hover-ink);
+      border-color: var(--accent);
+      transform: none;
+    }
+    .btn.active, .btn-top.active, .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .btn-theme { min-width: 11.4rem; justify-content: space-between; }
+    .btn-pack { min-width: 5.5rem; font-family: var(--font-mono); font-size: 0.72rem; }
+    .btn-scale { min-width: 4.5rem; font-family: var(--font-mono); font-size: 0.72rem; }
+    .btn-lab { min-width: 3.6rem; }
+    .btn-griddown {
+      min-width: 6.8rem;
+      background: var(--bunker-bg);
+      color: var(--bunker-ink);
+      border: 1.5px solid var(--bunker-border);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .btn-griddown:hover {
+      background: var(--bunker-border);
+      color: #ffffff;
+    }
+    html[data-griddown="true"] .btn-griddown {
+      background: #ffd54f;
+      color: #000000;
+      border-color: #ffd54f;
+    }
+
+    .theme-pip {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1px solid var(--text);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .theme-idx {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      opacity: 0.85;
+    }
+
+    .griddown-bar {
+      background: #140f02;
+      border-bottom: 2px solid #ffd54f;
+      color: #ffffff;
+      padding: 0.36rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-align: center;
+    }
+    .griddown-bar[hidden] { display: none; }
+    .simplex-pill {
+      display: inline-block;
+      margin-left: 0.45rem;
+      padding: 0.08rem 0.42rem;
+      border: 1px solid #ffd54f;
+      color: #ffd54f;
+      font-weight: 700;
+    }
+    .simplex-pill.live {
+      background: #ffd54f;
+      color: #000000;
+    }
+
+    /* MAIN WRAP & LAB MODAL */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 0.8rem 2.2rem;
+    }
+    .panel {
+      position: relative;
+      background: var(--surface);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+    .lab-drawer {
+      margin-bottom: 0.9rem;
+      border-top: 3px solid var(--accent);
+    }
+    .lab-drawer[hidden] { display: none; }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.85rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.36rem;
+      align-items: center;
+    }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.25rem 0.48rem;
+      background: var(--surface-2);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* COMPACT HEIRLOOM POSTCARD (JMF06) */
+    .postcard-frame {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto 0.75rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.42rem 1rem 0.5rem;
+    }
+    .cloud-lift {
+      width: 100%;
+      height: 8px;
+      display: block;
+      color: var(--accent);
+      opacity: 0.82;
+    }
+    .ebony-peg {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      background: var(--peg);
+      border: 1px solid var(--peg-ring);
+      border-radius: 1px;
+      cursor: pointer;
+      z-index: 3;
+      transform: none;
+    }
+    .ebony-peg.tl { top: 6px; left: 6px; }
+    .ebony-peg.tr { top: 6px; right: 6px; }
+    .ebony-peg.bl { bottom: 6px; left: 6px; }
+    .ebony-peg.br { bottom: 6px; right: 6px; }
+    .ebony-peg.clicked, .ebony-peg:hover {
+      background: var(--accent);
+      border-color: var(--text);
+      transform: none;
+    }
+
+    .pc-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      padding: 0.28rem 0;
+      align-items: center;
+    }
+    @media (min-width: 680px) {
+      .pc-split {
+        grid-template-columns: 1.4fr 1fr;
+        gap: 0;
+      }
+      .pc-left {
+        padding-right: 1rem;
+        border-right: 1px solid var(--border-soft);
+      }
+      .pc-right { padding-left: 1rem; }
+    }
+    .pc-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pc-quote {
+      margin: 0.2rem 0 0.25rem;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-style: italic;
+      line-height: 1.4;
+    }
+    .pc-sig-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .pc-sig {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.72rem;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 0.1rem 0.2rem;
+      transform: none;
+    }
+    .link-btn:hover { color: var(--text); transform: none; }
+
+    .postage-cluster {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.36rem;
+    }
+    .landmark-btn {
+      background: var(--surface-2);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.2rem 0.32rem;
+      color: var(--link);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.06rem;
+      transform: none;
+    }
+    .landmark-btn:hover { border-color: var(--accent); color: var(--accent); transform: none; }
+    .landmark-cap {
+      font-family: var(--font-mono);
+      font-size: 0.52rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .water-stamp {
+      color: var(--muted);
+      opacity: 0.85;
+      transform: rotate(-4deg);
+      margin-right: -8px;
+      pointer-events: none;
+    }
+    .art-glass-stamp {
+      width: 46px;
+      height: 54px;
+      padding: 3px;
+      background: var(--surface-2);
+      border: 1.5px dotted var(--border);
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .pc-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      padding-top: 0.26rem;
+      margin-top: 0.2rem;
+      border-top: 1px dashed var(--border-soft);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .pc-drawer {
+      margin-top: 0.4rem;
+      padding: 0.48rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .pc-drawer[hidden] { display: none; }
+    .pc-notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-height: 92px;
+      overflow-y: auto;
+      margin-top: 0.35rem;
+    }
+    .pc-note-item {
+      font-size: 0.75rem;
+      padding: 0.24rem 0.42rem;
+      background: var(--surface);
+      border-left: 2px solid var(--link);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    /* SYMMETRICAL FLOORPLAN */
+    .elevation-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .attic-crown {
+      width: 100%;
+      margin: 0 auto 0.5rem;
+    }
+    @media (min-width: 760px) {
+      .attic-crown { width: 68%; }
+    }
+    .lintel-bar {
+      height: 3px;
+      width: 102%;
+      margin-left: -1%;
+      background: var(--border);
+      border-top: 1px solid var(--accent);
+      margin-bottom: -1px;
+    }
+    .mid-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin: 0 auto 0.5rem;
+    }
+    @media (min-width: 760px) {
+      .mid-split { width: 84%; gap: 0.6rem; margin-bottom: 0.6rem; }
+    }
+    .ground-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 920px) {
+      .ground-split {
+        grid-template-columns: 0.72fr 1fr 1fr 0.72fr;
+        gap: 0.6rem;
+      }
+      .tile-kitty { grid-column: 1; grid-row: 1; }
+      .tile-kitchen { grid-column: 2; grid-row: 1; }
+      .tile-garage { grid-column: 3; grid-row: 1; }
+      .tile-dog { grid-column: 4; grid-row: 1; }
+    }
+    @media (max-width: 919px) {
+      .tile-kitchen { order: 1; }
+      .tile-garage { order: 2; }
+      .tile-kitty { order: 3; }
+      .tile-dog { order: 4; }
+    }
+
+    .room-tile {
+      width: 100%;
+      min-height: 94px;
+      padding: 0.72rem 0.85rem;
+      background: var(--surface);
+      color: var(--text);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.28rem;
+      font: inherit;
+      transform: none;
+    }
+    .room-tile.tile-attic { min-height: 78px; border-top: 2px solid var(--accent); }
+    .room-tile.tile-yard { background: var(--surface-2); }
+    .room-tile:hover {
+      background: var(--hover-bg);
+      color: var(--hover-ink);
+      border-color: var(--accent);
+      transform: none;
+    }
+    .tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+    .tile-name {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .tile-invite {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .tile-activity {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--link);
+    }
+
+    .ground-line {
+      margin: 0.78rem 0 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+    .ground-line::before, .ground-line::after {
+      content: "";
+      flex: 1;
+      height: 1.5px;
+      background: var(--border);
+    }
+
+    .bunker-bar {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      background: var(--bunker-bg);
+      color: var(--bunker-ink);
+      border: 1.5px solid var(--bunker-border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 0.9rem;
+      text-align: left;
+      font: inherit;
+      transform: none;
+    }
+    .bunker-bar:hover { outline: 2px solid var(--bunker-border); outline-offset: 2px; transform: none; }
+    .bunker-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+    .bunker-sub { font-size: 0.75rem; color: var(--bunker-muted); }
+
+    /* SINGLE COLLAPSIBLE GAZETTE BAR & SOFT BROADSHEET */
+    .gazette-wrap { max-width: 960px; margin: 0.55rem auto 0; }
+    .gazette-bar {
+      width: 100%;
+      padding: 0.7rem 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 0.9rem;
+      text-align: left;
+      font: inherit;
+      transform: none;
+    }
+    .gazette-bar:hover { background: var(--hover-bg); border-color: var(--accent); transform: none; }
+    .gazette-bar[aria-expanded="true"] {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom-color: var(--border-soft);
+    }
+    .gazette-bar-title {
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+    .gazette-bar-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+
+    .news-sheet {
+      background: var(--gazette-bg);
+      color: var(--text);
+      border: var(--bw) solid var(--border);
+      border-top: none;
+      border-bottom: 3px double var(--border);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 0.9rem 1rem;
+      font-family: var(--font-serif);
+    }
+    .news-sheet[hidden] { display: none; }
+    html[data-newsproof="true"] .news-sheet {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .news-masthead {
+      text-align: center;
+      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .news-title {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .news-dateline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.3rem 0.8rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .news-editorial {
+      margin: 0.65rem 0;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--accent);
+      background: var(--gazette-surface);
+      font-size: 0.82rem;
+    }
+    .news-columns {
+      column-count: 1;
+      column-gap: 1.25rem;
+      column-rule: 1px solid var(--border-soft);
+      margin-top: 0.65rem;
+    }
+    @media (min-width: 620px) { .news-columns { column-count: 2; } }
+    @media (min-width: 920px) { .news-columns { column-count: 3; } }
+    .news-cat-banner {
+      break-after: avoid;
+      background: var(--gazette-surface);
+      border-top: 1.5px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.42rem;
+      margin: 0.12rem 0 0.45rem;
+    }
+    .news-ad {
+      break-inside: avoid;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+    }
+    .news-lead { font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .news-ad-meta {
+      margin-top: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.3rem;
+    }
+    .news-colophon {
+      margin-top: 0.65rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--muted);
+    }
+
+    /* TWO-PANE CRAFTSMAN DESK (ROOM VIEW) */
+    .room-view[hidden], .front-view[hidden] { display: none !important; }
+    .desk-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .desk-layout { grid-template-columns: 205px 1fr; gap: 1rem; }
+    }
+    .desk-rail {
+      background: var(--surface);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.34rem;
+    }
+    @media (max-width: 959px) {
+      .desk-rail { flex-direction: row; flex-wrap: wrap; }
+    }
+    .rail-btn {
+      font: inherit;
+      font-size: 0.78rem;
+      padding: 0.4rem 0.56rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      text-align: left;
+      transform: none;
+    }
+    .rail-btn:hover { background: var(--hover-bg); border-color: var(--accent); transform: none; }
+    .rail-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .room-stage {
+      background: var(--surface);
+      border: var(--bw) solid var(--border);
+      border-top: 3px solid var(--room-accent);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.1rem;
+    }
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .stage-title { margin: 0; font-family: var(--font-serif); font-size: 1.3rem; }
+    .stage-sub { margin: 0.18rem 0 0; font-size: 0.82rem; color: var(--muted); }
+
+    .mood-chip {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 0.24rem 0.5rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transform: none;
+    }
+    .mood-chip.active {
+      background: var(--room-accent);
+      border-color: var(--room-accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .corner-tabs { display: flex; flex-wrap: wrap; gap: 0.34rem; margin-bottom: 0.8rem; }
+    .corner-tab {
+      font: inherit;
+      font-size: 0.77rem;
+      padding: 0.35rem 0.6rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transform: none;
+    }
+    .corner-tab.active {
+      background: var(--room-accent);
+      border-color: var(--room-accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .info-box {
+      padding: 0.75rem 0.88rem;
+      background: var(--bg);
+      border: var(--bw) solid var(--border-soft);
+      border-left: 3px solid var(--room-accent);
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      margin-bottom: 0.72rem;
+    }
+    .uc-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.1rem 0.38rem;
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      border-radius: var(--radius);
+      margin-bottom: 0.32rem;
+    }
+    .field-label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 0.42rem 0.56rem;
+      font: inherit;
+      font-size: 0.82rem;
+      background: var(--input-bg);
+      color: var(--text);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+    }
+    .split-desk { display: grid; grid-template-columns: 1fr; gap: 0.7rem; }
+    @media (min-width: 760px) { .split-desk { grid-template-columns: 1fr 1fr; } }
+
+    .chat-log {
+      background: var(--input-bg);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.58rem 0.7rem;
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+      margin-bottom: 0.55rem;
+    }
+    .chat-line { font-size: 0.82rem; line-height: 1.38; word-break: break-word; }
+    .chat-ts { font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); margin-right: 0.35rem; }
+
+    /* Hybrid Identity Signature */
+    .user { display: inline-flex; align-items: baseline; gap: 0.26rem; white-space: nowrap; }
+    .user strong { color: var(--text); font-weight: 700; }
+    .uid { font-family: var(--font-mono); font-size: 0.85em; opacity: 0.72; color: var(--muted); }
+    .vouch { font-family: var(--font-mono); font-weight: 700; color: var(--accent); cursor: help; }
+
+    .item-list { display: flex; flex-direction: column; gap: 0.42rem; margin-top: 0.45rem; }
+    .item-row {
+      padding: 0.54rem 0.7rem;
+      background: var(--surface);
+      border: var(--bw) solid var(--border-soft);
+      border-left: 3px solid var(--room-accent);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+    }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.38rem; }
+    .data-table th, .data-table td { text-align: left; padding: 0.35rem 0.42rem; border-bottom: 1px solid var(--border-soft); }
+    .data-table th { font-family: var(--font-mono); font-size: 0.69rem; text-transform: uppercase; color: var(--muted); }
+
+    /* 16x12 Foxfire Sketchpad */
+    .etch-grid {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 2px;
+      max-width: 380px;
+      padding: 6px;
+      background: var(--input-bg);
+      border: var(--bw) solid var(--border);
+      border-radius: var(--radius);
+    }
+    .etch-cell {
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      cursor: pointer;
+      transform: none;
+    }
+    .etch-cell.on { background: var(--text); border-color: var(--text); }
+
+    /* VHF S-Meter */
+    .smeter-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 0.45rem 0; }
+    .smeter-seg { height: 15px; border: 1px solid var(--border); background: var(--input-bg); border-radius: 2px; }
+    .smeter-seg.lit { background: var(--link); border-color: var(--link); }
+    .smeter-seg.lit.peak { background: var(--accent); border-color: var(--accent); }
+
+    /* FOOTER & TOAST */
+    .site-footer {
+      max-width: 960px;
+      margin: 1.3rem auto 0;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem 1rem; }
+    .egg-toast {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      max-width: min(360px, calc(100vw - 2rem));
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.68rem 0.85rem;
+      z-index: 9000;
+      font-size: 0.8rem;
+    }
+    .egg-toast[hidden] { display: none; }
+
+    /* CLEAN PRINT STYLESHEET */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .hdr, .griddown-bar, .lab-drawer, .desk-rail, .egg-toast, button { display: none !important; }
+      .panel, .room-stage, .info-box, .news-sheet { border: 1px solid #000000 !important; background: #ffffff !important; color: #000000 !important; }
+      .news-sheet[hidden] { display: block !important; }
+      a::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+    }
+  </style>
+</head>
+<body data-theme="gamble84" data-griddown="false">
+  <a class="skip-link" href="#main-wrap">Skip to main content</a>
+
+  <!-- BUNKER-FIRST STICKY TOP BAR -->
+  <header class="hdr" role="banner">
+    <div class="hdr-inner">
+      <div class="hdr-left">
+        <div class="brand-group">
+          <button type="button" id="hdr-landmark-btn" class="hdr-landmark-btn" title="Civic landmark Easter egg" aria-label="Civic landmark Easter egg"></button>
+          <span id="brand-callsign" class="brand-callsign">KO4WSG</span>
+          <span id="brand-grid" class="brand-grid">EM85 · 28801</span>
+        </div>
+        <button type="button" id="btn-griddown" class="btn-top btn-griddown" aria-pressed="false" title="Toggle pure black OLED Grid-Down mode">GRID-DOWN</button>
+      </div>
+      <div class="hdr-right" role="toolbar" aria-label="Controls">
+        <button type="button" id="btn-theme" class="btn-top btn-theme" title="Cycle architectural palette (Shift+Click backward)">
+          <span style="display:inline-flex;align-items:center;gap:0.35rem;">
+            <span class="theme-pip" aria-hidden="true"></span>
+            <span id="btn-theme-label">Gamble '84</span>
+          </span>
+          <span id="btn-theme-idx" class="theme-idx">1/10</span>
+        </button>
+        <button type="button" id="btn-scale" class="btn-top btn-scale" title="Cycle text scale">A: 100%</button>
+        <button type="button" id="btn-pack" class="btn-top btn-pack" title="Switch Place Pack">AVL | ROA</button>
+        <button type="button" id="btn-lab" class="btn-top btn-lab" aria-expanded="false" aria-controls="lab-drawer">Lab</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="griddown-bar" class="griddown-bar" hidden role="status" aria-live="polite">
+    <span id="gd-clock-text">GRID-DOWN · PURE BLACK OLED · INTERNET LINKS HIDDEN</span>
+    <span id="gd-simplex-pill" class="simplex-pill">:00–:05 SIMPLEX 146.520</span>
+  </div>
+
+  <!-- IMMEDIATE INLINE SCRIPT FOR BUNKER-FIRST GRID-DOWN -->
+  <script>
+    (function () {
+      var btn = document.getElementById("btn-griddown");
+      var bar = document.getElementById("griddown-bar");
+      window.__koGridDown = false;
+      window.__koToggleGridDown = function (force) {
+        var next = typeof force === "boolean" ? force : !window.__koGridDown;
+        window.__koGridDown = next;
+        document.documentElement.setAttribute("data-griddown", String(next));
+        document.body.setAttribute("data-griddown", String(next));
+        if (btn) {
+          btn.setAttribute("aria-pressed", String(next));
+          btn.textContent = next ? "EXIT GRID-DOWN" : "GRID-DOWN";
+        }
+        if (bar) bar.hidden = !next;
+        if (typeof window.__koOnGridDownChange === "function") {
+          window.__koOnGridDownChange(next);
+        }
+      };
+      if (btn) btn.addEventListener("click", function () { window.__koToggleGridDown(); });
+    })();
+  </script>
+
+  <main id="main-wrap" class="wrap">
+    <!-- PACKS & LAB MODAL -->
+    <section id="lab-drawer" class="panel lab-drawer" hidden aria-label="Packs and Lab">
+      <div class="drawer-head">
+        <h2 class="serif" style="margin:0;font-size:1.05rem;">Packs &amp; Lab (v1.8)</h2>
+        <button type="button" id="btn-lab-close" class="btn-top">Close</button>
+      </div>
+      <div class="lab-grid">
+        <div>
+          <span class="field-label">Modular Plugins (Live Toggle)</span>
+          <div id="lab-plugins" class="pill-row"></div>
+          <div style="margin-top:0.7rem;">
+            <span class="field-label">Place Pack Cartridge (.pack.json)</span>
+            <div class="pill-row">
+              <button type="button" id="btn-export-pack" class="btn">Export .pack.json</button>
+              <label for="input-import-pack" class="btn" style="cursor:pointer;">Import .pack.json</label>
+              <input type="file" id="input-import-pack" accept=".json,application/json" class="sr-only" aria-label="Import place pack JSON" />
+            </div>
+            <div id="lab-status" class="mono" style="font-size:0.72rem;color:var(--link);margin-top:0.35rem;"></div>
+          </div>
+        </div>
+        <div>
+          <span class="field-label" id="lab-egg-head">Field Curiosities (0 / 9 Found)</span>
+          <div id="lab-egg-list" class="item-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRONT VIEW -->
+    <section id="front-view" class="front-view" aria-label="Neighborhood Hub Threshold and Floorplan">
+      <!-- COMPACT HEIRLOOM POSTCARD (JMF06) -->
+      <article id="postcard-frame" class="postcard-frame" aria-label="Heirloom Postcard JMF06">
+        <button type="button" class="ebony-peg tl" data-peg="tl" aria-label="Top-left joinery peg"></button>
+        <button type="button" class="ebony-peg tr" data-peg="tr" aria-label="Top-right joinery peg"></button>
+        <button type="button" class="ebony-peg bl" data-peg="bl" aria-label="Bottom-left joinery peg"></button>
+        <button type="button" class="ebony-peg br" data-peg="br" aria-label="Bottom-right joinery peg"></button>
+
+        <svg class="cloud-lift" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 6 H190 L200 2 H400 L410 6 H600" fill="none" stroke="currentColor" stroke-width="1.3" />
+        </svg>
+
+        <div class="pc-split">
+          <div class="pc-left">
+            <div class="pc-eyebrow" id="pc-eyebrow">POSTCARD · PC-001 · ASHEVILLE, NC</div>
+            <p class="pc-quote" id="pc-quote"></p>
+            <div class="pc-sig-row">
+              <span class="pc-sig" id="pc-sig">JMF06</span>
+              <button type="button" id="btn-pc-edit" class="link-btn">Edit quote</button>
+            </div>
+            <div id="pc-edit-box" class="pc-drawer" hidden>
+              <label for="pc-quote-input" class="field-label">Local keepsake quote (browser-only)</label>
+              <textarea id="pc-quote-input" class="field-textarea" rows="2"></textarea>
+              <div class="pill-row" style="margin-top:0.35rem;">
+                <button type="button" id="btn-pc-save" class="btn btn-primary">Save</button>
+                <button type="button" id="btn-pc-reset" class="btn">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-right">
+            <div class="postage-cluster">
+              <button type="button" id="btn-pc-landmark" class="landmark-btn" title="Local civic landmark">
+                <span id="pc-landmark-slot" aria-hidden="true"></span>
+                <span id="pc-landmark-cap" class="landmark-cap">CITY HALL</span>
+              </button>
+              <svg class="water-stamp" width="126" height="48" viewBox="0 0 126 48" aria-hidden="true">
+                <circle cx="25" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.15" />
+                <circle cx="25" cy="24" r="16.5" fill="none" stroke="currentColor" stroke-width="0.65" stroke-dasharray="2 2" />
+                <text id="ws-city" x="25" y="17" text-anchor="middle" font-size="5.5" font-family="monospace" fill="currentColor">ASHEVILLE</text>
+                <text id="ws-date" x="25" y="27" text-anchor="middle" font-size="6" font-family="monospace" font-weight="bold" fill="currentColor">-- ---</text>
+                <text id="ws-zip" x="25" y="36" text-anchor="middle" font-size="5.4" font-family="monospace" fill="currentColor">NC · 28801</text>
+                <path d="M50 13 Q63 8 76 13 T102 13 T124 13" fill="none" stroke="currentColor" stroke-width="0.95" />
+                <path d="M50 22 Q63 17 76 22 T102 22 T124 22" fill="none" stroke="currentColor" stroke-width="0.95" />
+                <path d="M50 31 Q63 26 76 31 T102 31 T124 31" fill="none" stroke="currentColor" stroke-width="0.95" />
+                <path d="M50 40 Q63 35 76 40 T102 40 T124 40" fill="none" stroke="currentColor" stroke-width="0.95" />
+              </svg>
+              <div class="art-glass-stamp" aria-label="Leaded-glass postage stamp">
+                <span id="pc-stamp-slot" aria-hidden="true"></span>
+                <span class="mono" style="font-size:0.55rem;color:var(--muted);">84¢</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pc-bottom-bar">
+          <span class="mono" id="pc-grid-line">EM85 · Neighborhood Hub · Zero Tracking</span>
+          <button type="button" id="btn-pc-notes-toggle" class="link-btn">Porch notes (0)</button>
+        </div>
+
+        <div id="pc-notes-box" class="pc-drawer" hidden>
+          <label for="pc-reply-input" class="field-label">Leave a quick porch note (local to this browser)</label>
+          <div style="display:flex;gap:0.36rem;">
+            <input id="pc-reply-input" class="field-input" placeholder="Write a warm note..." />
+            <button type="button" id="btn-pc-reply" class="btn btn-primary">Post</button>
+          </div>
+          <div id="pc-notes-list" class="pc-notes-list" aria-live="polite"></div>
+        </div>
+
+        <svg class="cloud-lift" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" style="margin-top:0.22rem;">
+          <path d="M0 2 H190 L200 6 H400 L410 2 H600" fill="none" stroke="currentColor" stroke-width="1.3" />
+        </svg>
+      </article>
+
+      <!-- SYMMETRICAL FLOORPLAN -->
+      <section class="elevation-wrap" aria-label="Floorplan">
+        <div class="attic-crown">
+          <div class="lintel-bar" aria-hidden="true"></div>
+          <button type="button" class="room-tile tile-attic" data-open-room="attic">
+            <span class="tile-head">
+              <span class="tile-name">Attic</span>
+              <span class="tile-glyph-slot" data-glyph="attic" aria-hidden="true"></span>
+            </span>
+            <span class="tile-invite">Photo albums, ideas, history &amp; the trunk</span>
+            <span class="tile-activity" id="act-attic"></span>
+          </button>
+        </div>
+
+        <div class="mid-split">
+          <button type="button" class="room-tile" data-open-room="living">
+            <span class="tile-head">
+              <span class="tile-name">Living Room</span>
+              <span class="tile-glyph-slot" data-glyph="living" aria-hidden="true"></span>
+            </span>
+            <span class="tile-invite">Couch chat, Writer's Desk, Music &amp; Easel</span>
+            <span class="tile-activity" id="act-living"></span>
+          </button>
+          <button type="button" class="room-tile" data-open-room="bedroom">
+            <span class="tile-head">
+              <span class="tile-name">Bedroom</span>
+              <span class="tile-glyph-slot" data-glyph="bedroom" aria-hidden="true"></span>
+            </span>
+            <span class="tile-invite">Quiet corner, books &amp; encrypted journal</span>
+            <span class="tile-activity" id="act-bedroom"></span>
+          </button>
+        </div>
+
+        <div class="ground-split">
+          <button type="button" id="tile-kitty" class="room-tile tile-yard tile-kitty" data-open-room="kitty">
+            <span class="tile-head">
+              <span class="tile-name">Kitty Corner</span>
+              <span class="tile-glyph-slot" data-glyph="kitty" aria-hidden="true"></span>
+            </span>
+            <span class="tile-invite">Sunlit sill &amp; cat swaps</span>
+            <span class="tile-activity" id="act-kitty"></span>
+          </button>
+          <button type="button" class="room-tile tile-kitchen" data-open-room="kitchen">
+            <span class="tile-head">
+              <span class="tile-name">Kitchen</span>
+              <span class="tile-glyph-slot" data-glyph="kitchen" aria-hidden="true"></span>
+            </span>
+            <span class="tile-invite">Table, Neighbor Card &amp; Fridge Door</span>
+            <span class="tile-activity" id="act-kitchen"></span>
+          </button>
+          <button type="button" class="room-tile tile-garage" data-open-room="garage">
+            <span class="tile-head">
+              <span class="tile-name">Garage</span>
+              <span class="tile-glyph-slot" data-glyph="antenna" aria-hidden="true"></span>
+            </span>
+            <span class="tile-invite">Radio bench, Field Games &amp; Swap Shelf</span>
+            <span class="tile-activity" id="act-garage"></span>
+          </button>
+          <button type="button" id="tile-dog" class="room-tile tile-yard tile-dog" data-open-room="dog">
+            <span class="tile-head">
+              <span class="tile-name">Dog Yard</span>
+              <span class="tile-glyph-slot" data-glyph="dog" aria-hidden="true"></span>
+            </span>
+            <span class="tile-invite">Pack walks &amp; lost-pet relay</span>
+            <span class="tile-activity" id="act-dog"></span>
+          </button>
+        </div>
+
+        <div class="ground-line" aria-hidden="true"><span>GROUND LINE</span></div>
+
+        <button type="button" id="btn-basement-bar" class="bunker-bar" data-open-room="basement">
+          <span class="bunker-title">
+            <span class="tile-glyph-slot" data-glyph="bunker" aria-hidden="true"></span>
+            <span>Basement — Connection &amp; Info Hub</span>
+          </span>
+          <span class="bunker-sub">Check-in beacon, where to tune in, low-power guide &amp; open questions</span>
+        </button>
+
+        <section id="gazette-wrap" class="gazette-wrap" aria-label="Gazette Classifieds"></section>
+      </section>
+    </section>
+
+    <!-- ROOM VIEW (TWO-PANE CRAFTSMAN DESK) -->
+    <section id="room-view" class="room-view" hidden aria-label="Active Room Workspace">
+      <div class="desk-layout">
+        <aside class="desk-rail" aria-label="Floorplan navigation">
+          <button type="button" id="btn-back-front" class="rail-btn active">← Back to Floorplan</button>
+          <div id="room-hopper" style="display:contents;"></div>
+        </aside>
+        <div id="room-stage" class="room-stage"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-row">
+        <span id="ftr-operator" class="mono"></span>
+        <span id="ftr-clock" class="mono"></span>
+        <span id="ftr-eggs" class="mono">Field Curiosities: 0 / 9</span>
+      </div>
+      <div id="ftr-links" class="pill-row"></div>
+    </footer>
+  </main>
+
+  <div id="toast" class="egg-toast" hidden role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. 10 ICONIC ARCHITECTURAL PALETTES */
+      var ARCH_THEMES = [
+        { id: "gamble84",     label: "Gamble '84",    pip: "#d99d4e" },
+        { id: "fallingwater", label: "Fallingwater",  pip: "#a83c2b" },
+        { id: "villa-savoye", label: "Villa Savoye",  pip: "#275d8f" },
+        { id: "farnsworth",   label: "Farnsworth",    pip: "#33665d" },
+        { id: "bauhaus",      label: "Bauhaus",       pip: "#c43627" },
+        { id: "barragan",     label: "Barragán",      pip: "#df6b8b" },
+        { id: "nakagin",      label: "Nakagin '72",   pip: "#e59d3e" },
+        { id: "koshino",      label: "Koshino",       pip: "#d4b47a" },
+        { id: "katsura",      label: "Katsura",       pip: "#d47a47" },
+        { id: "crt84",        label: "Phosphor CRT",  pip: "#55dc96" }
+      ];
+
+      var ARTIST_MOODS = {
+        attic:    [{ label: "Wyeth", c: "#b59b78" }, { label: "O'Keeffe", c: "#c96f53" }, { label: "Escher", c: "#7f91a3" }],
+        living:   [{ label: "Monet", c: "#64aa9a" }, { label: "Hopper", c: "#d99d4e" }, { label: "Vermeer", c: "#4f86b5" }],
+        bedroom:  [{ label: "Rothko", c: "#a85c5c" }, { label: "Whistler", c: "#5f7c99" }, { label: "Klimt", c: "#d4af37" }],
+        kitchen:  [{ label: "Cézanne", c: "#7ea16b" }, { label: "Matisse", c: "#d66a3e" }, { label: "Morandi", c: "#b8a898" }],
+        garage:   [{ label: "Sheeler", c: "#6b93ad" }, { label: "Da Vinci", c: "#b8844c" }, { label: "Dieter Rams", c: "#c43627" }],
+        kitty:    [{ label: "Hokusai", c: "#4d82b8" }, { label: "Steinlen", c: "#c4623b" }, { label: "Klee", c: "#d99d4e" }],
+        dog:      [{ label: "Rockwell", c: "#c97a4b" }, { label: "Homer", c: "#4f8a8b" }, { label: "Haring", c: "#df6b8b" }],
+        basement: [{ label: "De Chirico", c: "#d99d4e" }, { label: "Kiefer", c: "#8c7a6b" }, { label: "Albers", c: "#a84232" }]
+      };
+
+      var ROOM_META = {
+        attic:    { name: "Attic",        glyph: "attic",   channel: "#attic-loft",    sub: "Memory, archives, history & the trunk" },
+        living:   { name: "Living Room",  glyph: "living",  channel: "#living-salon",  sub: "Couch conversations, Writer's Desk, Music & Easel" },
+        bedroom:  { name: "Bedroom",      glyph: "bedroom", channel: "#quiet-reads",   sub: "Quiet corner, books, comfort & encrypted journal" },
+        kitchen:  { name: "Kitchen",      glyph: "kitchen", channel: "#kitchen-table", sub: "Neighbor Card, coffee counter, recipes & Fridge Door" },
+        garage:   { name: "Garage",       glyph: "antenna", channel: "#radio-bench",   sub: "Radio Workbench, Field Games, Tool Bench & Swap Shelf" },
+        kitty:    { name: "Kitty Corner", glyph: "kitty",   channel: "#kitty-corner",  sub: "Sunlit sill, local notes & stray/foster template" },
+        dog:      { name: "Dog Yard",     glyph: "dog",     channel: "#dog-yard",      sub: "Pack walks, trail buddies & lost-pet rapid relay" },
+        basement: { name: "Basement",     glyph: "bunker",  channel: "#basement-hub",  sub: "Connection & Info Hub — check-ins, tune-in & open questions" }
+      };
+
+      var ROOM_TABS = {
+        attic:    ["Old Photo Albums", "Ideas for Later", "Storage Boxes", "History & Lineage", "The Trunk"],
+        living:   ["Couch Conversations", "Writer's Desk", "Music Corner", "Artist's Easel", "Coffee Table"],
+        bedroom:  ["Quiet Corner", "Nightstand Books", "Encrypted Journal", "Lamp & Eye Rest", "Companions & Calm"],
+        kitchen:  ["Kitchen Table", "Coffee & Tea Counter", "Pantry & Recipes", "Fridge Door (Max 8)", "Sharing Pot"],
+        garage:   ["Radio Workbench", "Field Games", "Tool Bench", "Swap Shelf", "Mudroom & Trails"],
+        kitty:    ["Sunlit Sill", "Local Notes", "Stray / Foster Template", "Care Swaps"],
+        dog:      ["Trail & Park Meetups", "Lost-Pet 15-Word Relay", "Water Stops", "Care Notes"],
+        basement: ["Check-In Beacon", "Where to Tune In", "Low-Power Guide", "Open Questions [ ? ]"]
+      };
+
+      var GAZETTE_CATS = [
+        { id: "100", label: "100 Swaps & Free" },
+        { id: "200", label: "200 Radio & Tech" },
+        { id: "300", label: "300 Tools & Gear" },
+        { id: "400", label: "400 Rides & Corridors" },
+        { id: "500", label: "500 Pets & Companions" },
+        { id: "600", label: "600 Personals & Meetups" }
+      ];
+
+      var OFFLINE_ZIPS = {
+        "28801": { city: "Asheville, NC",      lat: 35.5951, lon: -82.5515 },
+        "28715": { city: "Candler, NC",        lat: 35.5457, lon: -82.6946 },
+        "28739": { city: "Hendersonville, NC", lat: 35.3187, lon: -82.4610 },
+        "28607": { city: "Boone, NC",          lat: 36.2168, lon: -81.6746 },
+        "24011": { city: "Roanoke, VA",        lat: 37.2710, lon: -79.9414 },
+        "24060": { city: "Blacksburg, VA",     lat: 37.2296, lon: -80.4139 },
+        "27601": { city: "Raleigh, NC",        lat: 35.7796, lon: -78.6382 },
+        "28202": { city: "Charlotte, NC",      lat: 35.2271, lon: -80.8431 },
+        "37601": { city: "Johnson City, TN",   lat: 36.3134, lon: -82.3535 },
+        "29601": { city: "Greenville, SC",     lat: 34.8526, lon: -82.3940 },
+        "28711": { city: "Black Mountain, NC", lat: 35.6179, lon: -82.3212 },
+        "28806": { city: "West Asheville, NC", lat: 35.5784, lon: -82.5968 }
+      };
+
+      var EGGS = [
+        { id: "egg-pegs",     title: "Four Postcard Joinery Pegs",   note: "Blueprint Grid Overlay toggled." },
+        { id: "egg-landmark", title: "Civic Landmark SVG",           note: "Inspected the local architectural emblem." },
+        { id: "egg-attic",    title: "Attic 1984 Time-Capsule",      note: "Opened the keepsake stamp in The Trunk." },
+        { id: "egg-hifi",     title: "Living Room Hi-Fi Spool Cue",  note: "Calibrated the tape bias in Music Corner." },
+        { id: "egg-bedroom",  title: "Bedroom Night-Owl Comfort",    note: "Adjusted Lamp & Eye Rest settings." },
+        { id: "egg-kitchen",  title: "Kitchen Neighbor Card",        note: "Claimed a permanent #00xx Hybrid Identity." },
+        { id: "egg-garage",   title: "Garage Antenna / CW Capture",  note: "Solved an RF Capture the Flag signal puzzle." },
+        { id: "egg-yard",     title: "Kitty / Dog Yard Secret",      note: "Found the purr or paw mark in the side yard." },
+        { id: "egg-press",    title: "Gazette Linotype Colophon",    note: "PRESS PROOF · TYPE NO. 84 inspected." }
+      ];
+
+      var SCALES = [1, 1.1, 1.2, 1.3];
+
+      /* 2. MODULAR PLACE PACKS (CONSOLES + CARTRIDGES) */
+      var PLACE_PACKS = {
+        "asheville-28801": {
+          schemaVersion: 1,
+          packId: "asheville-28801",
+          meta: {
+            callsign: "KO4WSG",
+            shortCode: "AVL",
+            region: "Asheville, NC",
+            cityUpper: "ASHEVILLE",
+            stateZip: "NC · 28801",
+            zip: "28801",
+            grid: "EM85",
+            lat: 35.5951,
+            lon: -82.5515,
+            email: "ko4wsg@ko4wsg.com",
+            landmarkGlyph: "city-avl",
+            landmarkCap: "CITY HALL",
+            landmarkTitle: "Asheville City Hall (1928)",
+            landmarkNote: "Stepped Art Deco octagonal tower overlooking Pack Square."
+          },
+          plugins: {
+            radioWorkbench: true,
+            fieldGames: true,
+            audioDeck: true,
+            gazette: true,
+            sideYard: true,
+            basementHub: true,
+            postcard: true
+          },
+          postcard: {
+            sig: "JMF06",
+            quote: "Keep the porch light warm, the joinery honest, and a quiet chair ready for neighbors."
+          },
+          nextMemberId: 42,
+          rooms: {
+            chats: {
+              attic:    [{ ts: "09:10", who: "BanjoHiker",   uid: 14,  vouch: "+", msg: "Sorting old Blue Ridge trail maps for Storage Boxes." }],
+              living:   [{ ts: "09:14", who: "KO4WSG",       uid: 1,   vouch: "*", msg: "Welcome in. Acoustic guitar and notebooks on the porch tonight." }],
+              bedroom:  [{ ts: "08:52", who: "TrailRunner",  uid: 108, vouch: "",  msg: "Quiet reading morning with a cup of tea." }],
+              kitchen:  [{ ts: "09:05", who: "BlueRidgeCat", uid: 23,  vouch: "+", msg: "Fresh sourdough starter ready to share at the Sunday table." }],
+              garage:   [{ ts: "09:22", who: "KO4WSG",       uid: 1,   vouch: "*", msg: "LoRa 906.875 MHz LongFast CH-0 beacon sounding clean across EM85." }],
+              kitty:    [{ ts: "09:18", who: "BlueRidgeCat", uid: 23,  vouch: "+", msg: "Two spare hard-shell carriers ready to loan for vet trips." }],
+              dog:      [{ ts: "09:26", who: "TrailRunner",  uid: 108, vouch: "",  msg: "French Broad Greenway is dry and crisp — leashed walk at 9am Saturday." }],
+              basement: [{ ts: "09:30", who: "KO4WSG",       uid: 1,   vouch: "*", msg: "Simplex check-in window runs every hour :00–:05 on 146.520 MHz." }]
+            },
+            meetups: {
+              attic:    [{ id: "a1", title: "Pack Square Architecture Walk", where: "Pack Square Gazebo", when: "Sat 10:00 AM", cap: 10, access: "Step-free paved plaza", count: 4 }],
+              living:   [{ id: "l1", title: "Acoustic & Poetry Evening", where: "West Asheville Library Lawn", when: "Thu 6:30 PM", cap: 12, access: "Bench seating", count: 5 }],
+              bedroom:  [{ id: "b1", title: "Silent Book Club", where: "Pack Memorial Reading Room", when: "Sun 2:00 PM", cap: 10, access: "Elevator access", count: 6 }],
+              kitchen:  [{ id: "k1", title: "Sunday Soup & Seed Swap", where: "Carrier Park Pavilion", when: "Sun 4:00 PM", cap: 14, access: "Accessible parking", count: 7 }],
+              garage:   [{ id: "g1", title: "VHF Fox Hunt & Radio Coffee", where: "Carrier Park Lawn", when: "Sat 9:00 AM", cap: 10, access: "Flat lawn", count: 5 }],
+              kitty:    [{ id: "c1", title: "Coffee & Cats Care Swap", where: "East AVL Coffee Patio", when: "Wed 5:30 PM", cap: 8, access: "Patio seating", count: 3 }],
+              dog:      [{ id: "d1", title: "River Arts Leashed Pack Walk", where: "French Broad River Park", when: "Sat 9:00 AM", cap: 10, access: "Paved greenway", count: 5 }],
+              basement: [{ id: "u1", title: "Simplex Check-In Net", where: "146.520 MHz / Local Radio", when: "Hourly :00–:05", cap: 50, access: "RF / Offline", count: 8 }]
+            }
+          },
+          radio: {
+            playlistHref: "https://www.youtube.com/playlist?list=PLOEhb1D6bmqU",
+            playlistLabel: "aAlbum 1x Playlist (@ko4wsg)",
+            signals: [
+              { svc: "WCARS 2m Repeater", freq: "146.910 MHz (-)", note: "wcars-club.org — verify tone/offset before TX" },
+              { svc: "VHF Local Simplex", freq: "146.520 MHz", note: "Hourly :00–:05 check-in window" },
+              { svc: "DMR Local TG", freq: "3230515", note: "Digital voice talkgroup reference" },
+              { svc: "Meshtastic LoRa", freq: "906.875 MHz", note: "US LongFast CH-0" },
+              { svc: "NOAA Weather", freq: "162.400 MHz", note: "WXL56 Mt. Pisgah" }
+            ],
+            repeaters: [
+              { name: "WCARS Mt. Pisgah", freq: "146.910 MHz (-)", lat: 35.4258, lon: -82.7565 },
+              { name: "Asheville Downtown 2m", freq: "146.760 MHz (-)", lat: 35.5951, lon: -82.5515 },
+              { name: "Craggy Gardens Ridge", freq: "444.725 MHz (+)", lat: 35.7014, lon: -82.3792 }
+            ],
+            links: [
+              { label: "WCARS Club", href: "https://wcars-club.org" },
+              { label: "DriveNC Roads", href: "https://drivenc.gov" },
+              { label: "NWS Forecast", href: "https://www.weather.gov/gsp/" },
+              { label: "Atlas Obscura Asheville", href: "https://www.atlasobscura.com/things-to-do/asheville-north-carolina" },
+              { label: "Meshtastic", href: "https://meshtastic.org/" }
+            ],
+            ctfPuzzles: [
+              { prompt: "Decode this 3-letter Morse identifier for Asheville (EM85):", code: ".- ...- .-..", answer: "AVL" },
+              { prompt: "National 2m FM calling simplex frequency (MHz):", code: "146.__0", answer: "146.520" },
+              { prompt: "US Meshtastic LongFast CH-0 base frequency (MHz):", code: "906.___", answer: "906.875" }
+            ]
+          },
+          gazette: [
+            { cat: "100", lead: "FREE", body: "Two dozen clean quart Mason jars for pantry preserving. Porch pickup.", handle: "BlueRidgeCat", uid: 23, vouch: "+", area: "North Asheville" },
+            { cat: "200", lead: "SKILL SHARE", body: "CHIRP programming & WCARS repeater check at Pack Library tables.", handle: "KO4WSG", uid: 1, vouch: "*", area: "Downtown AVL" },
+            { cat: "300", lead: "FOR TRADE", body: "12V LiFePO4 20Ah field battery box for 2m tape-measure Yagi or hand tools.", handle: "BanjoHiker", uid: 14, vouch: "+", area: "West Asheville" },
+            { cat: "400", lead: "RIDESHARE", body: "Morning commute Asheville to Black Mountain (EV). Two seats open.", handle: "TrailRunner", uid: 108, vouch: "", area: "I-40 East" },
+            { cat: "500", lead: "LOANER", body: "Two clean hard-shell cat carriers available for vet runs or TNR mornings.", handle: "BlueRidgeCat", uid: 23, vouch: "+", area: "East Asheville" },
+            { cat: "600", lead: "MEETUP", body: "Saturday 9:00 AM VHF Fox Hunt & radio coffee at Carrier Park Lawn.", handle: "KO4WSG", uid: 1, vouch: "*", area: "Carrier Park" }
+          ],
+          curiosities: { trunkNote: "1908 Greene & Greene joinery meets 1984 analog resilience." }
+        },
+        "roanoke-24011": {
+          schemaVersion: 1,
+          packId: "roanoke-24011",
+          meta: {
+            callsign: "ROA-HUB",
+            shortCode: "ROA",
+            region: "Roanoke, VA",
+            cityUpper: "ROANOKE",
+            stateZip: "VA · 24011",
+            zip: "24011",
+            grid: "FM07",
+            lat: 37.2710,
+            lon: -79.9414,
+            email: "host@example.org",
+            landmarkGlyph: "city-roa",
+            landmarkCap: "MILL MTN STAR",
+            landmarkTitle: "Mill Mountain Star (1949)",
+            landmarkNote: "Illuminated steel star crowning Mill Mountain above the Roanoke Valley."
+          },
+          plugins: {
+            radioWorkbench: true,
+            fieldGames: true,
+            audioDeck: true,
+            gazette: true,
+            sideYard: true,
+            basementHub: true,
+            postcard: true
+          },
+          postcard: {
+            sig: "JMF06",
+            quote: "A steady porch light in the Roanoke Valley — customize your town quote anytime."
+          },
+          nextMemberId: 42,
+          rooms: {
+            chats: {
+              attic:    [{ ts: "09:12", who: "BanjoHiker",   uid: 14,  vouch: "+", msg: "Collecting Norfolk & Western rail notes for the archive." }],
+              living:   [{ ts: "09:20", who: "ROA-HUB",      uid: 1,   vouch: "*", msg: "Roanoke Place Pack loaded — drop a hello or propose a meetup." }],
+              bedroom:  [{ ts: "08:45", who: "TrailRunner",  uid: 108, vouch: "",  msg: "Quiet start with coffee and a paperback." }],
+              kitchen:  [{ ts: "09:08", who: "BlueRidgeCat", uid: 23,  vouch: "+", msg: "Extra sourdough starter available in Grandin." }],
+              garage:   [{ ts: "09:24", who: "ROA-HUB",      uid: 1,   vouch: "*", msg: "Repeater list is Under Construction — help verify local tones/offsets." }],
+              kitty:    [{ ts: "09:15", who: "BlueRidgeCat", uid: 23,  vouch: "+", msg: "Looking for a trusted cat-sitter swap in Old Southwest." }],
+              dog:      [{ ts: "09:28", who: "TrailRunner",  uid: 108, vouch: "",  msg: "Roanoke River Greenway loop Saturday at 9am." }],
+              basement: [{ ts: "09:32", who: "ROA-HUB",      uid: 1,   vouch: "*", msg: "Use 146.520 MHz :00–:05 for top-of-hour check-in testing." }]
+            },
+            meetups: {
+              attic:    [{ id: "ra1", title: "Old Southwest Stroll", where: "Highland Park", when: "Sat 10:30 AM", cap: 10, access: "Sidewalk route", count: 3 }],
+              living:   [{ id: "rl1", title: "Acoustic & Poetry Evening", where: "Grandin CoLab", when: "Fri 6:30 PM", cap: 12, access: "Step-free entry", count: 4 }],
+              bedroom:  [{ id: "rb1", title: "Silent Book Club", where: "Main Library", when: "Sun 2:00 PM", cap: 10, access: "Elevator access", count: 5 }],
+              kitchen:  [{ id: "rk1", title: "Valley Potluck", where: "Wasena Park Shelter", when: "Sun 4:00 PM", cap: 14, access: "Paved path", count: 6 }],
+              garage:   [{ id: "rg1", title: "Mill Mountain Fox Hunt", where: "Mill Mtn Overlook", when: "Sat 8:30 AM", cap: 8, access: "Paved overlook", count: 3 }],
+              kitty:    [{ id: "rc1", title: "Coffee & Cats Swap", where: "Grandin Coffee Patio", when: "Wed 5:30 PM", cap: 8, access: "Patio seating", count: 2 }],
+              dog:      [{ id: "rd1", title: "Greenway Pack Walk", where: "Wasena Bridge", when: "Sat 9:00 AM", cap: 10, access: "Paved greenway", count: 4 }],
+              basement: [{ id: "ru1", title: "Simplex Check-In Net", where: "146.520 MHz / Local Radio", when: "Hourly :00–:05", cap: 50, access: "RF / Offline", count: 4 }]
+            }
+          },
+          radio: {
+            playlistHref: "",
+            playlistLabel: "",
+            signals: [
+              { svc: "Local 2m Repeater (Under Construction)", freq: "146.985 MHz (-)", note: "Verify local club tone/offset before TX" },
+              { svc: "VHF Local Simplex", freq: "146.520 MHz", note: "Hourly :00–:05 check-in window" },
+              { svc: "Meshtastic LoRa", freq: "906.875 MHz", note: "US LongFast CH-0" },
+              { svc: "NOAA Weather", freq: "162.475 MHz", note: "WXL60 Poor Mountain" }
+            ],
+            repeaters: [
+              { name: "Poor Mountain 2m (Verify)", freq: "146.985 MHz (-)", lat: 37.1892, lon: -80.1453 },
+              { name: "Mill Mountain UHF (Verify)", freq: "444.100 MHz (+)", lat: 37.2485, lon: -79.9348 }
+            ],
+            links: [
+              { label: "VDOT 511 Virginia", href: "https://www.511virginia.org/" },
+              { label: "NWS Blacksburg", href: "https://www.weather.gov/rnk/" },
+              { label: "Atlas Obscura Roanoke", href: "https://www.atlasobscura.com/things-to-do/roanoke-virginia" },
+              { label: "Meshtastic", href: "https://meshtastic.org/" }
+            ],
+            ctfPuzzles: [
+              { prompt: "Decode this 3-letter Morse identifier for Roanoke (FM07):", code: ".-. --- .-", answer: "ROA" },
+              { prompt: "National 2m FM calling simplex frequency (MHz):", code: "146.__0", answer: "146.520" },
+              { prompt: "US Meshtastic LongFast CH-0 base frequency (MHz):", code: "906.___", answer: "906.875" }
+            ]
+          },
+          gazette: [
+            { cat: "100", lead: "WANTED", body: "Manual grain mill for valley pantry — trade heirloom seeds.", handle: "BlueRidgeCat", uid: 23, vouch: "+", area: "Grandin" },
+            { cat: "200", lead: "TESTING", body: "Solar LoRa node overlooking Mill Mountain. Ping for reports.", handle: "ROA-HUB", uid: 1, vouch: "*", area: "Mill Mountain" },
+            { cat: "400", lead: "RIDESHARE", body: "Roanoke to Blacksburg commute Tues/Thurs mornings.", handle: "TrailRunner", uid: 108, vouch: "", area: "I-81 Corridor" },
+            { cat: "500", lead: "SITTER SWAP", body: "Old Southwest neighbor cat-sitter exchange for weekend trips.", handle: "BlueRidgeCat", uid: 23, vouch: "+", area: "Old Southwest" },
+            { cat: "600", lead: "MEETUP", body: "Saturday 9:00 AM Roanoke River Greenway leashed pack walk.", handle: "TrailRunner", uid: 108, vouch: "", area: "Wasena Park" }
+          ],
+          curiosities: { trunkNote: "Roanoke starter cartridge — swap in your own town history anytime." }
+        }
+      };
+
+      /* 3. STATE */
+      var STATE = {
+        packId: "asheville-28801",
+        themeIdx: 0,
+        scaleIdx: 0,
+        activeRoom: null,
+        roomMode: "tabs",
+        tabIdx: 0,
+        pegsClicked: new Set(),
+        foxTarget: Math.floor(Math.random() * 355),
+        foxBearing: 180,
+        foxAtten: false,
+        foxFound: false,
+        meshHops: [true, true, true],
+        ctfIdx: 0,
+        gazetteOpen: false,
+        newsFilter: "all",
+        newsFormOpen: false,
+        audioUrl: null,
+        audioName: ""
+      };
+
+      /* 4. SAFE STORAGE & DOM HELPERS */
+      function pack() {
+        return PLACE_PACKS[STATE.packId] || PLACE_PACKS["asheville-28801"];
+      }
+      function sKey(name) { return "ko:" + STATE.packId + ":" + name; }
+      function rStore(name, fb) {
+        try {
+          var raw = localStorage.getItem(sKey(name));
+          return raw === null ? fb : JSON.parse(raw);
+        } catch (e) {
+          return fb;
+        }
+      }
+      function wStore(name, val) {
+        try {
+          if (val === null || val === undefined) localStorage.removeItem(sKey(name));
+          else localStorage.setItem(sKey(name), JSON.stringify(val));
+        } catch (e) {}
+      }
+      function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
+      function el(tag, attrs, text) {
+        var node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            if (k === "class") node.className = attrs[k];
+            else if (k === "for") node.htmlFor = attrs[k];
+            else if (attrs[k] !== null && attrs[k] !== undefined) node.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      var toastTimer = null;
+      function toast(title, body) {
+        var box = document.getElementById("toast");
+        if (!box) return;
+        clear(box);
+        box.appendChild(el("strong", { style: "display:block;color:var(--accent);margin-bottom:0.2rem;" }, title));
+        if (body) box.appendChild(el("div", null, body));
+        box.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { box.hidden = true; }, 4500);
+      }
+
+      function copyPlain(txt, msg) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = String(txt);
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          toast("Copied", msg || "Plain text ready to paste.");
+        } catch (e) {
+          toast("Copy Notice", "Select and copy the text manually.");
+        }
+      }
+
+      function dlJson(name, obj) {
+        try {
+          var blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        } catch (e) {
+          toast("Export Blocked", "Browser prevented file download.");
+        }
+      }
+
+      function fmtUid(n) {
+        var v = Number(n);
+        if (!Number.isFinite(v) || v <= 0) return "";
+        return "#" + String(Math.floor(v)).padStart(4, "0");
+      }
+
+      function userSig(handle, uid, vouch) {
+        var s = el("span", { class: "user" });
+        s.appendChild(el("strong", null, handle || "Neighbor"));
+        var c = fmtUid(uid);
+        if (c) s.appendChild(el("code", { class: "uid" }, c));
+        if (vouch === "*" || vouch === "+") {
+          s.appendChild(el("span", {
+            class: "vouch",
+            title: vouch === "*" ? "Steward" : "Vouched in person"
+          }, vouch));
+        }
+        return s;
+      }
+
+      function getMember() { return rStore("member", null); }
+
+      function maidenhead(lat, lon) {
+        var aLon = lon + 180;
+        var aLat = lat + 90;
+        var U = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        var L = "abcdefghijklmnopqrstuvwxyz";
+        return U[Math.floor(aLon / 20)] + U[Math.floor(aLat / 10)] +
+               Math.floor((aLon % 20) / 2) + Math.floor(aLat % 10) +
+               L[Math.floor(((aLon % 2) / 2) * 24)] + L[Math.floor((aLat % 1) * 24)];
+      }
+      function distMi(lat1, lon1, lat2, lon2) {
+        var rad = Math.PI / 180;
+        var dLat = (lat2 - lat1) * rad;
+        var dLon = (lon2 - lon1) * rad;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * rad) * Math.cos(lat2 * rad) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * 3958.8 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+      function bearing(lat1, lon1, lat2, lon2) {
+        var rad = Math.PI / 180;
+        var y = Math.sin((lon2 - lon1) * rad) * Math.cos(lat2 * rad);
+        var x = Math.cos(lat1 * rad) * Math.sin(lat2 * rad) -
+                Math.sin(lat1 * rad) * Math.cos(lat2 * rad) * Math.cos((lon2 - lon1) * rad);
+        return Math.round(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360);
+      }
+
+      /* 5. STOIC GEOMETRIC INLINE SVG GLYPHS */
+      function glyph(name, size) {
+        var ns = "http://www.w3.org/2000/svg";
+        var s = size || 19;
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("width", String(s));
+        svg.setAttribute("height", String(s));
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("aria-hidden", "true");
+        svg.style.strokeWidth = "var(--stroke-w, 1.5)";
+        svg.style.strokeLinecap = "round";
+        svg.style.strokeLinejoin = "round";
+        function add(tag, attrs) {
+          var n = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
+          svg.appendChild(n);
+        }
+        if (name === "attic") {
+          add("path", { d: "M4 10 H20" });
+          add("rect", { x: "6", y: "10", width: "12", height: "9" });
+          add("line", { x1: "9", y1: "14.5", x2: "15", y2: "14.5" });
+        } else if (name === "living") {
+          add("rect", { x: "4", y: "5", width: "16", height: "14" });
+          add("circle", { cx: "12", cy: "12", r: "4" });
+        } else if (name === "bedroom") {
+          add("path", { d: "M15 4 A7 7 0 1 0 20 15 A5.5 5.5 0 1 1 15 4 Z" });
+        } else if (name === "kitchen") {
+          add("path", { d: "M5 11 H19 V16 A4 4 0 0 1 15 20 H9 A4 4 0 0 1 5 16 Z" });
+          add("line", { x1: "9", y1: "6", x2: "9", y2: "8.5" });
+          add("line", { x1: "12", y1: "5", x2: "12", y2: "8.5" });
+          add("line", { x1: "15", y1: "6", x2: "15", y2: "8.5" });
+        } else if (name === "antenna") {
+          add("line", { x1: "12", y1: "20", x2: "12", y2: "7" });
+          add("line", { x1: "8", y1: "20", x2: "16", y2: "20" });
+          add("line", { x1: "6", y1: "7", x2: "18", y2: "7" });
+          add("line", { x1: "8", y1: "11", x2: "16", y2: "11" });
+          add("circle", { cx: "12", cy: "4.5", r: "1.4" });
+        } else if (name === "kitty") {
+          add("path", { d: "M5 10 L7 4 L10.5 8 H13.5 L17 4 L19 10 V16 A4 4 0 0 1 15 20 H9 A4 4 0 0 1 5 16 Z" });
+          add("line", { x1: "9", y1: "13", x2: "9.5", y2: "13" });
+          add("line", { x1: "14.5", y1: "13", x2: "15", y2: "13" });
+        } else if (name === "dog") {
+          add("path", { d: "M4 11 L7 5 L10 9 H14 L17 5 L20 11 L18 13 V17 A3 3 0 0 1 15 20 H9 A3 3 0 0 1 6 17 V13 Z" });
+          add("line", { x1: "12", y1: "15", x2: "12", y2: "17.5" });
+        } else if (name === "bunker") {
+          add("line", { x1: "3", y1: "7", x2: "21", y2: "7" });
+          add("rect", { x: "5", y: "10", width: "14", height: "10" });
+          add("line", { x1: "9", y1: "15", x2: "15", y2: "15" });
+        } else if (name === "city-avl") {
+          add("path", { d: "M6 21 V11 H18 V21" });
+          add("path", { d: "M8 11 V7 H16 V11" });
+          add("path", { d: "M10 7 L12 3 L14 7" });
+        } else if (name === "city-roa") {
+          add("polygon", { points: "12,3 14.4,9 21,9.5 16,13.8 17.6,20.2 12,16.7 6.4,20.2 8,13.8 3,9.5 9.6,9" });
+        } else if (name === "stamp") {
+          add("rect", { x: "4", y: "3", width: "16", height: "18" });
+          add("path", { d: "M4 12 H20 M12 3 V21" });
+          add("circle", { cx: "12", cy: "12", r: "3.5" });
+        } else if (name === "gazette") {
+          add("rect", { x: "4", y: "4", width: "16", height: "16" });
+          add("line", { x1: "7", y1: "8", x2: "17", y2: "8" });
+          add("line", { x1: "7", y1: "12", x2: "11", y2: "12" });
+          add("rect", { x: "13", y: "11.5", width: "4", height: "4.5" });
+        }
+        return svg;
+      }
+
+      /* 6. FIELD CURIOSITIES (9 / 9) */
+      function findEgg(id, msg) {
+        var found = rStore("eggs", []);
+        if (found.indexOf(id) === -1) {
+          found.push(id);
+          wStore("eggs", found);
+        }
+        var egg = EGGS.find(function (e) { return e.id === id; });
+        toast("Field Curiosity (" + found.length + " / 9): " + (egg ? egg.title : id), msg || (egg ? egg.note : ""));
+        renderEggs();
+      }
+      function renderEggs() {
+        var found = rStore("eggs", []);
+        document.getElementById("lab-egg-head").textContent = "Field Curiosities (" + found.length + " / 9 Found)";
+        document.getElementById("ftr-eggs").textContent = "Field Curiosities: " + found.length + " / 9";
+        var box = document.getElementById("lab-egg-list");
+        clear(box);
+        EGGS.forEach(function (e, i) {
+          var ok = found.indexOf(e.id) !== -1;
+          var row = el("div", { class: "item-row" });
+          var d = el("div");
+          d.appendChild(el("strong", null, (i + 1) + ". " + (ok ? e.title : "Undiscovered Curiosity")));
+          d.appendChild(el("div", { style: "font-size:0.72rem;color:var(--muted);" }, ok ? e.note : "Explore the postcard, rooms, side yard, and Gazette."));
+          row.appendChild(d);
+          box.appendChild(row);
+        });
+      }
+
+      /* 7. THEME, CLOCK & PLUGINS */
+      function setTheme(idx) {
+        STATE.themeIdx = ((idx % ARCH_THEMES.length) + ARCH_THEMES.length) % ARCH_THEMES.length;
+        var t = ARCH_THEMES[STATE.themeIdx];
+        document.documentElement.setAttribute("data-theme", t.id);
+        document.body.setAttribute("data-theme", t.id);
+        wStore("theme", t.id);
+        document.getElementById("btn-theme-label").textContent = t.label;
+        document.getElementById("btn-theme-idx").textContent = (STATE.themeIdx + 1) + "/10";
+      }
+
+      function updateClocks() {
+        var now = new Date();
+        var et = now.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
+        var utc = now.toISOString().slice(11, 16) + "Z";
+        var min = now.getUTCMinutes();
+        var sec = now.getUTCSeconds();
+        var live = min <= 5;
+        var countdown = live ? ("LIVE · " + (5 - min) + "m" + String(59 - sec).padStart(2, "0") + "s left") : ("Next in " + (60 - min) + "m");
+        document.getElementById("ftr-clock").textContent = et + " ET / " + utc + " · :00–:05 " + countdown;
+        document.getElementById("gd-clock-text").textContent = "GRID-DOWN · " + et + " ET / " + utc + " · " + countdown;
+        var pill = document.getElementById("gd-simplex-pill");
+        pill.classList.toggle("live", live);
+        pill.textContent = live ? "LIVE NOW (:00–:05) 146.520" : ":00–:05 SIMPLEX 146.520";
+        document.getElementById("ws-date").textContent = now.toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" }).toUpperCase();
+      }
+
+      function renderLabPlugins() {
+        var p = pack();
+        var box = document.getElementById("lab-plugins");
+        clear(box);
+        Object.keys(p.plugins).forEach(function (k) {
+          var lbl = el("label", { class: "toggle-chip" });
+          var cb = el("input", { type: "checkbox" });
+          cb.checked = !!p.plugins[k];
+          cb.addEventListener("change", function () {
+            p.plugins[k] = cb.checked;
+            applyPluginVisibility();
+            if (STATE.activeRoom) renderRoom();
+          });
+          lbl.appendChild(cb);
+          lbl.appendChild(el("span", null, k));
+          box.appendChild(lbl);
+        });
+      }
+
+      function applyPluginVisibility() {
+        var pl = pack().plugins;
+        document.getElementById("postcard-frame").hidden = !pl.postcard;
+        document.getElementById("tile-kitty").hidden = !pl.sideYard;
+        document.getElementById("tile-dog").hidden = !pl.sideYard;
+        document.getElementById("btn-basement-bar").hidden = !pl.basementHub;
+        document.getElementById("gazette-wrap").hidden = !pl.gazette;
+      }
+
+      /* 8. FRONT PAGE RENDERERS */
+      function renderPostcard() {
+        var p = pack();
+        var q = rStore("pc_quote", null) || p.postcard.quote;
+        document.getElementById("pc-eyebrow").textContent = "POSTCARD · PC-001 · " + p.meta.region.toUpperCase();
+        document.getElementById("pc-quote").textContent = "“" + q + "”";
+        document.getElementById("pc-sig").textContent = p.postcard.sig;
+        document.getElementById("pc-quote-input").value = q;
+        document.getElementById("pc-grid-line").textContent = p.meta.grid + " · Neighborhood Hub · Zero Tracking";
+        document.getElementById("ws-city").textContent = p.meta.cityUpper;
+        document.getElementById("ws-zip").textContent = p.meta.stateZip;
+
+        var lmSlot = document.getElementById("pc-landmark-slot");
+        clear(lmSlot);
+        lmSlot.appendChild(glyph(p.meta.landmarkGlyph, 21));
+        document.getElementById("pc-landmark-cap").textContent = p.meta.landmarkCap;
+
+        var notes = rStore("pc_notes", []);
+        document.getElementById("btn-pc-notes-toggle").textContent = "Porch notes (" + notes.length + ")";
+        var list = document.getElementById("pc-notes-list");
+        clear(list);
+        notes.forEach(function (n, idx) {
+          var row = el("div", { class: "pc-note-item" });
+          row.appendChild(el("span", null, n));
+          var rm = el("button", { type: "button", class: "link-btn", "aria-label": "Remove porch note" }, "×");
+          rm.addEventListener("click", function () {
+            var cur = rStore("pc_notes", []);
+            cur.splice(idx, 1);
+            wStore("pc_notes", cur);
+            renderPostcard();
+          });
+          row.appendChild(rm);
+          list.appendChild(row);
+        });
+      }
+
+      function renderCounts() {
+        var p = pack();
+        ["attic", "living", "bedroom", "kitchen", "garage", "kitty", "dog"].forEach(function (rid) {
+          var node = document.getElementById("act-" + rid);
+          if (!node) return;
+          var c = (p.rooms.chats[rid] || []).length + rStore("chat_" + rid, []).length;
+          var m = (p.rooms.meetups[rid] || []).length + rStore("meetups_" + rid, []).length;
+          node.textContent = c + " chat · " + m + " meetup" + (m === 1 ? "" : "s");
+        });
+      }
+
+      function getAllAds() {
+        var loc = rStore("gazette_ads", []).map(function (a, i) {
+          return Object.assign({}, a, { _local: i });
+        });
+        var base = (pack().gazette || []).map(function (a) {
+          return Object.assign({}, a, { _local: null });
+        });
+        return loc.concat(base);
+      }
+
+      function renderGazette() {
+        var wrap = document.getElementById("gazette-wrap");
+        clear(wrap);
+        var p = pack();
+        var ads = getAllAds();
+        var cityNice = p.meta.cityUpper.charAt(0) + p.meta.cityUpper.slice(1).toLowerCase();
+
+        var bar = el("button", {
+          type: "button",
+          class: "gazette-bar",
+          "aria-expanded": String(STATE.gazetteOpen),
+          "aria-controls": "gazette-sheet"
+        });
+        var bt = el("span", { class: "gazette-bar-title" });
+        bt.appendChild(glyph("gazette", 17));
+        bt.appendChild(el("span", null, "The " + cityNice + " Gazette · Classifieds"));
+        bar.appendChild(bt);
+        bar.appendChild(el("span", { class: "gazette-bar-sub" }, ads.length + " notices · " + (STATE.gazetteOpen ? "Close ▴" : "Open Edition ▾")));
+        bar.addEventListener("click", function () {
+          STATE.gazetteOpen = !STATE.gazetteOpen;
+          renderGazette();
+        });
+        wrap.appendChild(bar);
+
+        var sheet = el("div", { id: "gazette-sheet", class: "news-sheet" });
+        sheet.hidden = !STATE.gazetteOpen;
+        if (!STATE.gazetteOpen) {
+          wrap.appendChild(sheet);
+          return;
+        }
+
+        var mast = el("div", { class: "news-masthead" });
+        mast.appendChild(el("h2", { class: "news-title" }, "The " + p.meta.cityUpper + " Gazette — Classifieds"));
+        sheet.appendChild(mast);
+
+        var today = new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "long", month: "long", day: "numeric", year: "numeric" });
+        var dl = el("div", { class: "news-dateline" });
+        dl.appendChild(el("span", null, p.meta.stateZip + " (" + p.meta.grid + ")"));
+        dl.appendChild(el("span", null, today.toUpperCase()));
+        sheet.appendChild(dl);
+
+        var ed = el("div", { class: "news-editorial" });
+        ed.appendChild(el("span", { class: "uc-badge" }, "Under Construction"));
+        ed.appendChild(el("div", null, "Notice to Readers: Chronological, zero-tracking exchange. Notices stay in this browser while static and mesh sync are being built."));
+        sheet.appendChild(ed);
+
+        var ctrl = el("div", { class: "pill-row", style: "margin-bottom:0.55rem;" });
+        var allB = el("button", { type: "button", class: "btn" + (STATE.newsFilter === "all" ? " active" : "") }, "All");
+        allB.addEventListener("click", function () { STATE.newsFilter = "all"; renderGazette(); });
+        ctrl.appendChild(allB);
+        GAZETTE_CATS.forEach(function (c) {
+          var b = el("button", { type: "button", class: "btn" + (STATE.newsFilter === c.id ? " active" : "") }, c.label);
+          b.addEventListener("click", function () { STATE.newsFilter = c.id; renderGazette(); });
+          ctrl.appendChild(b);
+        });
+        var placeB = el("button", { type: "button", class: "btn btn-primary" }, STATE.newsFormOpen ? "Close Form" : "Place a Notice");
+        placeB.addEventListener("click", function () { STATE.newsFormOpen = !STATE.newsFormOpen; renderGazette(); });
+        var copyB = el("button", { type: "button", class: "btn" }, "Copy Plain-Text Edition");
+        copyB.addEventListener("click", function () {
+          var lines = ["THE " + p.meta.cityUpper + " GAZETTE (" + p.meta.grid + ")"];
+          getAllAds().forEach(function (a) {
+            lines.push("[" + a.cat + "] " + a.lead + "— " + a.body + " (" + a.handle + (fmtUid(a.uid) ? " " + fmtUid(a.uid) : "") + ", " + a.area + ")");
+          });
+          copyPlain(lines.join("\n"), "Copied Gazette plain-text edition.");
+        });
+        ctrl.appendChild(placeB);
+        ctrl.appendChild(copyB);
+        sheet.appendChild(ctrl);
+
+        if (STATE.newsFormOpen) {
+          var mem = getMember();
+          var fbox = el("div", { class: "info-box" });
+          var g = el("div", { class: "split-desk" });
+          var cSel = el("select", { class: "field-select", "aria-label": "Classified category" });
+          GAZETTE_CATS.forEach(function (c) { cSel.appendChild(el("option", { value: c.id }, c.label)); });
+          var lInp = el("input", { class: "field-input", "aria-label": "Bold lead-in word", placeholder: "Lead-in (e.g., FREE, FOR TRADE)" });
+          var wInp = el("input", { class: "field-input", "aria-label": "Handle", placeholder: "Handle", value: mem ? mem.handle : "" });
+          var aInp = el("input", { class: "field-input", "aria-label": "Neighborhood", placeholder: "General area (no street address)" });
+          g.appendChild(cSel); g.appendChild(lInp); g.appendChild(wInp); g.appendChild(aInp);
+          fbox.appendChild(g);
+          var bInp = el("textarea", { class: "field-textarea", rows: "2", style: "margin-top:0.4rem;", "aria-label": "Notice details", placeholder: "Plain-text notice..." });
+          fbox.appendChild(bInp);
+          var sub = el("button", { type: "button", class: "btn btn-primary", style: "margin-top:0.4rem;" }, "Publish Notice");
+          sub.addEventListener("click", function () {
+            if (!bInp.value.trim()) return;
+            var m = getMember();
+            var h = wInp.value.trim() || (m ? m.handle : "Neighbor");
+            var cur = rStore("gazette_ads", []);
+            cur.unshift({
+              cat: cSel.value,
+              lead: (lInp.value.trim() || "NOTICE").toUpperCase(),
+              body: bInp.value.trim(),
+              handle: h,
+              uid: m && h === m.handle ? m.id : null,
+              vouch: m && m.vouched_by ? "+" : "",
+              area: aInp.value.trim() || p.meta.region
+            });
+            wStore("gazette_ads", cur.slice(0, 40));
+            STATE.newsFormOpen = false;
+            renderGazette();
+          });
+          fbox.appendChild(sub);
+          sheet.appendChild(fbox);
+        }
+
+        var cols = el("div", { class: "news-columns" });
+        var cats = STATE.newsFilter === "all" ? GAZETTE_CATS : GAZETTE_CATS.filter(function (c) { return c.id === STATE.newsFilter; });
+        cats.forEach(function (cat) {
+          var list = ads.filter(function (a) { return a.cat === cat.id; });
+          if (!list.length) return;
+          cols.appendChild(el("div", { class: "news-cat-banner" }, cat.label));
+          list.forEach(function (ad) {
+            var art = el("article", { class: "news-ad" });
+            var body = el("div");
+            body.appendChild(el("span", { class: "news-lead" }, ad.lead + "— "));
+            body.appendChild(document.createTextNode(ad.body));
+            art.appendChild(body);
+            var meta = el("div", { class: "news-ad-meta" });
+            var left = el("span", { style: "display:inline-flex;align-items:baseline;gap:0.28rem;" });
+            left.appendChild(userSig(ad.handle, ad.uid, ad.vouch));
+            left.appendChild(el("span", null, "· " + ad.area));
+            meta.appendChild(left);
+            if (ad._local !== null) {
+              var rm = el("button", { type: "button", class: "link-btn", "aria-label": "Remove notice" }, "[Remove]");
+              rm.addEventListener("click", function () {
+                var cur = rStore("gazette_ads", []);
+                cur.splice(ad._local, 1);
+                wStore("gazette_ads", cur);
+                renderGazette();
+              });
+              meta.appendChild(rm);
+            }
+            art.appendChild(meta);
+            cols.appendChild(art);
+          });
+        });
+        sheet.appendChild(cols);
+
+        var colo = el("div", { class: "news-colophon" });
+        colo.appendChild(el("span", null, "* Steward · + Vouched in person · Zero Ad Tech"));
+        var press = el("button", { type: "button", class: "btn", style: "font-family:var(--font-mono);font-size:0.66rem;" }, "PRESS PROOF · TYPE NO. 84");
+        press.addEventListener("click", function () {
+          var on = document.documentElement.getAttribute("data-newsproof") !== "true";
+          document.documentElement.setAttribute("data-newsproof", String(on));
+          findEgg("egg-press", "Linotype proof frame " + (on ? "on" : "off") + ".");
+        });
+        colo.appendChild(press);
+        sheet.appendChild(colo);
+        wrap.appendChild(sheet);
+      }
+
+      function renderFooter() {
+        var p = pack();
+        document.getElementById("ftr-operator").textContent = p.meta.callsign + " · " + p.meta.email + " · " + p.meta.grid;
+        var links = document.getElementById("ftr-links");
+        clear(links);
+        (p.radio.links || []).forEach(function (l) {
+          links.appendChild(el("a", {
+            href: l.href,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            "data-requires-internet": "true"
+          }, l.label + " (Internet required)"));
+        });
+      }
+
+      function loadPack(id) {
+        if (!PLACE_PACKS[id]) return;
+        STATE.packId = id;
+        var p = pack();
+        document.getElementById("brand-callsign").textContent = p.meta.callsign;
+        document.getElementById("brand-grid").textContent = p.meta.grid + " · " + p.meta.zip;
+        var hlm = document.getElementById("hdr-landmark-btn");
+        clear(hlm);
+        hlm.appendChild(glyph(p.meta.landmarkGlyph, 18));
+        var st = document.getElementById("pc-stamp-slot");
+        clear(st);
+        st.appendChild(glyph("stamp", 28));
+        document.querySelectorAll(".tile-glyph-slot[data-glyph]").forEach(function (slot) {
+          clear(slot);
+          slot.appendChild(glyph(slot.getAttribute("data-glyph"), 19));
+        });
+        var savedTheme = rStore("theme", "gamble84");
+        var ti = ARCH_THEMES.findIndex(function (t) { return t.id === savedTheme; });
+        setTheme(ti >= 0 ? ti : 0);
+        renderLabPlugins();
+        applyPluginVisibility();
+        renderPostcard();
+        renderCounts();
+        renderGazette();
+        renderEggs();
+        renderFooter();
+        if (STATE.activeRoom) renderRoom();
+      }
+
+      /* 9. ROOM WIDGETS */
+      function noteBox(parent, key, heading, placeholder, max) {
+        var cap = max || 30;
+        var box = el("div", { class: "info-box" });
+        box.appendChild(el("label", { class: "field-label", for: "n-" + key }, heading));
+        var r = el("div", { style: "display:flex;gap:0.36rem;" });
+        var inp = el("input", { id: "n-" + key, class: "field-input", placeholder: placeholder });
+        var btn = el("button", { type: "button", class: "btn btn-primary" }, "Save");
+        r.appendChild(inp); r.appendChild(btn); box.appendChild(r);
+        var list = el("div", { class: "item-list" });
+        function draw() {
+          clear(list);
+          var items = rStore("note_" + key, []);
+          items.forEach(function (t, i) {
+            var row = el("div", { class: "item-row" });
+            row.appendChild(el("span", null, t));
+            var rm = el("button", { type: "button", class: "btn-top" }, "Remove");
+            rm.addEventListener("click", function () {
+              var cur = rStore("note_" + key, []);
+              cur.splice(i, 1);
+              wStore("note_" + key, cur);
+              draw();
+            });
+            row.appendChild(rm);
+            list.appendChild(row);
+          });
+        }
+        btn.addEventListener("click", function () {
+          if (!inp.value.trim()) return;
+          var cur = rStore("note_" + key, []);
+          cur.unshift(inp.value.trim());
+          wStore("note_" + key, cur.slice(0, cap));
+          inp.value = "";
+          draw();
+        });
+        box.appendChild(list);
+        parent.appendChild(box);
+        draw();
+      }
+
+      function renderChat(parent, rid) {
+        var p = pack();
+        var mem = getMember();
+        var box = el("div", { class: "info-box" });
+        box.appendChild(el("span", { class: "uc-badge" }, "Live Sync: Under Construction"));
+        box.appendChild(el("strong", { style: "display:block;margin-bottom:0.3rem;" }, ROOM_META[rid].channel + " · Chronological Chat"));
+        var log = el("div", { class: "chat-log", "aria-live": "polite" });
+        (p.rooms.chats[rid] || []).concat(rStore("chat_" + rid, [])).forEach(function (m) {
+          var line = el("div", { class: "chat-line" });
+          line.appendChild(el("span", { class: "chat-ts" }, "[" + m.ts + "]"));
+          line.appendChild(userSig(m.who, m.uid, m.vouch));
+          line.appendChild(document.createTextNode(" " + m.msg));
+          log.appendChild(line);
+        });
+        box.appendChild(log);
+        var g = el("div", { class: "split-desk" });
+        var wInp = el("input", { class: "field-input mono", "aria-label": "Chat handle", placeholder: "Handle", value: mem ? mem.handle : "" });
+        var mRow = el("div", { style: "display:flex;gap:0.36rem;" });
+        var mInp = el("input", { class: "field-input", "aria-label": "Chat message", placeholder: "Write to " + ROOM_META[rid].channel + "..." });
+        var send = el("button", { type: "button", class: "btn btn-primary" }, "Send");
+        mRow.appendChild(mInp); mRow.appendChild(send);
+        g.appendChild(wInp); g.appendChild(mRow);
+        box.appendChild(g);
+        send.addEventListener("click", function () {
+          if (!mInp.value.trim()) return;
+          var m = getMember();
+          var who = wInp.value.trim() || (m ? m.handle : "Neighbor");
+          var ts = new Date().toLocaleTimeString("en-US", { hour12: false, hour: "2-digit", minute: "2-digit" });
+          var cur = rStore("chat_" + rid, []);
+          cur.push({ ts: ts, who: who, uid: m && who === m.handle ? m.id : null, vouch: m && m.vouched_by ? "+" : "", msg: mInp.value.trim() });
+          wStore("chat_" + rid, cur.slice(-50));
+          renderCounts();
+          renderRoom();
+        });
+        parent.appendChild(box);
+      }
+
+      function renderMeetups(parent, rid) {
+        var p = pack();
+        var box = el("div", { class: "info-box" });
+        box.appendChild(el("span", { class: "uc-badge" }, "Live RSVP Sync: Under Construction"));
+        box.appendChild(el("strong", { style: "display:block;margin-bottom:0.2rem;" }, "IRL Meetups (" + p.meta.region + ")"));
+        box.appendChild(el("div", { style: "font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;" }, "Public venues only · Accessibility noted · Bring a check-in buddy."));
+        var rsvps = rStore("rsvps", {});
+        var list = el("div", { class: "item-list" });
+        (p.rooms.meetups[rid] || []).concat(rStore("meetups_" + rid, [])).forEach(function (m) {
+          var going = !!rsvps[m.id];
+          var row = el("div", { class: "item-row" });
+          var d = el("div");
+          d.appendChild(el("strong", null, m.title));
+          d.appendChild(el("div", { style: "font-size:0.76rem;color:var(--muted);" }, m.when + " · " + m.where + " · " + m.access + " (" + (m.count + (going ? 1 : 0)) + "/" + m.cap + ")"));
+          row.appendChild(d);
+          var btn = el("button", { type: "button", class: "btn-top" + (going ? " active" : "") }, going ? "Counted In ✓" : "Count Me In");
+          btn.addEventListener("click", function () {
+            var next = rStore("rsvps", {});
+            next[m.id] = !next[m.id];
+            wStore("rsvps", next);
+            renderRoom();
+          });
+          row.appendChild(btn);
+          list.appendChild(row);
+        });
+        box.appendChild(list);
+        parent.appendChild(box);
+      }
+
+      /* WEB CRYPTO AES-GCM JOURNAL */
+      function b64e(bytes) {
+        var s = "";
+        bytes.forEach(function (b) { s += String.fromCharCode(b); });
+        return btoa(s);
+      }
+      function b64d(b64) {
+        var s = atob(b64);
+        var u = new Uint8Array(s.length);
+        for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+        return u;
+      }
+      function renderJournal(parent) {
+        var box = el("div", { class: "info-box" });
+        box.appendChild(el("strong", { style: "display:block;margin-bottom:0.25rem;" }, "Encrypted Journal (Web Crypto AES-GCM + PBKDF2)"));
+        var txt = el("textarea", { class: "field-textarea", rows: "3", "aria-label": "Journal text", placeholder: "Write privately..." });
+        txt.value = rStore("j_draft", "");
+        txt.addEventListener("input", function () { wStore("j_draft", txt.value); });
+        var pass = el("input", { type: "password", class: "field-input", style: "margin-top:0.38rem;", "aria-label": "Encryption passphrase", placeholder: "Passphrase (never stored)" });
+        var out = el("textarea", { class: "field-textarea mono", rows: "2", style: "margin-top:0.38rem;", "aria-label": "Encrypted JSON vault", placeholder: "Encrypted JSON appears here..." });
+        out.value = rStore("j_cipher", "");
+        var st = el("div", { class: "mono", style: "font-size:0.74rem;color:var(--link);margin-top:0.35rem;" });
+        var row = el("div", { class: "pill-row", style: "margin-top:0.4rem;" });
+        var encB = el("button", { type: "button", class: "btn btn-primary" }, "Encrypt");
+        var decB = el("button", { type: "button", class: "btn" }, "Decrypt");
+        var expB = el("button", { type: "button", class: "btn" }, "Export JSON");
+        encB.addEventListener("click", async function () {
+          if (!window.crypto || !crypto.subtle) { st.textContent = "Web Crypto requires HTTPS or localhost."; return; }
+          if (!pass.value || !txt.value.trim()) { st.textContent = "Enter text and passphrase."; return; }
+          try {
+            var salt = crypto.getRandomValues(new Uint8Array(16));
+            var iv = crypto.getRandomValues(new Uint8Array(12));
+            var keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass.value), "PBKDF2", false, ["deriveKey"]);
+            var key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 100000, hash: "SHA-256" }, keyMat, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+            var ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, new TextEncoder().encode(txt.value));
+            var bundle = JSON.stringify({ v: 1, alg: "AES-GCM", salt: b64e(salt), iv: b64e(iv), ct: b64e(new Uint8Array(ct)) });
+            out.value = bundle;
+            wStore("j_cipher", bundle);
+            st.textContent = "Encrypted locally.";
+          } catch (e) { st.textContent = "Encrypt error: " + e.message; }
+        });
+        decB.addEventListener("click", async function () {
+          if (!window.crypto || !crypto.subtle) { st.textContent = "Web Crypto requires HTTPS or localhost."; return; }
+          if (!pass.value || !out.value.trim()) { st.textContent = "Enter passphrase and JSON vault."; return; }
+          try {
+            var obj = JSON.parse(out.value.trim());
+            var keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass.value), "PBKDF2", false, ["deriveKey"]);
+            var key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64d(obj.salt), iterations: 100000, hash: "SHA-256" }, keyMat, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+            var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(obj.iv) }, key, b64d(obj.ct));
+            txt.value = new TextDecoder().decode(pt);
+            st.textContent = "Decrypted.";
+          } catch (e) { st.textContent = "Decrypt failed — check passphrase."; }
+        });
+        expB.addEventListener("click", function () {
+          if (!out.value.trim()) return;
+          try { dlJson("ko-encrypted-journal.json", JSON.parse(out.value)); } catch (e) {}
+        });
+        row.appendChild(encB); row.appendChild(decB); row.appendChild(expB);
+        box.appendChild(txt); box.appendChild(pass); box.appendChild(row); box.appendChild(out); box.appendChild(st);
+        parent.appendChild(box);
+      }
+
+      /* GARAGE FIELD GAMES */
+      function renderFieldGames(parent) {
+        var p = pack();
+        if (!p.plugins.fieldGames) {
+          parent.appendChild(el("div", { class: "info-box" }, "Field Games plugin is disabled in Lab."));
+          return;
+        }
+        /* (a) VHF Fox Hunt */
+        var fox = el("div", { class: "info-box" });
+        fox.appendChild(el("strong", { style: "display:block;margin-bottom:0.2rem;" }, "1. VHF Fox Hunt (0–355°)"));
+        var diff = Math.min(Math.abs(STATE.foxBearing - STATE.foxTarget), 360 - Math.abs(STATE.foxBearing - STATE.foxTarget));
+        var rawSig = Math.max(0, Math.cos((diff * Math.PI) / 180));
+        var shaped = STATE.foxAtten ? Math.pow(rawSig, 4) : Math.pow(rawSig, 1.4);
+        var lit = Math.max(1, Math.round(shaped * 12));
+        var meter = el("div", { class: "smeter-bar" });
+        for (var i = 1; i <= 12; i++) meter.appendChild(el("div", { class: "smeter-seg" + (i <= lit ? " lit" : "") + (i >= 10 && i <= lit ? " peak" : "") }));
+        fox.appendChild(meter);
+        fox.appendChild(el("label", { class: "field-label mono", for: "fox-rng" }, "Yagi Bearing: " + STATE.foxBearing + "° · Signal " + lit + "/12"));
+        var rng = el("input", { id: "fox-rng", type: "range", min: "0", max: "355", step: "5", value: String(STATE.foxBearing), style: "width:100%;" });
+        rng.addEventListener("input", function () { STATE.foxBearing = Number(rng.value); renderRoom(); });
+        fox.appendChild(rng);
+        var fr = el("div", { class: "pill-row", style: "margin-top:0.4rem;" });
+        var att = el("button", { type: "button", class: "btn" + (STATE.foxAtten ? " active" : "") }, STATE.foxAtten ? "-20 dB: ON" : "-20 dB: OFF");
+        att.addEventListener("click", function () { STATE.foxAtten = !STATE.foxAtten; renderRoom(); });
+        var guess = el("button", { type: "button", class: "btn btn-primary" }, "Guess Bearing");
+        guess.addEventListener("click", function () {
+          if (diff <= 15) { STATE.foxFound = true; toast("Fox Found!", "Locked within " + diff + "° of " + STATE.foxTarget + "°."); }
+          else toast("Keep Sweeping", "Try toggling -20 dB near the peak.");
+          renderRoom();
+        });
+        var rst = el("button", { type: "button", class: "btn" }, "New Fox");
+        rst.addEventListener("click", function () { STATE.foxTarget = Math.floor(Math.random() * 72) * 5; STATE.foxFound = false; renderRoom(); });
+        fr.appendChild(att); fr.appendChild(guess); fr.appendChild(rst);
+        fox.appendChild(fr);
+        parent.appendChild(fox);
+
+        /* (b) Mesh Meet 3-Hop Builder */
+        var mesh = el("div", { class: "info-box" });
+        mesh.appendChild(el("strong", { style: "display:block;margin-bottom:0.2rem;" }, "2. Mesh Meet — 3-Hop Ridge Relay Builder"));
+        var hr = el("div", { class: "pill-row" });
+        ["Hop 1: Porch", "Hop 2: Ridge Solar", "Hop 3: Town Hub"].forEach(function (lbl, idx) {
+          var b = el("button", { type: "button", class: "btn" + (STATE.meshHops[idx] ? " active" : "") }, lbl + (STATE.meshHops[idx] ? " [ON]" : " [OFF]"));
+          b.addEventListener("click", function () { STATE.meshHops[idx] = !STATE.meshHops[idx]; renderRoom(); });
+          hr.appendChild(b);
+        });
+        mesh.appendChild(hr);
+        var cnt = STATE.meshHops.filter(Boolean).length;
+        mesh.appendChild(el("div", { class: "mono", style: "margin-top:0.38rem;font-size:0.75rem;color:var(--link);" }, cnt === 3 ? "3/3 nodes linked — basin path open." : cnt + "/3 nodes active — add a ridge relay for full path."));
+        parent.appendChild(mesh);
+
+        /* (c) RF Capture the Flag (3 CW/band-plan puzzles) */
+        var ctf = el("div", { class: "info-box" });
+        var pz = p.radio.ctfPuzzles[STATE.ctfIdx % p.radio.ctfPuzzles.length];
+        ctf.appendChild(el("strong", { style: "display:block;margin-bottom:0.2rem;" }, "3. RF Capture the Flag (Puzzle " + (STATE.ctfIdx + 1) + "/3)"));
+        ctf.appendChild(el("div", null, pz.prompt));
+        ctf.appendChild(el("div", { class: "mono", style: "font-size:1.05rem;color:var(--accent);margin:0.3rem 0;" }, pz.code));
+        var cr = el("div", { class: "pill-row" });
+        var cInp = el("input", { class: "field-input mono", style: "max-width:11rem;", "aria-label": "CTF answer", placeholder: "Answer..." });
+        var cBtn = el("button", { type: "button", class: "btn btn-primary" }, "Submit");
+        var nBtn = el("button", { type: "button", class: "btn" }, "Next Puzzle");
+        cBtn.addEventListener("click", function () {
+          if (cInp.value.trim().toUpperCase() === pz.answer.toUpperCase()) {
+            findEgg("egg-garage", "Solved RF puzzle (" + pz.answer + ")!");
+          } else {
+            toast("Try Again", "Check the band plan or Morse spacing.");
+          }
+        });
+        nBtn.addEventListener("click", function () { STATE.ctfIdx = (STATE.ctfIdx + 1) % p.radio.ctfPuzzles.length; renderRoom(); });
+        cr.appendChild(cInp); cr.appendChild(cBtn); cr.appendChild(nBtn);
+        ctf.appendChild(cr);
+        parent.appendChild(ctf);
+      }
+
+      /* 10. ROOM NAVIGATION & RENDERER */
+      function openRoom(rid, mode, tabIdx) {
+        if (!ROOM_META[rid]) return;
+        STATE.activeRoom = rid;
+        STATE.roomMode = mode || "tabs";
+        STATE.tabIdx = tabIdx || 0;
+        document.getElementById("front-view").hidden = true;
+        document.getElementById("room-view").hidden = false;
+        renderHopper();
+        renderRoom();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      function goHome() {
+        STATE.activeRoom = null;
+        document.getElementById("room-view").hidden = true;
+        document.getElementById("front-view").hidden = false;
+        renderCounts();
+        renderGazette();
+      }
+      function renderHopper() {
+        var h = document.getElementById("room-hopper");
+        clear(h);
+        var pl = pack().plugins;
+        Object.keys(ROOM_META).forEach(function (rid) {
+          if ((rid === "kitty" || rid === "dog") && !pl.sideYard) return;
+          if (rid === "basement" && !pl.basementHub) return;
+          var b = el("button", { type: "button", class: "rail-btn" + (STATE.activeRoom === rid ? " active" : "") });
+          b.appendChild(glyph(ROOM_META[rid].glyph, 16));
+          b.appendChild(el("span", null, ROOM_META[rid].name));
+          b.addEventListener("click", function () { openRoom(rid, "tabs", 0); });
+          h.appendChild(b);
+        });
+      }
+
+      function renderRoom() {
+        var rid = STATE.activeRoom;
+        if (!rid) return;
+        var p = pack();
+        var meta = ROOM_META[rid];
+        var stage = document.getElementById("room-stage");
+        clear(stage);
+
+        var moods = ARTIST_MOODS[rid] || [];
+        var mi = rStore("mood_" + rid, 0);
+        stage.style.setProperty("--room-accent", moods[mi] ? moods[mi].c : "var(--accent)");
+
+        var head = el("div", { class: "stage-head" });
+        var left = el("div");
+        var trow = el("div", { style: "display:inline-flex;align-items:center;gap:0.45rem;" });
+        if (rid === "kitty" || rid === "dog") {
+          var eb = el("button", { type: "button", class: "btn-top", style: "padding:0.2rem;", title: "Yard secret" });
+          eb.appendChild(glyph(meta.glyph, 20));
+          eb.addEventListener("click", function () {
+            findEgg("egg-yard", rid === "kitty" ? "25 Hz purr resonance — calm and restorative." : "Three short trail whistles = regroup at trailhead.");
+          });
+          trow.appendChild(eb);
+        } else {
+          trow.appendChild(glyph(meta.glyph, 21));
+        }
+        trow.appendChild(el("h2", { class: "stage-title" }, meta.name));
+        left.appendChild(trow);
+        left.appendChild(el("p", { class: "stage-sub" }, meta.sub));
+        head.appendChild(left);
+
+        var mBar = el("div", { class: "pill-row" });
+        moods.forEach(function (m, i) {
+          var mc = el("button", { type: "button", class: "mood-chip" + (i === mi ? " active" : "") }, m.label);
+          mc.addEventListener("click", function () { wStore("mood_" + rid, i); renderRoom(); });
+          mBar.appendChild(mc);
+        });
+        head.appendChild(mBar);
+        stage.appendChild(head);
+
+        var modeBar = el("div", { class: "pill-row", style: "margin-bottom:0.7rem;" });
+        [["tabs", "Area Tabs"], ["chat", "90s Chat (" + meta.channel + ")"], ["meetups", "IRL Meetups"]].forEach(function (pair) {
+          var mb = el("button", { type: "button", class: "btn" + (STATE.roomMode === pair[0] ? " active" : "") }, pair[1]);
+          mb.addEventListener("click", function () { STATE.roomMode = pair[0]; renderRoom(); });
+          modeBar.appendChild(mb);
+        });
+        stage.appendChild(modeBar);
+
+        if (STATE.roomMode === "chat") { renderChat(stage, rid); return; }
+        if (STATE.roomMode === "meetups") { renderMeetups(stage, rid); return; }
+
+        var tabs = ROOM_TABS[rid] || [];
+        var tBar = el("div", { class: "corner-tabs", role: "tablist" });
+        tabs.forEach(function (lbl, i) {
+          var tb = el("button", { type: "button", role: "tab", "aria-selected": String(STATE.tabIdx === i), class: "corner-tab" + (STATE.tabIdx === i ? " active" : "") }, lbl);
+          tb.addEventListener("click", function () { STATE.tabIdx = i; renderRoom(); });
+          tBar.appendChild(tb);
+        });
+        stage.appendChild(tBar);
+
+        var ci = STATE.tabIdx;
+
+        if (rid === "attic") {
+          if (ci === 3) {
+            var hb = el("div", { class: "info-box" });
+            (p.radio.links || []).filter(function (l) { return l.label.indexOf("Atlas") !== -1; }).forEach(function (l) {
+              hb.appendChild(el("a", { href: l.href, target: "_blank", rel: "noopener noreferrer", "data-requires-internet": "true" }, l.label + " (Internet required)"));
+            });
+            stage.appendChild(hb);
+            noteBox(stage, "attic_hist", "Local History & Lineage Notes", "Add a neighborhood memory...");
+          } else if (ci === 4) {
+            var tb = el("div", { class: "info-box" });
+            var btn84 = el("button", { type: "button", class: "btn btn-primary", style: "margin-bottom:0.45rem;" }, "Inspect 1984 Time-Capsule");
+            btn84.addEventListener("click", function () { findEgg("egg-attic", p.curiosities.trunkNote); });
+            tb.appendChild(btn84);
+            var found = rStore("eggs", []);
+            tb.appendChild(el("div", { class: "mono", style: "font-size:0.75rem;" }, "Curiosities discovered: " + found.length + " / 9"));
+            stage.appendChild(tb);
+          } else {
+            noteBox(stage, "attic_" + ci, tabs[ci], "Save a local note or 3-day outage reminder...");
+          }
+        } else if (rid === "living") {
+          if (ci === 0) renderChat(stage, "living");
+          else if (ci === 1) {
+            var wb = el("div", { class: "info-box" });
+            wb.appendChild(el("strong", { style: "display:block;margin-bottom:0.2rem;" }, "Signals From the Basin — Ch. 01 Teaser"));
+            wb.appendChild(el("div", { style: "font-style:italic;color:var(--muted);" }, "When the glass towers went quiet, the valley didn't go dark — it remembered how to listen."));
+            stage.appendChild(wb);
+            noteBox(stage, "living_draft", "Local Writer's Draft Pad", "Write a paragraph...");
+          } else if (ci === 2) {
+            if (!p.plugins.audioDeck) {
+              stage.appendChild(el("div", { class: "info-box" }, "Audio Deck plugin is disabled in Lab."));
+            } else {
+              var ab = el("div", { class: "info-box" });
+              var row = el("div", { class: "pill-row" });
+              var fl = el("label", { for: "aud-file", class: "btn btn-primary", style: "cursor:pointer;" }, "Load Local WAV / MP3");
+              var fi = el("input", { id: "aud-file", type: "file", accept: "audio/*", class: "sr-only" });
+              fi.addEventListener("change", function () {
+                var f = fi.files && fi.files[0];
+                if (!f) return;
+                if (STATE.audioUrl) URL.revokeObjectURL(STATE.audioUrl);
+                STATE.audioUrl = URL.createObjectURL(f);
+                STATE.audioName = f.name;
+                renderRoom();
+              });
+              var cue = el("button", { type: "button", class: "btn" }, "Hi-Fi Spool Cue");
+              cue.addEventListener("click", function () { findEgg("egg-hifi", "Tape bias locked for warm analog listening."); });
+              row.appendChild(fl); row.appendChild(fi); row.appendChild(cue);
+              ab.appendChild(row);
+              if (STATE.audioUrl) {
+                ab.appendChild(el("div", { class: "mono", style: "font-size:0.74rem;margin:0.35rem 0;" }, STATE.audioName));
+                ab.appendChild(el("audio", { controls: "", src: STATE.audioUrl, style: "width:100%;" }));
+              }
+              if (p.radio.playlistHref) {
+                var plWrap = el("div", { style: "margin-top:0.5rem;" });
+                plWrap.appendChild(el("a", { href: p.radio.playlistHref, target: "_blank", rel: "noopener noreferrer", "data-requires-internet": "true" }, p.radio.playlistLabel + " (Internet required)"));
+                ab.appendChild(plWrap);
+              }
+              stage.appendChild(ab);
+            }
+          } else if (ci === 3) {
+            var eb = el("div", { class: "info-box" });
+            eb.appendChild(el("strong", { style: "display:block;margin-bottom:0.3rem;" }, "16×12 Monochrome Foxfire Sketchpad"));
+            var grid = el("div", { class: "etch-grid" });
+            var data = rStore("etch", Array(192).fill(0));
+            for (var i = 0; i < 192; i++) {
+              (function (idx) {
+                var cell = el("button", { type: "button", class: "etch-cell" + (data[idx] ? " on" : ""), "aria-label": "Pixel " + (idx + 1) });
+                cell.addEventListener("click", function () {
+                  var cur = rStore("etch", Array(192).fill(0));
+                  cur[idx] = cur[idx] ? 0 : 1;
+                  wStore("etch", cur);
+                  cell.classList.toggle("on", !!cur[idx]);
+                });
+                grid.appendChild(cell);
+              })(i);
+            }
+            eb.appendChild(grid);
+            var er = el("div", { class: "pill-row", style: "margin-top:0.45rem;" });
+            var clr = el("button", { type: "button", class: "btn" }, "Clear");
+            clr.addEventListener("click", function () { wStore("etch", Array(192).fill(0)); renderRoom(); });
+            var cpA = el("button", { type: "button", class: "btn btn-primary" }, "Copy ASCII");
+            cpA.addEventListener("click", function () {
+              var cur = rStore("etch", Array(192).fill(0));
+              var lines = [];
+              for (var r = 0; r < 12; r++) {
+                var s = "";
+                for (var c = 0; c < 16; c++) s += cur[r * 16 + c] ? "#" : ".";
+                lines.push(s);
+              }
+              copyPlain(lines.join("\n"), "Copied 16×12 ASCII sketch.");
+            });
+            er.appendChild(clr); er.appendChild(cpA); eb.appendChild(er);
+            stage.appendChild(eb);
+          } else {
+            noteBox(stage, "living_table", "Coffee Table Notes", "Leave a link, poem, or conversation starter...");
+          }
+        } else if (rid === "bedroom") {
+          if (ci === 2) renderJournal(stage);
+          else if (ci === 3) {
+            var lb = el("div", { class: "info-box" });
+            var lr = el("div", { class: "pill-row" });
+            var fBtn = el("button", { type: "button", class: "btn" }, "Toggle Font (Sans / Serif / Mono)");
+            fBtn.addEventListener("click", function () {
+              if (document.body.classList.contains("font-serif")) { document.body.classList.remove("font-serif"); document.body.classList.add("font-mono"); }
+              else if (document.body.classList.contains("font-mono")) { document.body.classList.remove("font-mono"); }
+              else document.body.classList.add("font-serif");
+              findEgg("egg-bedroom", "Night-owl reading comfort adjusted.");
+            });
+            var spBtn = el("button", { type: "button", class: "btn" }, "Toggle Wide Spacing");
+            spBtn.addEventListener("click", function () { document.body.classList.toggle("spacing-wide"); findEgg("egg-bedroom", "Line spacing adjusted for calm reading."); });
+            var rmBtn = el("button", { type: "button", class: "btn" }, "Reduced Motion");
+            rmBtn.addEventListener("click", function () { document.body.classList.toggle("reduced-motion"); findEgg("egg-bedroom", "Reduced motion toggled."); });
+            lr.appendChild(fBtn); lr.appendChild(spBtn); lr.appendChild(rmBtn);
+            lb.appendChild(lr);
+            stage.appendChild(lb);
+          } else {
+            noteBox(stage, "bed_" + ci, tabs[ci], "Save a quiet book title or reflection...");
+          }
+        } else if (rid === "kitchen") {
+          if (ci === 0) {
+            var kb = el("div", { class: "info-box" });
+            kb.appendChild(el("strong", { style: "display:block;margin-bottom:0.25rem;" }, "Kitchen Table — Hybrid Identity Neighbor Card"));
+            var mem = getMember();
+            if (mem) {
+              var stp = el("div", { style: "display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;" });
+              stp.appendChild(userSig(mem.handle, mem.id, mem.vouched_by ? "+" : ""));
+              stp.appendChild(el("span", { class: "mono", style: "font-size:0.72rem;color:var(--muted);" }, "Joined " + mem.joined + " · { id, handle, vouched_by, joined }"));
+              kb.appendChild(stp);
+            } else {
+              var kg = el("div", { class: "split-desk" });
+              var hInp = el("input", { class: "field-input mono", "aria-label": "Neighbor handle", placeholder: "Handle (e.g., BanjoHiker)" });
+              var iInp = el("input", { class: "field-input", "aria-label": "One-line intro", placeholder: "One-line hello for the table..." });
+              kg.appendChild(hInp); kg.appendChild(iInp);
+              kb.appendChild(kg);
+              var cBtn = el("button", { type: "button", class: "btn btn-primary", style: "margin-top:0.4rem;" }, "Post Hello & Claim #00xx Card");
+              cBtn.addEventListener("click", function () {
+                var h = hInp.value.trim().replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 20);
+                if (h.length < 2 || iInp.value.trim().length < 4) { toast("Quick Check", "Enter a handle and a brief one-line hello."); return; }
+                var nid = Number(rStore("next_id", p.nextMemberId || 42));
+                var now = new Date();
+                var m = { id: nid, handle: h, vouched_by: null, joined: now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") };
+                wStore("member", m);
+                wStore("next_id", nid + 1);
+                var cur = rStore("chat_kitchen", []);
+                cur.push({ ts: now.toLocaleTimeString("en-US", { hour12: false, hour: "2-digit", minute: "2-digit" }), who: m.handle, uid: m.id, vouch: "", msg: iInp.value.trim() });
+                wStore("chat_kitchen", cur.slice(-50));
+                findEgg("egg-kitchen", "Claimed " + m.handle + " " + fmtUid(m.id) + "!");
+                renderRoom();
+              });
+              kb.appendChild(cBtn);
+            }
+            var kh = el("div", { style: "margin-top:0.65rem;padding-top:0.5rem;border-top:1px dashed var(--border-soft);font-size:0.78rem;color:var(--muted);" });
+            kh.appendChild(el("span", { class: "uc-badge" }, "Under Construction"));
+            kh.appendChild(el("div", null, "Keyholders ($24–$36/yr voluntary sustainability): Core rooms and Basement stay free forever with zero ads or tracking."));
+            kb.appendChild(kh);
+            stage.appendChild(kb);
+          } else if (ci === 3) {
+            noteBox(stage, "fridge", "Fridge Door (Max 8 pinned slips)", "Pin a short neighborhood notice...", 8);
+          } else {
+            noteBox(stage, "kit_" + ci, tabs[ci], "Add a recipe, tea note, or sharing pot item...");
+          }
+        } else if (rid === "garage") {
+          if (ci === 0) {
+            var rb = el("div", { class: "info-box" });
+            rb.appendChild(el("strong", { style: "display:block;margin-bottom:0.25rem;" }, "Radio Workbench — Verify Tones & Offsets Before TX"));
+            var tbl = el("table", { class: "data-table" });
+            var tb = el("tbody");
+            p.radio.signals.forEach(function (sig) {
+              var tr = el("tr");
+              tr.appendChild(el("td", null, sig.svc));
+              tr.appendChild(el("td", { class: "mono" }, sig.freq));
+              tr.appendChild(el("td", null, sig.note));
+              tb.appendChild(tr);
+            });
+            tbl.appendChild(tb);
+            rb.appendChild(tbl);
+            var zr = el("div", { class: "pill-row", style: "margin-top:0.55rem;" });
+            var zi = el("input", { class: "field-input mono", style: "max-width:8rem;", "aria-label": "ZIP code lookup", value: p.meta.zip });
+            var zb = el("button", { type: "button", class: "btn btn-primary" }, "ZIP -> Grid & Distance");
+            zr.appendChild(zi); zr.appendChild(zb); rb.appendChild(zr);
+            var zo = el("div", { class: "mono", style: "font-size:0.76rem;margin-top:0.4rem;" });
+            function doZip() {
+              clear(zo);
+              var pt = OFFLINE_ZIPS[zi.value.trim()] || { city: p.meta.region, lat: p.meta.lat, lon: p.meta.lon };
+              zo.appendChild(el("div", { style: "color:var(--link);" }, pt.city + " · Maidenhead: " + maidenhead(pt.lat, pt.lon)));
+              p.radio.repeaters.forEach(function (rep) {
+                zo.appendChild(el("div", null, "• " + rep.name + " · " + rep.freq + " · " + distMi(pt.lat, pt.lon, rep.lat, rep.lon).toFixed(1) + " mi @ " + bearing(pt.lat, pt.lon, rep.lat, rep.lon) + "°"));
+              });
+            }
+            zb.addEventListener("click", doZip);
+            doZip();
+            rb.appendChild(zo);
+            stage.appendChild(rb);
+          } else if (ci === 1) {
+            renderFieldGames(stage);
+          } else if (ci === 3) {
+            var swb = el("div", { class: "info-box" });
+            var jump = el("button", { type: "button", class: "btn btn-primary" }, "Open Bottom Gazette Classifieds ↓");
+            jump.addEventListener("click", function () {
+              STATE.gazetteOpen = true;
+              goHome();
+              setTimeout(function () {
+                document.getElementById("gazette-wrap").scrollIntoView({ behavior: "smooth" });
+              }, 60);
+            });
+            swb.appendChild(jump);
+            stage.appendChild(swb);
+          } else {
+            noteBox(stage, "gar_" + ci, tabs[ci], "Salvage ESP32, 18650, tape-measure Yagi, Peltier notes...");
+          }
+        } else if (rid === "kitty") {
+          noteBox(stage, "kitty_" + ci, tabs[ci], "Cat sightings, foster notes, or carrier swap...");
+        } else if (rid === "dog") {
+          if (ci === 1) {
+            var db = el("div", { class: "info-box" });
+            db.appendChild(el("strong", { style: "display:block;margin-bottom:0.25rem;" }, "Lost-Pet 15-Word Rapid Relay"));
+            var di = el("input", { class: "field-input", "aria-label": "Pet description", placeholder: "Brown hound, red collar, near Carrier Park" });
+            var dbtn = el("button", { type: "button", class: "btn btn-primary", style: "margin-top:0.4rem;" }, "Copy 15-Word Relay");
+            dbtn.addEventListener("click", function () {
+              copyPlain("PET|" + p.meta.shortCode + "|" + (di.value.trim() || "Lost pet") + "|" + new Date().toISOString().slice(11, 16) + "Z");
+            });
+            db.appendChild(di); db.appendChild(dbtn);
+            stage.appendChild(db);
+          } else {
+            noteBox(stage, "dog_" + ci, tabs[ci], "Add a park meetup or trail water stop...");
+          }
+        } else if (rid === "basement") {
+          if (ci === 0) {
+            var bb = el("div", { class: "info-box" });
+            bb.appendChild(el("strong", { style: "display:block;margin-bottom:0.25rem;" }, "Neighbor Check-In Beacon (15-Word Relay)"));
+            var bg = el("div", { class: "split-desk" });
+            var bw = el("input", { class: "field-input mono", "aria-label": "Callsign or handle", placeholder: "Callsign / Handle" });
+            var bs = el("select", { class: "field-select", "aria-label": "Status" });
+            ["OK", "NEED-INFO", "OFFERING-HELP", "NEED-ASSIST"].forEach(function (v) { bs.appendChild(el("option", { value: v }, v)); });
+            bg.appendChild(bw); bg.appendChild(bs); bb.appendChild(bg);
+            var bn = el("input", { class: "field-input", style: "margin-top:0.38rem;", "aria-label": "Area and brief status", placeholder: "General area & status (max 10 words)" });
+            bb.appendChild(bn);
+            var bbtn = el("button", { type: "button", class: "btn btn-primary", style: "margin-top:0.4rem;" }, "Save & Copy 15-Word Relay");
+            bbtn.addEventListener("click", function () {
+              var line = "CHK|" + p.meta.shortCode + "|" + (bw.value.trim() || "NEIGHBOR").toUpperCase() + "|" + bs.value + "|" + (bn.value.trim() || "OK") + "|" + new Date().toISOString().slice(11, 16) + "Z";
+              var cur = rStore("checkins", []);
+              cur.unshift(line);
+              wStore("checkins", cur.slice(0, 30));
+              copyPlain(line, line);
+              renderRoom();
+            });
+            bb.appendChild(bbtn);
+            var cl = el("div", { class: "item-list" });
+            rStore("checkins", []).forEach(function (line) {
+              cl.appendChild(el("div", { class: "item-row mono", style: "font-size:0.75rem;" }, line));
+            });
+            bb.appendChild(cl);
+            stage.appendChild(bb);
+          } else if (ci === 1) {
+            var tb2 = el("div", { class: "info-box" });
+            tb2.appendChild(el("strong", { style: "display:block;margin-bottom:0.25rem;" }, "Where to Tune In — L0–L3 Stack"));
+            var ul = el("ul", { style: "margin:0.25rem 0;padding-left:1.2rem;font-size:0.82rem;" });
+            [
+              "L0 (Zero Power): Chalk/cairn signs, dry PVC drop-tubes at agreed spots.",
+              "L1 (Local): Hourly :00–:05 simplex on 146.520 MHz & LoRa 906.875 MHz LongFast CH-0.",
+              "L2 (Ridge): Town repeaters & solar ridge relays.",
+              "L3 (Regional): 40m/80m HF NVIS JS8Call / Winlink."
+            ].forEach(function (x) { ul.appendChild(el("li", null, x)); });
+            tb2.appendChild(ul);
+            stage.appendChild(tb2);
+          } else if (ci === 2) {
+            var gp = el("div", { class: "info-box" });
+            gp.appendChild(el("strong", { style: "display:block;margin-bottom:0.25rem;" }, "Low-Power & Grid-Down Safety Guide"));
+            gp.appendChild(el("div", null, "Life-support & medical power is Priority #1. Always run generators strictly outdoors (20+ ft from windows/doors). Toggle GRID-DOWN above for pure black OLED mode and word-of-mouth local LAN use."));
+            stage.appendChild(gp);
+          } else {
+            [
+              "[ ? ] Where should our neighborhood's rain-proof message tube sit?",
+              "[ ? ] Which public park or library works best for a calm 10am daily check-in?",
+              "[ ? ] Who wants to help test a ridge relay linking neighboring valleys?"
+            ].forEach(function (q, i) { noteBox(stage, "open_q_" + i, q, "Add a local idea..."); });
+          }
+        }
+      }
+
+      /* 11. BOOTSTRAP */
+      document.addEventListener("DOMContentLoaded", function () {
+        loadPack("asheville-28801");
+        updateClocks();
+        setInterval(updateClocks, 1000);
+
+        window.__koOnGridDownChange = function (on) {
+          if (on) openRoom("basement", "tabs", 0);
+        };
+
+        document.getElementById("btn-theme").addEventListener("click", function (e) {
+          setTheme(STATE.themeIdx + (e.shiftKey ? -1 : 1));
+        });
+        document.getElementById("btn-scale").addEventListener("click", function () {
+          STATE.scaleIdx = (STATE.scaleIdx + 1) % SCALES.length;
+          document.documentElement.style.setProperty("--scale", String(SCALES[STATE.scaleIdx]));
+          document.getElementById("btn-scale").textContent = "A: " + Math.round(SCALES[STATE.scaleIdx] * 100) + "%";
+        });
+        document.getElementById("btn-pack").addEventListener("click", function () {
+          loadPack(STATE.packId === "asheville-28801" ? "roanoke-24011" : "asheville-28801");
+        });
+
+        var lab = document.getElementById("lab-drawer");
+        var labBtn = document.getElementById("btn-lab");
+        function toggleLab(close) {
+          var open = close ? false : lab.hidden;
+          lab.hidden = !open;
+          labBtn.setAttribute("aria-expanded", String(open));
+          labBtn.classList.toggle("active", open);
+        }
+        labBtn.addEventListener("click", function () { toggleLab(false); });
+        document.getElementById("btn-lab-close").addEventListener("click", function () { toggleLab(true); });
+
+        document.getElementById("btn-export-pack").addEventListener("click", function () {
+          dlJson(pack().packId + ".pack.json", pack());
+        });
+        document.getElementById("input-import-pack").addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0];
+          var st = document.getElementById("lab-status");
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function () {
+            try {
+              var obj = JSON.parse(String(r.result || ""));
+              if (!obj.packId || !obj.meta || !obj.rooms || !obj.radio) throw new Error("Missing required pack fields.");
+              PLACE_PACKS[obj.packId] = obj;
+              loadPack(obj.packId);
+              st.textContent = "Loaded: " + obj.packId;
+            } catch (err) {
+              st.textContent = "Invalid pack: " + err.message;
+            }
+          };
+          r.readAsText(f);
+          e.target.value = "";
+        });
+
+        function hitLandmark() {
+          var m = pack().meta;
+          findEgg("egg-landmark", m.landmarkTitle + " — " + m.landmarkNote);
+        }
+        document.getElementById("hdr-landmark-btn").addEventListener("click", hitLandmark);
+        document.getElementById("btn-pc-landmark").addEventListener("click", hitLandmark);
+
+        document.querySelectorAll("[data-peg]").forEach(function (peg) {
+          peg.addEventListener("click", function () {
+            STATE.pegsClicked.add(peg.getAttribute("data-peg"));
+            peg.classList.add("clicked");
+            if (STATE.pegsClicked.size >= 4) {
+              var on = document.documentElement.getAttribute("data-blueprint") !== "true";
+              document.documentElement.setAttribute("data-blueprint", String(on));
+              findEgg("egg-pegs", "Blueprint Grid Overlay " + (on ? "enabled" : "disabled") + ".");
+            } else {
+              toast("Joinery Peg (" + STATE.pegsClicked.size + "/4)", "Click all 4 corner pegs on the postcard...");
+            }
+          });
+        });
+
+        document.getElementById("btn-pc-edit").addEventListener("click", function () {
+          var b = document.getElementById("pc-edit-box"); b.hidden = !b.hidden;
+        });
+        document.getElementById("btn-pc-save").addEventListener("click", function () {
+          var v = document.getElementById("pc-quote-input").value.trim();
+          if (v) wStore("pc_quote", v);
+          document.getElementById("pc-edit-box").hidden = true;
+          renderPostcard();
+        });
+        document.getElementById("btn-pc-reset").addEventListener("click", function () {
+          wStore("pc_quote", null);
+          document.getElementById("pc-edit-box").hidden = true;
+          renderPostcard();
+        });
+        document.getElementById("btn-pc-notes-toggle").addEventListener("click", function () {
+          var b = document.getElementById("pc-notes-box"); b.hidden = !b.hidden;
+        });
+        document.getElementById("btn-pc-reply").addEventListener("click", function () {
+          var inp = document.getElementById("pc-reply-input");
+          if (!inp.value.trim()) return;
+          var cur = rStore("pc_notes", []);
+          cur.unshift(inp.value.trim());
+          wStore("pc_notes", cur.slice(0, 20));
+          inp.value = "";
+          renderPostcard();
+        });
+
+        document.querySelectorAll("[data-open-room]").forEach(function (btn) {
+          btn.addEventListener("click", function () { openRoom(btn.getAttribute("data-open-room"), "tabs", 0); });
+        });
+        document.getElementById("btn-back-front").addEventListener("click", goHome);
+
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker.register("./sw.js").catch(function () {});
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
