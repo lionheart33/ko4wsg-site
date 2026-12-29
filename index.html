@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0f111c" />
-<meta name="description" content="KO4WSG — The Cozy House (EM85). Zero-tracking Asheville & Western NC community broadsheet, amateur radio hub, and offline-ready house." />
-<title>KO4WSG // The Cozy House (EM85) — v24</title>
+<meta name="description" content="KO4WSG — The Cozy House (EM85). Zero-tracking community broadsheet, amateur radio hub, and offline-ready house." />
+<title>KO4WSG // The Cozy House (EM85) — v25</title>
 <style>
   :root {
     --bg: #0f111c;
@@ -22,14 +22,12 @@
     --ok: #58c78b;
     --shadow-tint: rgba(196, 104, 200, 0.34);
 
-    /* Room trim accents */
     --trim-earth: #e5b76b;
     --trim-water: #36c5dc;
     --trim-fire: #f0a43b;
     --trim-air: #c468c8;
     --trim-metal: #77b8e8;
 
-    /* Isolated Bunker palette */
     --red-bg: #17070b;
     --red-surface: #250c12;
     --red-surface-2: #341018;
@@ -63,7 +61,6 @@
     --shadow-tint: rgba(37, 51, 66, 0.16);
   }
 
-  /* Accessibility states */
   body.a11y-large { --font-size: 19px; }
   body.a11y-dyslexia { font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif; --line-height: 1.92; letter-spacing: 0.03em; }
   body.a11y-focus *:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 3px; }
@@ -112,7 +109,6 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
-  /* Sticky top bar */
   header.hdr {
     position: sticky; top: 0; z-index: 90;
     background: rgba(22, 24, 39, 0.97);
@@ -152,7 +148,6 @@
   }
   .readout:hover { color: var(--text); border-color: var(--cyan); }
 
-  /* Popovers / Drawers */
   .popover-drawer {
     display: none; max-width: 1020px; margin: 0 auto; padding: 12px 16px;
     background: var(--surface); border-top: 1px solid var(--border-soft);
@@ -173,7 +168,6 @@
   .view { display: none; }
   .view.active { display: block; }
 
-  /* Masthead & Status Strip */
   .masthead {
     background: var(--surface); border: 2px solid var(--border);
     box-shadow: 0 6px 0 var(--shadow-tint);
@@ -188,8 +182,9 @@
 
   .covenant-strip {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 10px 14px; background: var(--surface-2); border: 1px dashed var(--border);
-    font-size: 0.82rem; color: var(--muted);
+    padding: 10px 14px; background: var(--surface-2); border-left: 3px solid var(--accent);
+    border-top: 1px solid var(--border-soft); border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft);
+    font-size: 0.84rem; color: var(--muted);
   }
   .covenant-strip strong { color: var(--text); }
   .pill-ok { color: var(--ok); font-family: ui-monospace, monospace; font-size: 0.76rem; font-weight: 700; }
@@ -200,7 +195,7 @@
   }
   .rail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
-  /* Floorplan Elevation */
+  /* Floorplan Elevation — distinct room textures */
   .house-stage { background: var(--surface); border: 1.5px solid var(--border-soft); padding: 24px 20px; }
   .house-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .house-head h2 { margin: 0; font-family: Georgia, serif; font-size: 1.25rem; }
@@ -225,13 +220,42 @@
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .room-tile:hover { transform: translateY(-2px); border-color: var(--a, var(--accent)); }
+  .room-tile.tile-archive { border-style: dashed; border-top-style: solid; }
+  .room-tile.tile-comms { background: linear-gradient(180deg, rgba(54,197,220,0.12), var(--surface-2) 60%); }
+  .room-tile.tile-market { border-left: 4px solid var(--accent); }
   .room-top { font-weight: 600; font-size: 0.96rem; display: flex; justify-content: space-between; }
   .room-hook { font-size: 0.82rem; color: var(--muted); }
   .room-sub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.67rem; text-transform: uppercase; color: var(--a, var(--accent)); }
   .bunker-tile { background: var(--red-surface); border-color: var(--red-border); border-top-color: var(--red-accent); color: var(--red-text); }
   .bunker-tile .room-sub { color: var(--red-accent); }
 
-  /* Shelf, Cards, Postcards */
+  /* Featured Mailbox Postcard — elevated frame */
+  .mailbox-card {
+    background: linear-gradient(145deg, var(--surface-2), var(--surface));
+    border: 2px solid var(--accent);
+    box-shadow: 0 6px 0 rgba(240, 164, 59, 0.22);
+    padding: 22px;
+  }
+  .postcard {
+    background: var(--surface);
+    border: 1.5px dashed var(--cyan);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .postcard::before {
+    content: "AIR / RF MAIL";
+    position: absolute; right: 16px; top: 12px;
+    font-family: ui-monospace, monospace; font-size: 0.65rem; letter-spacing: 0.14em;
+    color: var(--accent); border: 1px solid var(--accent); padding: 2px 6px;
+  }
+  .watermark { position: absolute; right: 14px; bottom: 8px; font-family: ui-monospace, monospace; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.14em; color: rgba(54,197,220,0.16); transform: rotate(-10deg); pointer-events: none; }
+  .quote { font-family: Georgia, serif; font-size: 1.1rem; line-height: 1.75; margin: 0 0 12px; max-width: 62ch; padding-right: 76px; }
+  @media (max-width: 600px) { .quote { padding-right: 0; padding-top: 24px; } }
+  .reply-box { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-soft); }
+  .reply-box.open { display: block; }
+
   .deck-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 780px) { .deck-grid { grid-template-columns: 1fr; } }
   .deck-tile { background: var(--surface); border: 1px solid var(--border-soft); border-top: 3px solid var(--a, var(--accent)); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
@@ -243,12 +267,6 @@
   .small { font-size: 0.86rem; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; padding: 2px 8px; border: 1px solid var(--cyan); color: var(--cyan); }
-
-  .postcard { background: var(--surface-2); border: 1px solid var(--trim-water); padding: 18px; position: relative; overflow: hidden; cursor: pointer; }
-  .watermark { position: absolute; right: 14px; bottom: 8px; font-family: ui-monospace, monospace; font-size: 1.45rem; font-weight: 700; letter-spacing: 0.14em; color: rgba(54,197,220,0.14); transform: rotate(-10deg); pointer-events: none; }
-  .quote { font-family: Georgia, serif; font-size: 1.04rem; line-height: 1.72; margin: 0 0 10px; max-width: 64ch; }
-  .reply-box { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-soft); }
-  .reply-box.open { display: block; }
 
   .room-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-soft); }
   .room-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -276,6 +294,10 @@
   .bunker-view .sub-btn { background: var(--red-surface-2); border-color: var(--red-border); color: var(--red-text); }
   .bunker-view .sub-btn.active { background: var(--red-accent); color: #17070b; border-color: var(--red-accent); }
   .bunker-view .notice { background: var(--red-surface-2); border-color: var(--red-border); color: #f0cbd0; }
+  .bunker-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+  @media (max-width: 640px) { .bunker-kpi { grid-template-columns: 1fr; } }
+  .kpi-box { background: var(--red-surface-2); border: 1px solid var(--red-border); padding: 10px 12px; }
+  .kpi-box strong { display: block; font-family: ui-monospace, monospace; font-size: 0.88rem; color: var(--red-accent); }
 
   table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 10px 0; }
   th, td { border: 1px solid var(--border-soft); padding: 8px 10px; text-align: left; }
@@ -306,7 +328,7 @@
       <button type="button" class="btn-brand" data-view="bio">KO4WSG</button>
       <button type="button" class="readout" data-view="calendar" id="btn-date">MON DEC 28</button>
       <button type="button" class="readout" data-view="worldclock" id="btn-clock">--:-- ET</button>
-      <button type="button" class="readout" data-view="garage" id="btn-weather">AVL · EM85</button>
+      <button type="button" class="readout" data-view="garage" id="btn-weather">EM85</button>
     </div>
     <div class="hdr-right">
       <button type="button" class="btn-top" id="btn-a11y-toggle" aria-expanded="false" aria-controls="a11y-drawer">A11y</button>
@@ -318,11 +340,10 @@
     </div>
   </div>
 
-  <!-- Palette Override drawer (auto-closes on theme change, view change, outside click, Escape, and print) -->
   <div class="popover-drawer" id="palette-drawer" aria-label="Custom palette override">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
       <strong>Palette Override</strong>
-      <span class="small muted">Saved locally; automatically closes when switching themes, rooms, or pressing Esc.</span>
+      <span class="small muted">Saved locally; closes on theme change, room switch, Esc, or print.</span>
     </div>
     <div class="palette-grid">
       <label class="palette-field">Background <input type="color" id="pal-bg" value="#0f111c" /></label>
@@ -337,7 +358,6 @@
     </div>
   </div>
 
-  <!-- Slim A11y & Backup drawer -->
   <div class="popover-drawer a11y-drawer" id="a11y-drawer" aria-label="Accessibility and backup controls">
     <div class="a11y-group">
       <label><input type="checkbox" id="a11y-large"> Large Type</label>
@@ -356,107 +376,124 @@
 
 <main class="wrap" id="main-content" tabindex="-1">
 
-  <!-- HOME -->
   <section id="view-home" class="view active">
     <div class="masthead section-gap">
       <div>
-        <div class="kicker">Knock Out 4 What&rsquo;s Good &middot; Grid EM85</div>
+        <div class="kicker">Knock Out 4 What&rsquo;s Good &middot; Grid-Agnostic Hub</div>
         <div class="ridge-rule" aria-hidden="true"></div>
         <h1>The Cozy House</h1>
-        <p class="lede">Built around empathy, love in life, and real human connection &mdash; an ad-free, zero-tracker house with calm rooms up front, interactive community boards, and offline resilience underneath.</p>
+        <p class="lede">Zero-tracker radio broadsheet, field log, and local swap house. Works from any grid, any connection, any screen.</p>
       </div>
       <div class="telemetry-box">
         <strong id="vis-readout">LOCAL #001428</strong>
-        <span>Asheville &amp; WNC Hub</span><br />
-        <span class="mono" style="color:var(--cyan);" id="op-header-badge">Guest &middot; zerbatec repeater</span>
+        <span id="grid-readout">Grid EM85 &middot; Local Pack</span><br />
+        <span class="mono" style="color:var(--cyan);" id="op-header-badge">Guest &middot; simplex ready</span>
       </div>
     </div>
 
     <div class="covenant-strip section-gap">
-      <div><strong>Zero-Tracker Covenant:</strong> No cookies, no ad networks, no outrage feeds. <span id="net-pill" class="pill-ok">Offline-Ready</span></div>
-      <div class="small">Member pass &amp; logs stay in your browser + portable JSON backups.</div>
+      <div><strong>No ads, no telemetry, no feeds:</strong> Your data stays yours. <span id="net-pill" class="pill-ok">Offline-Ready</span></div>
+      <div class="small">Portable JSON export in A11y.</div>
     </div>
 
     <div class="house-stage section-gap">
       <div class="house-head">
-        <h2>Floorplan &amp; Sub-Spaces</h2>
-        <span class="mono small muted">Tap any room to open archives, check-ins, pantries, and benches</span>
+        <h2>Floorplan</h2>
+        <span class="mono small muted">Pick a room &mdash; live logs, nets, and swaps inside</span>
       </div>
       <div class="roof-wrap">
         <div class="chimney" aria-hidden="true"></div>
         <div class="gable" aria-hidden="true"></div>
       </div>
       <div class="attic-slot">
-        <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="study">
+        <button type="button" class="room-tile tile-archive" style="--a:var(--trim-earth);" data-view="study">
           <span class="room-top"><span>Attic Study</span><span>&rarr;</span></span>
-          <span class="room-hook">Trace 1916&ndash;1930s Asheville history, archival drawers, and flood lines.</span>
+          <span class="room-hook">Trace local history, archival drawers, and flood lines.</span>
           <span class="room-sub">Archives &amp; Science</span>
         </button>
       </div>
       <div class="upper-row">
-        <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="library">
+        <button type="button" class="room-tile tile-archive" style="--a:var(--trim-earth);" data-view="library">
           <span class="room-top"><span>Library</span><span>&rarr;</span></span>
-          <span class="room-hook">Read serialized chapters, trade verse, and hold drafts on this device.</span>
+          <span class="room-hook">Read chapters, trade verse, keep local drafts.</span>
           <span class="room-sub">Reading Room</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-water);" data-view="confessions">
           <span class="room-top"><span>Quiet Corner</span><span>&rarr;</span></span>
-          <span class="room-hook">Set down unsent letters and quiet regrets with zero scores or feeds.</span>
+          <span class="room-hook">Unsent notes and regrets &mdash; zero counters.</span>
           <span class="room-sub">Local Shelf</span>
         </button>
       </div>
       <div class="main-row">
-        <button type="button" class="room-tile" style="--a:var(--trim-water);" data-view="porch">
+        <button type="button" class="room-tile tile-comms" style="--a:var(--trim-water);" data-view="porch">
           <span class="room-top"><span>Front Porch</span><span>&rarr;</span></span>
-          <span class="room-hook">Step into net schedules, local advisories, and calm neighbor notes.</span>
+          <span class="room-hook">Net windows, advisories, and neighbor notes.</span>
           <span class="room-sub">Welcome &amp; Wire</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-fire);" data-view="kitchen">
           <span class="room-top"><span>Kitchen</span><span>&rarr;</span></span>
-          <span class="room-hook">Trade pantry staples, seasonal swaps, and thermal-cooker notes.</span>
+          <span class="room-hook">Pantry swaps, recipes, thermal cooking.</span>
           <span class="room-sub">Food &amp; Craft</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-air);" data-view="studio">
           <span class="room-top"><span>Studio</span><span>&rarr;</span></span>
-          <span class="room-hook">Audition offline WAV loops, sketch logs, and @lionheartube sets.</span>
+          <span class="room-hook">Offline WAV loops, sketches, and sets.</span>
           <span class="room-sub">Sound &amp; Sketch</span>
         </button>
       </div>
       <div class="main-row">
-        <button type="button" class="room-tile" style="--a:var(--trim-metal);" data-view="garage">
+        <button type="button" class="room-tile tile-comms" style="--a:var(--trim-metal);" data-view="garage">
           <span class="room-top"><span>Garage</span><span>&rarr;</span></span>
-          <span class="room-hook">Sort WNC repeaters by ZIP, review station rigs, and sync mesh packs.</span>
+          <span class="room-hook">Sort repeaters by ZIP, rigs, and mesh packs.</span>
           <span class="room-sub">RF &amp; Bundles</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="mudroom">
           <span class="room-top"><span>Mudroom</span><span>&rarr;</span></span>
-          <span class="room-hook">Plan ridge outings, trail pacing, and pet-care checklists.</span>
+          <span class="room-hook">Trail bearings, pacing, and pet checklists.</span>
           <span class="room-sub">Trails &amp; Pets</span>
         </button>
-        <button type="button" class="room-tile" style="--a:var(--trim-metal);" data-view="workshop">
+        <button type="button" class="room-tile tile-archive" style="--a:var(--trim-metal);" data-view="workshop">
           <span class="room-top"><span>Workshop</span><span>&rarr;</span></span>
-          <span class="room-hook">Consult repair notes, power priorities, and single-column field sheets.</span>
+          <span class="room-hook">Power priorities, repairs, field sheets.</span>
           <span class="room-sub">Bench &amp; Manuals</span>
         </button>
       </div>
       <div class="upper-row" style="max-width:100%;">
-        <button type="button" class="room-tile" style="--a:var(--accent);" data-view="classifieds">
+        <button type="button" class="room-tile tile-market" style="--a:var(--accent);" data-view="classifieds">
           <span class="room-top"><span>Classifieds &amp; Market</span><span>&rarr;</span></span>
-          <span class="room-hook">Post local goods, skills, rides, and honest listings that keep the house ad-free.</span>
-          <span class="room-sub">Community Board &middot; Support</span>
+          <span class="room-hook">Local gear, skills, trades, and mutual aid.</span>
+          <span class="room-sub">Board &middot; Ad-Free</span>
         </button>
-        <button type="button" class="room-tile" style="--a:var(--trim-air);" data-view="join">
+        <button type="button" class="room-tile tile-market" style="--a:var(--trim-air);" data-view="join">
           <span class="room-top"><span>Become a Member</span><span>&rarr;</span></span>
-          <span class="room-hook">Save your local operator pass, unlock your badge, and help build the house.</span>
-          <span class="room-sub">Simple Sign-Up &middot; Core Team</span>
+          <span class="room-hook">Set your callsign, region pack, or builder role.</span>
+          <span class="room-sub">Pass &middot; Core Team</span>
         </button>
       </div>
       <div class="bunker-slot">
         <button type="button" class="room-tile bunker-tile" data-view="bunker">
           <span class="room-top"><span>Basement / Bunker</span><span>&rarr;</span></span>
-          <span class="room-hook" style="color:#f0cbd0;">Field check-ins, water and CO baselines, salvage notes, and reunion steps.</span>
-          <span class="room-sub">Isolated Grid-Down Vault</span>
+          <span class="room-hook" style="color:#f0cbd0;">Check-ins, water/CO math, power triage, and reunion windows.</span>
+          <span class="room-sub">Grid-Down Vault</span>
         </button>
+      </div>
+    </div>
+
+    <div class="mailbox-card section-gap">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h2 style="margin:0;font-family:Georgia,serif;font-size:1.3rem;">Mailbox &middot; Post of the Day</h2>
+        <span class="badge" id="pc-badge">PC-001</span>
+      </div>
+      <div class="postcard" id="pc-card">
+        <div class="watermark" aria-hidden="true">KO4WSG &middot; EM85</div>
+        <p class="quote" id="pc-quote">&ldquo;My bet (or rather, my hope) 4 2027 is a counterculture movement: more people realizing there&rsquo;s more to life than working, staring at your phone, and buying things. Let&rsquo;s get outside and touch seagrass!&rdquo; &mdash;Shireen Rahimi, marine scientist and National Geographic Explorer</p>
+        <div class="mono small" style="color:var(--trim-water);" id="pc-meta">[PC-001] Submitted by: Jennifer Fulford &middot; Dec 28, 2026 &mdash; 12:23 PM EST</div>
+        <div class="small muted" style="margin-top:6px;">Tap to read or leave a reply (<span id="pc-count">0</span>) &middot; Stored locally</div>
+        <div class="reply-box" id="pc-replies">
+          <div id="pc-reply-list" class="small" style="margin-bottom:8px;"></div>
+          <input type="text" id="pc-reply-input" maxlength="240" placeholder="Leave a quick local reply..." />
+          <button type="button" class="btn" id="btn-pc-reply">Post Reply</button>
+        </div>
       </div>
     </div>
 
@@ -464,14 +501,14 @@
       <div class="deck-tile" style="--a:var(--trim-metal);">
         <div>
           <h3>1-Minute Dispatch</h3>
-          <p class="small muted" id="daily-prompt" style="margin:0;">Check 146.910 MHz (PL 91.5) or log a quiet local check-in before bed.</p>
+          <p class="small muted" id="daily-prompt" style="margin:0;">Check your primary simplex calling channel or log a local check-in.</p>
         </div>
         <button type="button" class="btn" id="btn-next-prompt">Rotate Prompt</button>
       </div>
       <div class="deck-tile" style="--a:var(--trim-earth);">
         <div>
           <h3>Pocket Almanac</h3>
-          <p class="small muted" style="margin:0;">Single-column phone-scroll pacing: 3-hour listen windows and no algorithmic feeds.</p>
+          <p class="small muted" style="margin:0;">3-hour listen windows, UTC desk, and zero algorithmic feeds.</p>
         </div>
         <button type="button" class="btn" data-view="worldclock">World Clocks &rarr;</button>
       </div>
@@ -484,26 +521,8 @@
       </div>
     </div>
 
-    <div class="card section-gap" style="--room-accent:var(--trim-water);">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-        <h2 style="font-size:1.15rem;">Mailbox &middot; Post of the Day</h2>
-        <span class="badge" id="pc-badge">PC-001</span>
-      </div>
-      <div class="postcard" id="pc-card">
-        <div class="watermark" aria-hidden="true">KO4WSG &middot; EM85</div>
-        <p class="quote" id="pc-quote">&ldquo;My bet (or rather, my hope) 4 2027 is a counterculture movement: more people realizing there&rsquo;s more to life than working, staring at your phone, and buying things. Let&rsquo;s get outside and touch seagrass!&rdquo; &mdash;Shireen Rahimi, marine scientist and National Geographic Explorer</p>
-        <div class="mono small" style="color:var(--trim-water);" id="pc-meta">[PC-001] Submitted by: Jennifer Fulford &middot; Dec 28, 2026 &mdash; 12:23 PM EST</div>
-        <div class="small muted" style="margin-top:4px;">Click to open replies (<span id="pc-count">0</span>) &middot; Saved on this device</div>
-        <div class="reply-box" id="pc-replies">
-          <div id="pc-reply-list" class="small" style="margin-bottom:8px;"></div>
-          <input type="text" id="pc-reply-input" maxlength="240" placeholder="Leave a quick local reply..." />
-          <button type="button" class="btn" id="btn-pc-reply">Post Reply</button>
-        </div>
-      </div>
-    </div>
-
     <div class="rail">
-      <span class="small muted"><strong>Jump Points:</strong> Offline-ready room anchors &amp; backups</span>
+      <span class="small muted"><strong>Jump Points:</strong> Offline room anchors</span>
       <div class="rail-actions">
         <button type="button" class="btn-top" data-view="bunker">Field Sheet</button>
         <button type="button" class="btn-top" data-view="garage">ZIP Nets</button>
@@ -517,700 +536,4 @@
 
   <!-- ROOM VIEWS -->
   <section id="view-study" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-earth);">
-      <div class="room-bar">
-        <button type="button" class="btn" data-view="home">&larr; Front Room</button>
-        <div class="room-toggles">
-          <button type="button" class="btn" data-rt="room-lamp">Lamp</button>
-          <button type="button" class="btn" data-rt="room-serif">Serif</button>
-          <button type="button" class="btn" data-rt="room-trim-alt">Trim</button>
-        </div>
-      </div>
-      <h2>Attic Study</h2>
-      <div class="subspace-tabs">
-        <button type="button" class="sub-btn active" data-sub="study-desk">Desk</button>
-        <button type="button" class="sub-btn" data-sub="study-closet">Archive Drawer</button>
-        <button type="button" class="sub-btn" data-sub="study-map">Flood Map</button>
-      </div>
-      <div class="sub-panel active" id="sub-study-desk">
-        <div class="subspace-grid">
-          <div class="card" style="margin:0;"><h3>History &amp; Civic Memory</h3><p class="small muted">Asheville&rsquo;s 1916 flood, 1930s debt repayment, and public architecture.</p></div>
-          <div class="card" style="margin:0;"><h3>Science &amp; Tech</h3><p class="small muted">Ecology, earth observation, and low-data mesh nodes.</p></div>
-        </div>
-      </div>
-      <div class="sub-panel" id="sub-study-closet"><ul class="clean small"><li>County charter &amp; municipal notes.</li><li>Seasonal WNC watershed &amp; foraging references.</li></ul></div>
-      <div class="sub-panel" id="sub-study-map"><p class="small muted">Grid <strong>EM85</strong>: verify bridge &amp; road conditions before moving trailers.</p></div>
-    </div>
-  </section>
-
-  <section id="view-library" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-earth);">
-      <div class="room-bar">
-        <button type="button" class="btn" data-view="home">&larr; Front Room</button>
-        <div class="room-toggles"><button type="button" class="btn" data-rt="room-lamp">Lamp</button><button type="button" class="btn" data-rt="room-serif">Serif</button></div>
-      </div>
-      <h2>Library</h2>
-      <div class="subspace-tabs">
-        <button type="button" class="sub-btn active" data-sub="lib-desk">Featured</button>
-        <button type="button" class="sub-btn" data-sub="lib-trunk">Draft Trunk</button>
-      </div>
-      <div class="sub-panel active" id="sub-lib-desk"><p class="small muted"><em>Weight of a Paper Sparrow</em> &mdash; &ldquo;The river remembers the ridge / even when the road forgets its name.&rdquo;</p></div>
-      <div class="sub-panel" id="sub-lib-trunk">
-        <div class="notice">Device-local draft storage. Export JSON from A11y before clearing shared browsers.</div>
-        <textarea id="attic-draft" rows="4" placeholder="Private local draft..."></textarea>
-        <button type="button" class="btn" id="btn-save-attic">Save Draft</button>
-        <div id="attic-msg" class="status-line"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="view-confessions" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-air);">
-      <div class="room-bar">
-        <button type="button" class="btn" data-view="home">&larr; Front Room</button>
-        <div class="room-toggles"><button type="button" class="btn" data-rt="room-lamp">Lamp</button><button type="button" class="btn" data-rt="room-serif">Serif</button></div>
-      </div>
-      <h2>Quiet Corner</h2>
-      <div class="notice">Local-only shelf (not shared with other visitors). Omit names on shared devices.</div>
-      <textarea id="regret-input" rows="3" maxlength="500" placeholder="Anonymous regret, apology, or sorrow..."></textarea>
-      <button type="button" class="btn" id="btn-add-regret">Leave on Shelf</button>
-      <div id="regret-list" style="margin-top:12px;"></div>
-    </div>
-  </section>
-
-  <section id="view-kitchen" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-fire);">
-      <div class="room-bar">
-        <button type="button" class="btn" data-view="home">&larr; Front Room</button>
-        <div class="room-toggles"><button type="button" class="btn" data-rt="room-lamp">Lamp</button><button type="button" class="btn" data-rt="room-trim-alt">Trim</button></div>
-      </div>
-      <h2>Kitchen</h2>
-      <div class="subspace-tabs">
-        <button type="button" class="sub-btn active" data-sub="kit-table">Swaps</button>
-        <button type="button" class="sub-btn" data-sub="kit-cellar">Thermal Pantry</button>
-      </div>
-      <div class="sub-panel active" id="sub-kit-table">
-        <input type="text" id="food-input" maxlength="200" placeholder="Pantry hours, recipe, or swap..." />
-        <button type="button" class="btn" id="btn-add-food">Post</button>
-        <div id="food-list" class="small" style="margin-top:10px;"></div>
-      </div>
-      <div class="sub-panel" id="sub-kit-cellar"><p class="small muted">Haybox/thermal cooking: bring to a boil, seal, and insulate in wool to finish without extra fuel.</p></div>
-    </div>
-  </section>
-
-  <section id="view-studio" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-air);">
-      <div class="room-bar">
-        <button type="button" class="btn" data-view="home">&larr; Front Room</button>
-        <div class="room-toggles"><button type="button" class="btn" data-rt="room-lamp">Lamp</button></div>
-      </div>
-      <h2>Studio</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <a class="btn" href="https://www.youtube.com/@lionheartube" target="_blank" rel="noopener noreferrer">@lionheartube &rarr;</a>
-        <a class="btn" href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">Playlist &rarr;</a>
-        <label class="btn" style="cursor:pointer;">+ Add WAV/Audio<input type="file" id="wav-input" accept="audio/*,.wav,.mp3,.m4a" multiple style="display:none;" /></label>
-        <button type="button" class="btn" id="btn-clear-audio">Clear Library</button>
-      </div>
-      <div class="small muted" id="now-playing">IndexedDB library when supported.</div>
-      <audio id="audio-el" controls></audio>
-      <div id="track-list"></div>
-    </div>
-  </section>
-
-  <section id="view-garage" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-metal);">
-      <div class="room-bar">
-        <button type="button" class="btn" data-view="home">&larr; Front Room</button>
-        <div class="room-toggles"><button type="button" class="btn" data-rt="room-lamp">Lamp</button></div>
-      </div>
-      <h2>Garage &middot; Repeater Lookup</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <input type="text" id="zip-input" maxlength="10" placeholder="ZIP (28801, 28804, 28704, 28739, 28786, 28202)" style="max-width:320px;margin:0;" />
-        <button type="button" class="btn" id="btn-lookup-zip">Sort by Distance</button>
-      </div>
-      <div class="table-wrap">
-        <table><thead><tr><th>Repeater / Net</th><th>Freq</th><th>Distance</th></tr></thead><tbody id="rep-body"></tbody></table>
-      </div>
-    </div>
-  </section>
-
-  <section id="view-bio" class="view">
-    <div class="card room-surface" style="--room-accent:var(--accent);">
-      <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Front Room</button><span class="mono small muted">KO4WSG &middot; DMR 3230515</span></div>
-      <h2>Operator Bio &amp; Station Record</h2>
-      <p class="small muted">Richard Zerbe &mdash; Asheville, NC (EM85). Amateur Radio Technician studying 4 General, live event operations &amp; logistics, and offline hub builder.</p>
-      <ul class="clean small">
-        <li><strong>Nets:</strong> WCARS Spivey 146.910 (PL 91.5), BRARC 146.640, Blue Ridge Traffic 146.610, Oasis Shrine 145.190, <code>zerbatec repeater</code>.</li>
-        <li><strong>Gear:</strong> Icom IC-2730A, Baofeng DM-32UV, RTL-SDR V4, HackRF + PortaPack H2, Meshtastic &amp; MeshCore.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="view-bunker" class="view bunker-view">
-    <div class="card">
-      <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Exit Red</button><span class="mono small" id="bunker-clock">ET / UTC</span></div>
-      <h2>Basement / Bunker (EM85)</h2>
-      <p class="small" style="margin:0 0 8px;"><strong>Unity Note:</strong> Storms test every ridge and road, and they also prove how quickly neighbors show up when the lights go out.</p>
-      <div class="notice">Verify bleach label % (plain unscented sodium hypochlorite) and current NWS/county advisories before relying on field notes.</div>
-      <div class="subspace-tabs">
-        <button type="button" class="sub-btn active" data-sub="bk-comms">Comms &amp; Check-Ins</button>
-        <button type="button" class="sub-btn" data-sub="bk-water">Water &amp; CO</button>
-        <button type="button" class="sub-btn" data-sub="bk-salvage">Salvage &amp; Reunion</button>
-      </div>
-      <div class="sub-panel active" id="sub-bk-comms">
-        <div class="grid-2">
-          <input type="text" id="loc-zip" maxlength="10" placeholder="ZIP (e.g., 28801)" />
-          <input type="text" id="loc-rep" maxlength="60" placeholder="Local Repeater (e.g., 146.910 PL 91.5)" />
-        </div>
-        <button type="button" class="btn" id="btn-save-pack">Save Region Pack</button>
-        <div id="loc-preview" class="small" style="margin:8px 0;"></div>
-        <div class="grid-2">
-          <input type="text" id="chk-name" maxlength="24" placeholder="Name or callsign" />
-          <input type="text" id="chk-area" maxlength="120" placeholder="General area &amp; status" />
-        </div>
-        <button type="button" class="btn" id="btn-add-chk">Log Check-In</button>
-        <div id="chk-log" class="small" style="margin-top:8px;"></div>
-      </div>
-      <div class="sub-panel" id="sub-bk-water">
-        <div class="table-wrap">
-          <table><thead><tr><th>Topic</th><th>Baseline</th></tr></thead><tbody>
-            <tr><td><strong>Rule of 3s</strong></td><td>3 min airway &middot; 3 hrs shelter &middot; 3 days water &middot; 3 weeks food</td></tr>
-            <tr><td><strong>Water</strong></td><td>1 gal/person/day; boil 1 min (3 min &gt;6,500 ft) or verify label dosing</td></tr>
-            <tr><td><strong>CO Safety</strong></td><td>Generators &amp; stoves outdoors &ge;20 ft from openings</td></tr>
-          </tbody></table>
-        </div>
-      </div>
-      <div class="sub-panel" id="sub-bk-salvage">
-        <ul class="clean small">
-          <li><strong>Power order:</strong> Radio/scanner &rarr; Headlamp &rarr; Phone SMS &rarr; Medical gear.</li>
-          <li><strong>Reunion:</strong> Out-of-area relay, rally landmarks &amp; 3-hour radio check-in windows.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="view-worldclock" class="view">
-    <div class="card room-surface" style="--room-accent:var(--accent);">
-      <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Front Room</button><span class="mono small muted">WORLD CLOCK</span></div>
-      <h2>World Clock &amp; UTC Desk</h2>
-      <div id="wc-grid" class="grid-2"></div>
-    </div>
-  </section>
-
-  <section id="view-calendar" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-earth);">
-      <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Front Room</button><span class="mono small muted" id="cal-title">CALENDAR</span></div>
-      <h2>Offline Calendar</h2>
-      <div class="table-wrap" id="cal-grid"></div>
-    </div>
-  </section>
-
-  <section id="view-porch" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-water);">
-      <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Front Room</button><span class="mono small muted">FRONT PORCH &middot; DISPATCH</span></div>
-      <h2>Front Porch</h2>
-      <p class="small muted">Low-bandwidth neighborhood bulletin: check local advisories, verify net times, and step into any room without tracking scripts.</p>
-      <div class="subspace-grid">
-        <div class="card" style="margin:0;"><h3>Net Rhythm</h3><p class="small muted">WCARS Spivey 146.910 MHz (PL 91.5), Blue Ridge Traffic 146.610 MHz, and <code>zerbatec repeater</code> fallback.</p></div>
-        <div class="card" style="margin:0;"><h3>House Etiquette</h3><p class="small muted">Chronological notes, no follower counts, and clear labels between local drafts and shared packs.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="view-mudroom" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-earth);">
-      <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Front Room</button><span class="mono small muted">MUDROOM &middot; TRAILS &amp; PETS</span></div>
-      <h2>Mudroom</h2>
-      <div class="subspace-tabs">
-        <button type="button" class="sub-btn active" data-sub="mud-trails">Trail Notes</button>
-        <button type="button" class="sub-btn" data-sub="mud-pets">Pet Care</button>
-      </div>
-      <div class="sub-panel active" id="sub-mud-trails"><p class="small muted">Pack boots, rain shells, and paper ridge bearings before heading toward Pisgah or the Parkway.</p></div>
-      <div class="sub-panel" id="sub-mud-pets"><p class="small muted">Keep paws, harnesses, sensitive-stomach rations, and sunlit indoor perches in one checklist.</p></div>
-    </div>
-  </section>
-
-  <section id="view-workshop" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-metal);">
-      <div class="room-bar"><button type="button" class="btn" data-view="home">&larr; Front Room</button><span class="mono small muted">WORKSHOP &middot; FIELD GUIDES</span></div>
-      <h2>Workshop</h2>
-      <ul class="clean small">
-        <li><strong>Single-column manuals:</strong> Print or save phone-scroll reference sheets for power, water, and RF triage.</li>
-        <li><strong>Modular hardware:</strong> Document IC-2730A memories, LoRa node placement, and JSON region bundles.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="view-classifieds" class="view">
-    <div class="card room-surface" style="--room-accent:var(--accent);">
-      <div class="room-bar">
-        <button type="button" class="btn" data-view="home">&larr; Front Room</button>
-        <div class="room-toggles">
-          <button type="button" class="btn" data-rt="room-lamp">Lamp</button>
-          <button type="button" class="btn" data-rt="room-serif">Serif</button>
-        </div>
-      </div>
-      <h2>Classifieds &amp; Market</h2>
-      <p class="small muted" style="margin:0 0 10px;">Straightforward local listings &mdash; zero behavioral ads, zero tracking. Simple flat-fee featured spots and neighbor-to-neighbor trades keep the house ad-free.</p>
-      <div class="subspace-tabs">
-        <button type="button" class="sub-btn active" data-sub="cls-board">Browse &amp; Post</button>
-        <button type="button" class="sub-btn" data-sub="cls-rates">How It Funds the House</button>
-      </div>
-      <div class="sub-panel active" id="sub-cls-board">
-        <div class="notice">Local preview mode: listings save on this device now and export cleanly via <strong>A11y &rarr; Export Full JSON</strong>. Shared multi-user posting goes live once a backend is connected.</div>
-        <div class="grid-2">
-          <input type="text" id="cls-title" maxlength="80" placeholder="Item, skill, or trade (e.g., 2m antenna mast)" />
-          <input type="text" id="cls-price" maxlength="40" placeholder="Price / Trade (e.g., $40, Swap, Free)" />
-        </div>
-        <div class="grid-2">
-          <select id="cls-cat">
-            <option value="Goods &amp; Gear">Goods &amp; Gear</option>
-            <option value="Radio &amp; Mesh">Radio &amp; Mesh</option>
-            <option value="Skills &amp; Labor">Skills &amp; Labor</option>
-            <option value="Rides &amp; Moving">Rides &amp; Moving</option>
-            <option value="Housing &amp; Land">Housing &amp; Land</option>
-            <option value="Free / Mutual Aid">Free / Mutual Aid</option>
-          </select>
-          <input type="text" id="cls-contact" maxlength="80" placeholder="Area &amp; contact note (no street address)" />
-        </div>
-        <button type="button" class="btn" id="btn-add-cls">Post Listing</button>
-        <div id="cls-list" style="margin-top:12px;"></div>
-      </div>
-      <div class="sub-panel" id="sub-cls-rates">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Tier</th><th>Purpose</th><th>Suggested</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Free / Mutual Aid</strong></td><td>Giveaways, rideshares, community help</td><td>$0</td></tr>
-              <tr><td><strong>Neighbor Listing</strong></td><td>Local gear, tools, or services (30 days)</td><td>$2 &ndash; $5</td></tr>
-              <tr><td><strong>Pinned / Builder Underwriter</strong></td><td>Local shops &amp; makers keeping the hub ad-free</td><td>$25 / mo</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="view-join" class="view">
-    <div class="card room-surface" style="--room-accent:var(--trim-air);">
-      <div class="room-bar">
-        <button type="button" class="btn" data-view="home">&larr; Front Room</button>
-        <div class="room-toggles">
-          <button type="button" class="btn" data-rt="room-lamp">Lamp</button>
-          <button type="button" class="btn" data-rt="room-serif">Serif</button>
-        </div>
-      </div>
-      <h2>Become a Member &amp; Core Builders</h2>
-      <p class="small muted" style="margin:0 0 10px;">Empathy, love in life, and real human connection come first here. Join simply so we can keep the house warm, neighborly, and free from outrage algorithms.</p>
-      <div class="subspace-tabs">
-        <button type="button" class="sub-btn active" data-sub="join-member">Quick Sign-Up</button>
-        <button type="button" class="sub-btn" data-sub="join-team">Join the Team (Builders)</button>
-      </div>
-      <div class="sub-panel active" id="sub-join-member">
-        <div class="subspace-grid" style="margin-bottom:12px;">
-          <div class="card" style="margin:0;">
-            <h3>Why Join?</h3>
-            <ul class="clean small">
-              <li>Save your room preferences, drafts, and check-ins in one portable profile.</li>
-              <li>Post local classifieds, postcards, and real-world meetup notes.</li>
-              <li>Help replace doomscrolling with a calm, neighbor-first space.</li>
-            </ul>
-          </div>
-          <div class="card" style="margin:0;">
-            <h3>Local Member Card</h3>
-            <input type="text" id="mem-name" maxlength="30" placeholder="Name or callsign (optional)" />
-            <input type="text" id="mem-area" maxlength="40" placeholder="Town / ZIP (e.g., Asheville 28801)" />
-            <input type="password" id="mem-pass" autocomplete="new-password" placeholder="Optional local lock passphrase" />
-            <button type="button" class="btn" id="btn-save-mem">Save My Profile</button>
-            <div id="mem-status" class="status-line"></div>
-          </div>
-        </div>
-        <p class="small muted" style="margin:0;">Want to help build this from the ground up? <button type="button" class="readout" id="btn-open-team" style="color:var(--accent);border-color:var(--accent);">Join the Team &rarr;</button></p>
-      </div>
-      <div class="sub-panel" id="sub-join-team">
-        <p class="small muted">We&rsquo;re gathering a small, grounded core group who care about people more than metrics:</p>
-        <ul class="clean small">
-          <li><strong>Stewards &amp; Listeners:</strong> Calm, empathetic neighbors who keep rooms welcoming and conflict low.</li>
-          <li><strong>Radio &amp; Mesh Operators:</strong> Ham/GMRS/LoRa folks who can maintain local repeaters and field sheets.</li>
-          <li><strong>Coders &amp; Tinkerers:</strong> Offline-first web, Raspberry Pi, and privacy-focused builders.</li>
-          <li><strong>Writers, Artists &amp; Musicians:</strong> Storytellers who give the house real warmth and voice.</li>
-          <li><strong>Local Organizers &amp; Connectors:</strong> People who know the pantries, trails, venues, and mutual-aid crews.</li>
-          <li><strong>Accessibility Testers:</strong> Folks who help make sure every room works well for every body and screen.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <footer class="ftr">
-    <span>KO4WSG &middot; Knock Out 4 What&rsquo;s Good &middot; ko4wsg.com &middot; Grid EM85</span>
-    <div class="ftr-links">
-      <a href="https://www.drivenc.gov/" target="_blank" rel="noopener noreferrer">DriveNC</a>
-      <a href="https://www.weather.gov/gsp/" target="_blank" rel="noopener noreferrer">NWS AVL</a>
-      <a href="https://www.wcars.org/" target="_blank" rel="noopener noreferrer">WCARS</a>
-      <a href="https://meshtastic.org/" target="_blank" rel="noopener noreferrer">Meshtastic</a>
-    </div>
-  </footer>
-</main>
-
-<script>
-(function(){
-  var NS = "ko4wsg_v24_";
-  var SHIREEN = "“My bet (or rather, my hope) 4 2027 is a counterculture movement: more people realizing there’s more to life than working, staring at your phone, and buying things. Let’s get outside and touch seagrass!” —Shireen Rahimi, marine scientist and National Geographic Explorer";
-
-  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  function g(k,f){ try{ var r=localStorage.getItem(NS+k); return r?JSON.parse(r):f; }catch(e){ return f; } }
-  function s(k,v){ try{ localStorage.setItem(NS+k,JSON.stringify(v)); return true; }catch(e){ return false; } }
-  function isHexColor(v){ return /^#[0-9a-fA-F]{6}$/.test(String(v||'')); }
-
-  // Drawer management (mutual exclusion + Escape + outside click + beforeprint)
-  var paletteBtn = document.getElementById('btn-palette-toggle');
-  var paletteDrawer = document.getElementById('palette-drawer');
-  var a11yBtn = document.getElementById('btn-a11y-toggle');
-  var a11yDrawer = document.getElementById('a11y-drawer');
-
-  function setDrawer(which, open){
-    if(which === 'palette'){
-      paletteDrawer.classList.toggle('open', open);
-      paletteBtn.classList.toggle('active', open);
-      paletteBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if(open){ a11yDrawer.classList.remove('open'); a11yBtn.classList.remove('active'); a11yBtn.setAttribute('aria-expanded','false'); }
-    } else {
-      a11yDrawer.classList.toggle('open', open);
-      a11yBtn.classList.toggle('active', open);
-      a11yBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if(open){ paletteDrawer.classList.remove('open'); paletteBtn.classList.remove('active'); paletteBtn.setAttribute('aria-expanded','false'); }
-    }
-  }
-  function closeAllDrawers(){ setDrawer('palette', false); setDrawer('a11y', false); }
-
-  paletteBtn.addEventListener('click', function(){ setDrawer('palette', !paletteDrawer.classList.contains('open')); });
-  a11yBtn.addEventListener('click', function(){ setDrawer('a11y', !a11yDrawer.classList.contains('open')); });
-
-  document.addEventListener('click', function(e){
-    if(!e.target.closest || !e.target.closest('#top-hdr')){ closeAllDrawers(); }
-    var v = e.target.closest ? e.target.closest('[data-view]') : null;
-    if(v){ e.preventDefault(); closeAllDrawers(); openView(v.getAttribute('data-view')); return; }
-    var rt = e.target.closest ? e.target.closest('[data-rt]') : null;
-    if(rt){ var sf = rt.closest('.room-surface'); if(sf){ sf.classList.toggle(rt.getAttribute('data-rt')); rt.classList.toggle('active'); } return; }
-    var sub = e.target.closest ? e.target.closest('[data-sub]') : null;
-    if(sub){
-      var bar = sub.parentElement, p = bar.parentElement;
-      bar.querySelectorAll('.sub-btn').forEach(function(b){ b.classList.remove('active'); }); sub.classList.add('active');
-      p.querySelectorAll('.sub-panel').forEach(function(x){ x.classList.remove('active'); });
-      var t = document.getElementById('sub-'+sub.getAttribute('data-sub')); if(t) t.classList.add('active');
-      return;
-    }
-    var pc = e.target.closest ? e.target.closest('#pc-card') : null;
-    if(pc && !e.target.closest('#pc-replies')) document.getElementById('pc-replies').classList.toggle('open');
-  });
-
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAllDrawers(); });
-  window.addEventListener('beforeprint', closeAllDrawers);
-
-  function openView(id){
-    var vs = document.querySelectorAll('.view');
-    for(var i=0;i<vs.length;i++) vs[i].classList.remove('active');
-    var target = document.getElementById('view-'+id) || document.getElementById('view-home');
-    target.classList.add('active');
-    try{ history.replaceState(null,'','#'+id); }catch(e){}
-    var mainEl = document.getElementById('main-content');
-    if(mainEl) mainEl.focus({preventScroll:true});
-    window.scrollTo(0,0);
-  }
-
-  // Theme & Palette Override
-  var THEMES = [
-    {cls:'', label:'Theme: Retro-80s'},
-    {cls:'theme-amber', label:'Theme: Amber'},
-    {cls:'theme-contrast', label:'Theme: Contrast'},
-    {cls:'theme-paper', label:'Theme: Paper'}
-  ];
-  var ti = g('theme_idx', 0);
-  if(typeof ti !== 'number' || ti < 0 || ti >= THEMES.length) ti = 0;
-
-  function clearPaletteOverride(){
-    ['--bg','--surface','--accent','--border','--text'].forEach(function(prop){ document.documentElement.style.removeProperty(prop); });
-  }
-  function applySavedPalette(){
-    var pal = g('palette', null);
-    if(!pal) return;
-    if(isHexColor(pal.bg)){ document.documentElement.style.setProperty('--bg', pal.bg); document.getElementById('pal-bg').value = pal.bg; }
-    if(isHexColor(pal.surface)){ document.documentElement.style.setProperty('--surface', pal.surface); document.getElementById('pal-surface').value = pal.surface; }
-    if(isHexColor(pal.accent)){ document.documentElement.style.setProperty('--accent', pal.accent); document.getElementById('pal-accent').value = pal.accent; }
-    if(isHexColor(pal.border)){ document.documentElement.style.setProperty('--border', pal.border); document.getElementById('pal-border').value = pal.border; }
-    if(isHexColor(pal.text)){ document.documentElement.style.setProperty('--text', pal.text); document.getElementById('pal-text').value = pal.text; }
-  }
-  function applyTheme(idx){
-    ti = idx % THEMES.length;
-    document.body.classList.remove('theme-amber','theme-contrast','theme-paper');
-    if(THEMES[ti].cls) document.body.classList.add(THEMES[ti].cls);
-    document.getElementById('btn-theme').textContent = THEMES[ti].label;
-    s('theme_idx', ti);
-  }
-  document.getElementById('btn-theme').addEventListener('click', function(){
-    closeAllDrawers();
-    clearPaletteOverride();
-    s('palette', null);
-    applyTheme(ti + 1);
-  });
-  document.getElementById('btn-pal-apply').addEventListener('click', function(){
-    var pal = {
-      bg: document.getElementById('pal-bg').value,
-      surface: document.getElementById('pal-surface').value,
-      accent: document.getElementById('pal-accent').value,
-      border: document.getElementById('pal-border').value,
-      text: document.getElementById('pal-text').value
-    };
-    s('palette', pal);
-    applySavedPalette();
-    closeAllDrawers();
-  });
-  document.getElementById('btn-pal-reset').addEventListener('click', function(){
-    s('palette', null);
-    clearPaletteOverride();
-    closeAllDrawers();
-  });
-
-  // Font scale & persistent A11y toggles
-  var scale = g('scale', 100);
-  function setScale(v){
-    scale = Math.max(80, Math.min(140, Number(v) || 100));
-    document.documentElement.style.setProperty('--font-size', (16*scale/100)+'px');
-    document.getElementById('scale-label').textContent = scale+'%';
-    s('scale', scale);
-  }
-  document.getElementById('btn-font-dec').addEventListener('click', function(){ closeAllDrawers(); setScale(scale-10); });
-  document.getElementById('btn-font-inc').addEventListener('click', function(){ closeAllDrawers(); setScale(scale+10); });
-  document.getElementById('btn-print').addEventListener('click', function(){ closeAllDrawers(); window.print(); });
-
-  var A11Y_KEYS = ['a11y-large','a11y-dyslexia','a11y-focus','a11y-calm','a11y-dim','a11y-single'];
-  var savedA11y = g('a11y', {});
-  A11Y_KEYS.forEach(function(k){
-    var el = document.getElementById(k);
-    var checked = Boolean(savedA11y[k]);
-    el.checked = checked;
-    document.body.classList.toggle(k, checked);
-    el.addEventListener('change', function(){
-      document.body.classList.toggle(k, el.checked);
-      var cur = g('a11y', {}); cur[k] = el.checked; s('a11y', cur);
-    });
-  });
-
-  // Prompts & Visitor counter
-  var PROMPTS = [
-    'Check 146.910 MHz (PL 91.5) or log a quiet local check-in before bed.',
-    'Compare 1916 vs. 1930s Asheville civic records in the Attic Study.',
-    'Write one unsent sentence in the Quiet Corner and export your JSON backup.'
-  ];
-  var pi = 0;
-  document.getElementById('btn-next-prompt').addEventListener('click', function(){ pi=(pi+1)%PROMPTS.length; document.getElementById('daily-prompt').textContent=PROMPTS[pi]; });
-  var vis = (Number(g('vis', 1427)) || 1427) + 1; s('vis', vis);
-  document.getElementById('vis-readout').textContent = 'LOCAL #'+String(vis).padStart(6,'0');
-
-  // Clocks & Calendar
-  var ZONES = [['Asheville / ET','America/New_York'],['UTC','UTC'],['London','Europe/London'],['Lisbon','Europe/Lisbon'],['Tokyo','Asia/Tokyo'],['Los Angeles','America/Los_Angeles']];
-  function clock(){
-    var n=new Date(), et=n.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
-    var dt=n.toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric'}).toUpperCase();
-    var utc=n.toISOString().slice(11,19)+' UTC';
-    document.getElementById('btn-clock').textContent=et; document.getElementById('btn-date').textContent=dt;
-    var bc=document.getElementById('bunker-clock'); if(bc) bc.textContent=et+' | '+utc;
-    var wg=document.getElementById('wc-grid');
-    if(wg) wg.innerHTML=ZONES.map(function(z){ var t=n.toLocaleTimeString('en-US',{timeZone:z[1],hour:'2-digit',minute:'2-digit',second:'2-digit',timeZoneName:'short'}); return '<div class="card" style="margin:0;"><strong>'+esc(z[0])+'</strong><div class="mono" style="margin-top:4px;">'+esc(t)+'</div></div>'; }).join('');
-  }
-  function buildCal(){
-    var n=new Date(),y=n.getFullYear(),m=n.getMonth(),today=n.getDate();
-    document.getElementById('cal-title').textContent=n.toLocaleDateString('en-US',{month:'long',year:'numeric'}).toUpperCase();
-    var first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
-    var h='<table><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody><tr>';
-    for(var i=0;i<first;i++) h+='<td></td>';
-    for(var d=1;d<=days;d++){ if((first+d-1)%7===0&&d>1) h+='</tr><tr>'; h+='<td class="mono" style="'+(d===today?'color:var(--accent);font-weight:700;':'')+'">'+d+'</td>'; }
-    h+='</tr></tbody></table>'; document.getElementById('cal-grid').innerHTML=h;
-  }
-  clock(); buildCal(); setInterval(clock,1000);
-
-  // Postcards, Quiet Shelf, Kitchen, Bunker Check-Ins, Drafts, Region Pack
-  var pcs = g('pc', [{id:'PC-001',author:'Jennifer Fulford',time:'Dec 28, 2026 — 12:23 PM EST',text:SHIREEN,replies:[]}]);
-  function renderPc(){
-    var pc=pcs[pcs.length-1];
-    document.getElementById('pc-badge').textContent=pc.id;
-    document.getElementById('pc-quote').textContent=pc.text;
-    document.getElementById('pc-meta').textContent='['+pc.id+'] Submitted by: '+pc.author+' · '+pc.time;
-    document.getElementById('pc-count').textContent=pc.replies.length;
-    document.getElementById('pc-reply-list').innerHTML=pc.replies.map(function(r){ return '<div>&bull; '+esc(r)+'</div>'; }).join('');
-  }
-  document.getElementById('btn-pc-reply').addEventListener('click', function(){
-    var i=document.getElementById('pc-reply-input'), v=i.value.trim(); if(!v) return;
-    pcs[pcs.length-1].replies.push(v); s('pc',pcs); i.value=''; renderPc();
-  });
-
-  var regrets = g('reg', ['Unsent: I still keep the voicemail I never returned.']);
-  function renderRegrets(){ document.getElementById('regret-list').innerHTML=regrets.map(function(r){ return '<div class="confession">'+esc(r)+'</div>'; }).join(''); }
-  document.getElementById('btn-add-regret').addEventListener('click', function(){ var i=document.getElementById('regret-input'),v=i.value.trim(); if(!v) return; regrets.unshift(v); s('reg',regrets); i.value=''; renderRegrets(); });
-
-  var foods = g('food', ['Sample: West AVL pantry & cast-iron bean soup notes.']);
-  function renderFood(){ document.getElementById('food-list').innerHTML=foods.map(function(f){ return '<div style="padding:4px 0;border-bottom:1px solid var(--border-soft);">'+esc(f)+'</div>'; }).join(''); }
-  document.getElementById('btn-add-food').addEventListener('click', function(){ var i=document.getElementById('food-input'),v=i.value.trim(); if(!v) return; foods.unshift(v); s('food',foods); i.value=''; renderFood(); });
-
-  var chks = g('chk', ['KO4WSG — AVL EM85 OK']);
-  function renderChk(){ document.getElementById('chk-log').innerHTML=chks.map(function(c){ return '<div style="padding:3px 0;border-bottom:1px dashed var(--red-border);">'+esc(c)+'</div>'; }).join(''); }
-  document.getElementById('btn-add-chk').addEventListener('click', function(){ var n=document.getElementById('chk-name').value.trim()||'KO4WSG',a=document.getElementById('chk-area').value.trim()||'EM85'; chks.unshift(n+' — '+a+' ('+new Date().toLocaleTimeString()+')'); s('chk',chks); document.getElementById('chk-area').value=''; renderChk(); });
-
-  document.getElementById('attic-draft').value = g('draft','');
-  document.getElementById('btn-save-attic').addEventListener('click', function(){ s('draft',document.getElementById('attic-draft').value); document.getElementById('attic-msg').textContent='Saved locally.'; });
-
-  var pack = g('pack', {zip:'28801', rep:'WCARS 146.910 MHz (PL 91.5)'});
-  function renderPack(){
-    document.getElementById('loc-zip').value=pack.zip;
-    document.getElementById('loc-rep').value=pack.rep;
-    document.getElementById('btn-weather').textContent=(pack.zip||'EM85')+' · AVL';
-    document.getElementById('loc-preview').innerHTML='Saved: <strong>'+esc(pack.zip)+'</strong> &middot; '+esc(pack.rep);
-  }
-  document.getElementById('btn-save-pack').addEventListener('click', function(){ pack={zip:document.getElementById('loc-zip').value.trim()||'28801',rep:document.getElementById('loc-rep').value.trim()}; s('pack',pack); renderPack(); });
-
-  // Classifieds & Member Card
-  var clsItems = g('cls', [
-    {title:'2m/70cm Roll-Up J-Pole', price:'$25 or trade', cat:'Radio & Mesh', contact:'West AVL — net check-in'},
-    {title:'Free cardboard boxes & packing paper', price:'Free', cat:'Free / Mutual Aid', contact:'North AVL — weekends'}
-  ]);
-  function renderCls(){
-    var el=document.getElementById('cls-list'); if(!el) return;
-    el.innerHTML=clsItems.map(function(c){
-      return '<div class="card" style="margin:0 0 8px;padding:10px 12px;border-left-color:var(--accent);">'
-        + '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>'+esc(c.title)+'</strong><span class="mono small" style="color:var(--cyan);">'+esc(c.price)+'</span></div>'
-        + '<div class="small muted">'+esc(c.cat)+' &middot; '+esc(c.contact)+'</div></div>';
-    }).join('');
-  }
-  document.getElementById('btn-add-cls').addEventListener('click', function(){
-    var t=document.getElementById('cls-title').value.trim(); if(!t) return;
-    clsItems.unshift({
-      title:t,
-      price:document.getElementById('cls-price').value.trim()||'Trade / Ask',
-      cat:document.getElementById('cls-cat').value||'Goods & Gear',
-      contact:document.getElementById('cls-contact').value.trim()||'Local / EM85'
-    });
-    s('cls',clsItems);
-    ['cls-title','cls-price','cls-contact'].forEach(function(id){ document.getElementById(id).value=''; });
-    renderCls();
-  });
-
-  async function sha256Hex(text){
-    if(!text || !window.crypto || !crypto.subtle) return '';
-    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
-  }
-
-  var mem = g('mem', null);
-  function renderMem(){
-    var st=document.getElementById('mem-status');
-    var badge=document.getElementById('op-header-badge');
-    if(mem){
-      document.getElementById('mem-name').value=mem.name||'';
-      document.getElementById('mem-area').value=mem.area||'';
-      st.textContent='Saved on this device: '+(mem.name||'Neighbor')+(mem.area?' ('+mem.area+')':'');
-      badge.textContent=(mem.name||'Member')+' · zerbatec repeater';
-    } else {
-      st.textContent='No account needed — saves locally on this device.';
-      badge.textContent='Guest · zerbatec repeater';
-    }
-  }
-  document.getElementById('btn-save-mem').addEventListener('click', async function(){
-    var pass=document.getElementById('mem-pass').value;
-    var hash=pass ? await sha256Hex(pass) : ((mem && mem.hash) || '');
-    mem={name:document.getElementById('mem-name').value.trim()||'Neighbor', area:document.getElementById('mem-area').value.trim()||'EM85', hash:hash};
-    s('mem',mem);
-    document.getElementById('mem-pass').value='';
-    renderMem();
-  });
-  document.getElementById('btn-open-team').addEventListener('click', function(){ var b=document.querySelector('[data-sub="join-team"]'); if(b) b.click(); });
-
-  // Full JSON backup & restore
-  document.getElementById('btn-export').addEventListener('click', function(){
-    var payload = {
-      exportedAt: new Date().toISOString(),
-      theme_idx: ti,
-      scale: scale,
-      a11y: g('a11y', {}),
-      palette: g('palette', null),
-      postcards: pcs, regrets: regrets, food: foods, checkins: chks,
-      draft: g('draft',''), pack: pack, classifieds: clsItems, member: mem
-    };
-    var b = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
-    var url = URL.createObjectURL(b);
-    var a = document.createElement('a'); a.href = url; a.download = 'ko4wsg-v24-backup.json';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  });
-  document.getElementById('import-json').addEventListener('change', function(e){
-    var f=e.target.files && e.target.files[0]; if(!f) return;
-    var r=new FileReader();
-    r.onload=function(){
-      try{
-        var p=JSON.parse(r.result);
-        if(Array.isArray(p.postcards)){ pcs=p.postcards; s('pc',pcs); }
-        if(Array.isArray(p.regrets)){ regrets=p.regrets; s('reg',regrets); }
-        if(Array.isArray(p.food)){ foods=p.food; s('food',foods); }
-        if(Array.isArray(p.checkins)){ chks=p.checkins; s('chk',chks); }
-        if(typeof p.draft==='string'){ s('draft',p.draft); document.getElementById('attic-draft').value=p.draft; }
-        if(p.pack && typeof p.pack==='object'){ pack=p.pack; s('pack',pack); }
-        if(Array.isArray(p.classifieds)){ clsItems=p.classifieds; s('cls',clsItems); }
-        if(p.member && typeof p.member==='object'){ mem=p.member; s('mem',mem); }
-        if(typeof p.theme_idx==='number') applyTheme(p.theme_idx);
-        if(typeof p.scale==='number') setScale(p.scale);
-        if(p.palette) s('palette', p.palette);
-        applySavedPalette();
-        renderPc(); renderRegrets(); renderFood(); renderChk(); renderPack(); renderCls(); renderMem();
-        closeAllDrawers();
-      }catch(_){}
-    };
-    r.readAsText(f);
-  });
-
-  // IndexedDB audio bench
-  var tracks=[], db=null;
-  if(window.indexedDB){
-    try{
-      var req=indexedDB.open('ko4wsg_v24_db',1);
-      req.onupgradeneeded=function(){ req.result.createObjectStore('tracks',{keyPath:'name'}); };
-      req.onsuccess=function(){
-        db=req.result;
-        var tx=db.transaction('tracks','readonly').objectStore('tracks').getAll();
-        tx.onsuccess=function(){ tracks=(tx.result||[]).map(function(row){ return {name:row.name,url:URL.createObjectURL(row.blob)}; }); renderTracks(); };
-      };
-    }catch(_){}
-  }
-  function renderTracks(){ document.getElementById('track-list').innerHTML=tracks.map(function(t,i){ return '<div class="track" data-i="'+i+'"><span>'+esc(t.name)+'</span><span class="mono">PLAY</span></div>'; }).join(''); }
-  function playTrack(i){ var t=tracks[i]; if(!t) return; var a=document.getElementById('audio-el'); a.src=t.url; document.getElementById('now-playing').textContent='Playing: '+t.name; a.play().catch(function(){}); }
-  document.getElementById('wav-input').addEventListener('change', function(e){
-    var files=Array.prototype.slice.call(e.target.files||[]); if(!files.length) return;
-    var add=files.map(function(f){ return {name:f.name,blob:f,url:URL.createObjectURL(f)}; });
-    tracks=tracks.concat(add); renderTracks(); playTrack(tracks.length-add.length);
-    if(db){ try{ var st=db.transaction('tracks','readwrite').objectStore('tracks'); add.forEach(function(item){ st.put({name:item.name,blob:item.blob}); }); }catch(_){} }
-  });
-  document.getElementById('btn-clear-audio').addEventListener('click', function(){ tracks=[]; renderTracks(); document.getElementById('now-playing').textContent='Cleared.'; if(db){ try{ db.transaction('tracks','readwrite').objectStore('tracks').clear(); }catch(_){} } });
-  document.getElementById('track-list').addEventListener('click', function(e){ var el=e.target.closest?e.target.closest('[data-i]'):null; if(el) playTrack(Number(el.getAttribute('data-i'))); });
-
-  // Repeater ZIP lookup
-  var ZIPS={'28801':[35.5951,-82.5515,'AVL'],'28804':[35.6368,-82.5618,'N AVL'],'28704':[35.4698,-82.5337,'S AVL'],'28739':[35.3187,-82.4609,'HVL'],'28786':[35.4887,-82.9887,'WAY'],'28202':[35.2271,-80.8431,'CLT']};
-  var NETS=[['WCARS Spivey','146.910 MHz (-, PL 91.5)',35.4259,-82.7565],['BRARC','146.640 MHz (-, PL 91.5)',35.3187,-82.4609],['Blue Ridge Traffic Net','146.610 MHz (-)',35.5951,-82.5515],['Oasis Shrine Net','145.190 MHz (-)',35.5951,-82.5515],['zerbatec repeater','Local fallback',35.58,-82.56],['Meshtastic US','906.875 MHz LoRa',35.5951,-82.5515]];
-  function dist(a,b,c,d){ var R=3958.8,p=(c-a)*Math.PI/180,l=(d-b)*Math.PI/180,x=Math.sin(p/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(l/2)**2; return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); }
-  function renderReps(zip){ var o=ZIPS[(zip||'28801').trim()]||ZIPS['28801']; var rows=NETS.map(function(n){ return {name:n[0],freq:n[1],d:dist(o[0],o[1],n[2],n[3])}; }).sort(function(a,b){ return a.d-b.d; }); document.getElementById('rep-body').innerHTML=rows.map(function(r){ return '<tr><td>'+esc(r.name)+'</td><td class="mono">'+esc(r.freq)+'</td><td class="mono">'+r.d.toFixed(1)+' mi ('+esc(o[2])+')</td></tr>'; }).join(''); }
-  document.getElementById('btn-lookup-zip').addEventListener('click', function(){ renderReps(document.getElementById('zip-input').value); });
-
-  function updateNet(){
-    var el = document.getElementById('net-pill');
-    if(el) el.textContent = navigator.onLine ? 'Online · Zero-Tracker' : 'Offline Mode · Local Ready';
-  }
-  window.addEventListener('online', updateNet);
-  window.addEventListener('offline', updateNet);
-  updateNet();
-
-  applyTheme(ti);
-  applySavedPalette();
-  setScale(scale);
-  renderPc(); renderRegrets(); renderFood(); renderChk(); renderPack(); renderReps('28801'); renderCls(); renderMem();
-  if(location.hash && document.getElementById('view-'+location.hash.slice(1))) openView(location.hash.slice(1));
-})();
-</script>
-</body>
-</html>
+    <div class="card room-
