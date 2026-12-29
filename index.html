@@ -643,4 +643,81 @@
     });
 
     function renderChk(){ var arr = g('chk_log', []), el = document.getElementById('chk-log'); if(!el) return; el.innerHTML = arr.length ? arr.map(function(x){ return '<div class="notice" style="margin-bottom:6px;"><strong>'+esc(x.n)+'</strong> ('+esc(x.t)+')<br>'+esc(x.a)+'</div>'; }).join('') : '<div class="muted">No check-ins saved on this device yet.</div>'; }
-    document.getElementById('btn-add-chk').addEventListener('click
+    document.getElementById('btn-add-chk').addEventListener('click', function(){
+      var n = (document.getElementById('chk-name').value||'').trim()||'Guest', a = (document.getElementById('chk-area').value||'').trim(); if(!a) return;
+      var arr = g('chk_log', []); arr.unshift({n:n, a:a, t:new Date().toLocaleString()}); s('chk_log', arr.slice(0,30)); document.getElementById('chk-area').value=''; renderChk();
+    });
+    document.getElementById('btn-chk-template').addEventListener('click', function(){
+      var mem = g('member', {});
+      document.getElementById('chk-name').value = mem.name || 'KO4WSG';
+      document.getElementById('chk-area').value = (mem.area || '28801') + ', listening on 146.910';
+    });
+
+    var ZIPS = {'28801':[35.5951,-82.5515],'28804':[35.6371,-82.5612],'28704':[35.4832,-82.5337],'28739':[35.3187,-82.4609],'28786':[35.4887,-82.9887],'28202':[35.2271,-80.8431]};
+    var REPS = [
+      {name:'WCARS',freq:'146.910 MHz',sched:'Mon 8:00 PM ET',lat:35.533,lon:-82.711},
+      {name:'BRARC',freq:'146.640 MHz',sched:'Sun 8:00 PM ET',lat:35.319,lon:-82.461},
+      {name:'Blue Ridge Traffic',freq:'146.610 MHz',sched:'Nightly 9:00 PM ET',lat:35.595,lon:-82.552},
+      {name:'Oasis',freq:'145.190 MHz',sched:'Sun 9:00 PM ET',lat:35.425,lon:-83.320}
+    ];
+    function distMi(a1,o1,a2,o2){ var R=3958.8,r=Math.PI/180,da=(a2-a1)*r,d0=(o2-o1)*r,x=Math.sin(da/2)*Math.sin(da/2)+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(d0/2)*Math.sin(d0/2); return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)); }
+    document.getElementById('btn-lookup-zip').addEventListener('click', function(){
+      var z=(document.getElementById('zip-input').value||'').trim().slice(0,5), coords=ZIPS[z], body=document.getElementById('rep-body'); if(!body) return;
+      if(!coords){ body.innerHTML=REPS.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="mono">'+esc(r.freq)+'</td><td>'+esc(r.sched)+'</td><td class="mono">ZIP not in table</td></tr>';}).join(''); return; }
+      body.innerHTML=REPS.map(function(r){return {name:r.name,freq:r.freq,sched:r.sched,d:distMi(coords[0],coords[1],r.lat,r.lon)};}).sort(function(a,b){return a.d-b.d;}).map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="mono">'+esc(r.freq)+'</td><td>'+esc(r.sched)+'</td><td class="mono">~'+r.d.toFixed(1)+' mi</td></tr>';}).join('');
+    });
+
+    function renderCls(){ var arr=g('classifieds',[]), el=document.getElementById('cls-list'); if(!el) return; el.innerHTML=arr.length?arr.map(function(x){return '<div class="notice" style="margin-bottom:8px;"><strong>'+esc(x.title)+'</strong> &middot; <span class="mono">'+esc(x.price)+'</span><div class="small muted">'+esc(x.cat)+' &middot; '+esc(x.contact)+'</div></div>';}).join(''):'<div class="small muted">No listings saved on this device yet.</div>'; }
+    document.getElementById('btn-add-cls').addEventListener('click', function(){
+      var t=(document.getElementById('cls-title').value||'').trim(); if(!t) return;
+      var arr=g('classifieds',[]); arr.unshift({title:t,price:(document.getElementById('cls-price').value||'Swap').trim(),cat:document.getElementById('cls-cat').value,contact:(document.getElementById('cls-contact').value||'').trim()});
+      s('classifieds',arr.slice(0,50)); document.getElementById('cls-title').value=''; document.getElementById('cls-price').value=''; document.getElementById('cls-contact').value=''; renderCls();
+    });
+
+    function renderMem(){ var m=g('member',{}), badge=document.getElementById('op-header-badge'); if(badge) badge.textContent=m.name?(m.name+(m.area?' ('+m.area+')':'')):'Check in as guest'; var nEl=document.getElementById('mem-name'), aEl=document.getElementById('mem-area'); if(nEl&&m.name) nEl.value=m.name; if(aEl&&m.area) aEl.value=m.area; }
+    document.getElementById('btn-save-mem').addEventListener('click', function(){ s('member',{name:(document.getElementById('mem-name').value||'').trim(),area:(document.getElementById('mem-area').value||'').trim()}); renderMem(); document.getElementById('mem-status').textContent='Saved on this device.'; });
+
+    var adEl=document.getElementById('attic-draft'); if(adEl) adEl.value=g('attic_draft','');
+    document.getElementById('btn-save-attic').addEventListener('click', function(){ s('attic_draft',document.getElementById('attic-draft').value||''); document.getElementById('attic-msg').textContent='Draft saved on this device.'; });
+
+    function renderRegrets(){ var arr=g('regrets',[]), el=document.getElementById('regret-list'); if(!el) return; el.innerHTML=arr.map(function(x){return '<div class="confession">'+esc(x.m)+'<div class="mono small muted">'+esc(x.t)+'</div></div>';}).join(''); }
+    document.getElementById('btn-add-regret').addEventListener('click', function(){ var inp=document.getElementById('regret-input'), v=(inp.value||'').trim(); if(!v) return; var arr=g('regrets',[]); arr.unshift({m:v,t:new Date().toLocaleString()}); s('regrets',arr.slice(0,50)); inp.value=''; renderRegrets(); });
+
+    function renderFood(){ var arr=g('food_notes',[]), el=document.getElementById('food-list'); if(!el) return; el.innerHTML=arr.map(function(x){return '<div class="notice" style="margin-bottom:6px;">'+esc(x.m)+' <span class="muted">('+esc(x.t)+')</span></div>';}).join(''); }
+    document.getElementById('btn-add-food').addEventListener('click', function(){ var inp=document.getElementById('food-input'), v=(inp.value||'').trim(); if(!v) return; var arr=g('food_notes',[]); arr.unshift({m:v,t:new Date().toLocaleDateString()}); s('food_notes',arr.slice(0,50)); inp.value=''; renderFood(); });
+
+    var audioUrls=[];
+    document.getElementById('wav-input').addEventListener('change', function(e){
+      var files=Array.prototype.slice.call(e.target.files||[]), list=document.getElementById('track-list'), player=document.getElementById('audio-el'), np=document.getElementById('now-playing');
+      files.forEach(function(f){ var u=URL.createObjectURL(f); audioUrls.push(u); var div=document.createElement('div'); div.className='track'; div.innerHTML='<span>'+esc(f.name)+'</span><span class="mono small muted">Play</span>'; div.addEventListener('click', function(){ player.src=u; player.play().catch(function(){}); if(np) np.textContent='Playing: '+f.name; }); if(list) list.appendChild(div); });
+    });
+    document.getElementById('btn-clear-audio').addEventListener('click', function(){
+      audioUrls.forEach(function(u){try{URL.revokeObjectURL(u);}catch(_){}}); audioUrls=[]; var list=document.getElementById('track-list'); if(list) list.innerHTML=''; var player=document.getElementById('audio-el'); if(player){player.pause();player.removeAttribute('src');player.load();} var np=document.getElementById('now-playing'); if(np) np.textContent='Audio files stay in this browser.';
+    });
+
+    function renderCal(){
+      var n=new Date(), y=n.getFullYear(), m=n.getMonth(), title=document.getElementById('cal-title'), grid=document.getElementById('cal-grid');
+      if(title) title.textContent=n.toLocaleDateString('en-US',{month:'long',year:'numeric'}).toUpperCase();
+      if(!grid) return;
+      var first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
+      var html='<table><thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr></thead><tbody><tr>';
+      for(var i=0;i<first;i++) html+='<td></td>';
+      for(var d=1;d<=days;d++){ var today=d===n.getDate()?' style="background:var(--accent);color:#fff;font-weight:700;"':''; html+='<td'+today+'>'+d+'</td>'; if((first+d)%7===0&&d<days) html+='</tr><tr>'; }
+      html+='</tr></tbody></table>'; grid.innerHTML=html;
+    }
+
+    document.getElementById('btn-export').addEventListener('click', function(){
+      var data={}; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf(NS)===0) data[k.slice(NS.length)]=g(k.slice(NS.length),null); }
+      var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}), u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download='ko4wsg-cozy-backup.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){URL.revokeObjectURL(u);},1000);
+    });
+    document.getElementById('import-json').addEventListener('change', function(e){
+      var f=e.target.files&&e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var obj=JSON.parse(r.result); Object.keys(obj||{}).forEach(function(k){s(k,obj[k]);}); location.reload(); }catch(_){} }; r.readAsText(f);
+    });
+
+    applyTheme(ti); applyPal(); setScale(scale); clock(); setInterval(clock,1000); updateStatus();
+    renderPc(); renderChk(); renderCls(); renderMem(); renderRegrets(); renderFood(); renderCal();
+    var h=(location.hash||'').replace('#',''); if(h&&document.getElementById('view-'+h)) openView(h);
+  })();
+  </script>
+</body>
+</html>
