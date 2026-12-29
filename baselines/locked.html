@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; frame-ancestors 'none';" />
+  <title>KO4WSG v2.3 — Porch-Sitting Neighborhood Hub (EM85)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #14110e;
+      --surface: #1d1814;
+      --surface-2: #26201b;
+      --ink: #f2e9da;
+      --muted: #c2b49f;
+      --brass: #cfa052;
+      --sage: #6f9e91;
+      --line: rgba(207, 160, 82, 0.28);
+      --radius: 12px;
+      --gap: clamp(12px, 2vw, 22px);
+      --pad: clamp(14px, 2.4vw, 26px);
+    }
+    body[data-theme="paper"] {
+      --bg: #f3ede0; --surface: #fffdf8; --surface-2: #eae2d2;
+      --ink: #191816; --muted: #524c44; --brass: #9a6522; --sage: #3b6e62;
+      --line: rgba(154, 101, 34, 0.30);
+    }
+    body[data-theme="forest"] {
+      --bg: #0f1714; --surface: #16221d; --surface-2: #1e2d26;
+      --ink: #e8efe9; --muted: #adc0b4; --brass: #c49a52; --sage: #7ab39c;
+      --line: rgba(196, 154, 82, 0.28);
+    }
+    body[data-theme="dusk84"] {
+      --bg: #141018; --surface: #1e1824; --surface-2: #282030;
+      --ink: #f3eaf7; --muted: #c5b6cf; --brass: #d9a05b; --sage: #66b5ad;
+      --line: rgba(217, 160, 91, 0.30);
+    }
+    body.grid-down, body[data-grid-down="1"] {
+      --bg: #000000; --surface: #070707; --surface-2: #0e0e0e;
+      --ink: #d8e8d8; --muted: #8aa38a; --brass: #79b879; --sage: #79b879;
+      --line: rgba(121, 184, 121, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; overflow-x: hidden; }
+    a { color: var(--brass); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    body.grid-down [data-requires-internet], body[data-grid-down="1"] [data-requires-internet] { display: none !important; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px clamp(12px, 3vw, 28px);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .brand { font-family: "Iowan Old Style", Palatino, Georgia, serif; letter-spacing: 0.08em; font-weight: 600; font-size: 0.98rem; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    button, input, textarea, select {
+      font: inherit; color: var(--ink); background: var(--surface-2);
+      border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px;
+    }
+    button { cursor: pointer; }
+    button.primary { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 18%, var(--surface-2)); }
+    .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+    .quiet-reminder {
+      text-align: center; color: var(--muted); font-size: 0.88rem;
+      padding: 10px 16px; border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 55%, transparent);
+    }
+
+    .shell { width: 100%; max-width: 1120px; margin: 0 auto; padding: var(--gap) clamp(10px, 2.5vw, 24px) 48px; }
+    .rooms-grid { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+    @media (min-width: 640px) {
+      .rooms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .room-span-2 { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1024px) {
+      .rooms-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .room-attic { grid-column: 1 / -1; }
+      .room-basement { grid-column: 1 / -1; }
+    }
+
+    .room {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: var(--pad); min-width: 0; overflow-wrap: anywhere;
+      box-shadow: inset 0 1px 0 color-mix(in srgb, var(--brass) 24%, transparent);
+    }
+    .room h2 { margin: 0 0 6px; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 1.15rem; font-weight: 600; }
+    .room p { margin: 0 0 10px; color: var(--muted); font-size: 0.94rem; }
+    .quiet-links { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 0.88rem; }
+
+    .desk {
+      margin-top: var(--gap); padding: var(--pad);
+      background: var(--surface-2); border: 1px solid var(--brass); border-radius: var(--radius);
+    }
+    .desk-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+
+    /* Bottom-docked PC-001 (JMF06) Postcard Mat — phone-first full width, 3:2 on wider screens */
+    .postcard-mat {
+      margin-top: 28px; padding: clamp(12px, 3vw, 26px);
+      background: color-mix(in srgb, var(--surface) 75%, var(--bg));
+      border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .postcard {
+      width: 100%; max-width: 680px; margin: 0 auto; aspect-ratio: 3 / 2;
+      background: var(--surface); border: 1px solid var(--brass); border-radius: 10px;
+      padding: clamp(14px, 3vw, 26px);
+      display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 10px;
+      align-content: space-between;
+    }
+    @media (max-width: 639px) {
+      .postcard { aspect-ratio: auto; min-height: 220px; grid-template-columns: 1fr; }
+      .postcard-mat { padding-left: 8px; padding-right: 8px; }
+    }
+    .postmark-svg { width: 84px; height: 84px; }
+    .quote-slot { margin: 0; font-family: "Iowan Old Style", Palatino, Georgia, serif; font-style: italic; font-size: clamp(0.98rem, 1.8vw, 1.18rem); }
+    .quote-cite { display: block; margin-top: 6px; font-style: normal; font-size: 0.82rem; color: var(--muted); }
+    .stamp-chip { display: inline-block; padding: 4px 10px; border: 1px dashed var(--brass); border-radius: 6px; font-size: 0.8rem; }
+
+    /* Gazette Classifieds directly beneath the postcard */
+    .gazette {
+      margin-top: 16px; padding: var(--pad);
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .gazette-items { display: grid; gap: 8px; margin-top: 12px; }
+    .gazette-item { padding: 10px 12px; border-left: 2px solid var(--brass); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 0.92rem; }
+    .note-status { font-size: 0.84rem; color: var(--sage); min-height: 1.2em; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body data-theme="gamble84">
+  <header class="topbar" role="banner">
+    <div class="brand">KO4WSG <span class="mono" style="font-size:0.82rem;color:var(--muted);">EM85 · v2.3</span></div>
+    <div class="controls">
+      <span class="mono" id="simplex-clock" aria-live="polite">:00–:05</span>
+      <button type="button" id="btn-grid-down" aria-pressed="false">GRID-DOWN</button>
+      <button type="button" id="btn-theme">Gamble '84</button>
+      <button type="button" id="btn-folio">Patron Folio: Off</button>
+    </div>
+  </header>
+
+  <div class="quiet-reminder" id="quiet-reminder">
+    Porch-sitting, not doomscrolling — finite local edition, zero ads, zero trackers, no home email required.
+  </div>
+
+  <main class="shell" id="main">
+    <section class="rooms-grid" aria-label="Neighborhood Rooms">
+      <article class="room room-attic" data-room="attic">
+        <h2>Attic &amp; Archives</h2>
+        <p>Local field notes, regional guides, and quiet reference sheets.</p>
+        <button type="button" data-open-room="attic">Open Attic</button>
+      </article>
+
+      <article class="room" data-room="living">
+        <h2>Living Room</h2>
+        <p>Unrushed listening, porch conversation, and low-glare reading.</p>
+        <ul class="quiet-links" data-requires-internet="true">
+          <li><a href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">Playlist · PLOEhb1D6bmqU</a></li>
+          <li><a href="https://www.youtube.com/@lionheartube" target="_blank" rel="noopener noreferrer">Channel · @lionheartube</a></li>
+        </ul>
+        <div class="row"><button type="button" data-open-room="living">Open Living Room</button></div>
+      </article>
+
+      <article class="room" data-room="bedroom">
+        <h2>Bedroom &amp; Study</h2>
+        <p>Private reading list and device-local journal notes.</p>
+        <button type="button" data-open-room="bedroom">Open Bedroom</button>
+      </article>
+
+      <article class="room" data-room="kitchen">
+        <h2>Kitchen Table</h2>
+        <p>Local-first Neighbor Card registration (<code>Handle #00xx</code> + <code>*</code>/<code>+</code>).</p>
+        <button type="button" data-open-room="kitchen">Open Kitchen</button>
+      </article>
+
+      <article class="room" data-room="garage">
+        <h2>Garage &amp; Radio Bench</h2>
+        <p>146.520 MHz simplex · 906.875 MHz mesh · field games.</p>
+        <button type="button" data-open-room="garage">Open Garage</button>
+      </article>
+
+      <article class="room room-basement" data-room="basement">
+        <h2>Basement Hub</h2>
+        <p>Check-in beacon, 15-word relay copy, and grid-down reference.</p>
+        <button type="button" data-open-room="basement">Open Basement</button>
+      </article>
+    </section>
+
+    <section class="desk" id="room-desk" hidden aria-live="polite">
+      <div class="desk-head">
+        <strong id="desk-title">Room Desk</strong>
+        <button type="button" id="desk-close">Close</button>
+      </div>
+      <div id="desk-body"></div>
+      <div class="row" id="neighbor-card-controls">
+        <label for="handle-input">Local Handle</label>
+        <input id="handle-input" type="text" maxlength="16" placeholder="Neighbor" />
+        <select id="trust-select" aria-label="Trust mark">
+          <option value="*">* Local</option>
+          <option value="+">+ Steward</option>
+        </select>
+        <button type="button" class="primary" id="save-card-btn">Save Local Card</button>
+        <span class="mono" id="active-id-readout">KO4WSG #0001 *</span>
+      </div>
+    </section>
+
+    <section class="postcard-mat" aria-label="PC-001 JMF06 Postcard and Mailbox">
+      <article class="postcard" id="postcard-jmf06">
+        <div>
+          <div class="mono" style="font-size:0.78rem;color:var(--muted);">PC-001 · JMF06 · LOCAL MAILBOX</div>
+          <blockquote class="quote-slot" id="quote-line">
+            <span id="quote-text">Your keepsake quote here</span>
+            <cite class="quote-cite">— Shireen Rahimi / Jennifer Fulford</cite>
+          </blockquote>
+        </div>
+        <svg class="postmark-svg" viewBox="0 0 100 100" role="img" aria-label="Circular postmark">
+          <defs><path id="pm-arc" d="M 50,50 m -34,0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0" /></defs>
+          <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
+          <text font-size="8.5" font-family="ui-monospace, monospace" fill="currentColor">
+            <textPath href="#pm-arc" id="postmark-text">KO4WSG #0001 * · EM85 · </textPath>
+          </text>
+        </svg>
+        <div class="row" style="grid-column: 1 / -1; justify-content: space-between;">
+          <span class="stamp-chip" id="stamp-label">Stamp: Standard Porch (Free)</span>
+          <div class="row" style="margin:0;">
+            <select id="stamp-select" aria-label="Postcard stamp">
+              <option value="standard">Standard Porch (Free)</option>
+              <option value="folio-deco">Patron Folio: Deco Brass (Local)</option>
+              <option value="folio-ridge">Patron Folio: Blue Ridge (Local)</option>
+            </select>
+            <button type="button" id="flip-card-btn" aria-expanded="false">Flip Note</button>
+          </div>
+        </div>
+      </article>
+      <div class="desk" id="postcard-back" hidden style="max-width:680px;margin:12px auto 0;">
+        <label for="postcard-note">Draft a local postcard note (stays on this device; no home email collected)</label>
+        <div class="row">
+          <input id="postcard-note" type="text" maxlength="180" style="flex:1;min-width:200px;" placeholder="Leave a calm note for the mailbox..." />
+          <button type="button" class="primary" id="save-note-btn">Save Note</button>
+        </div>
+        <div class="note-status" id="note-status"></div>
+      </div>
+    </section>
+
+    <section class="gazette" id="classifieds-broadsheet" aria-label="The Gazette Classifieds">
+      <div class="desk-head">
+        <div>
+          <h2 style="margin:0;font-family:'Iowan Old Style',Palatino,Georgia,serif;">The Gazette Classifieds</h2>
+          <div class="mono" style="font-size:0.8rem;color:var(--muted);">Finite neighborhood notices · No feeds</div>
+        </div>
+        <button type="button" id="toggle-gazette" aria-expanded="true">Collapse</button>
+      </div>
+      <div id="gazette-body">
+        <div class="row">
+          <input id="classified-input" type="text" maxlength="140" style="flex:1;min-width:200px;" placeholder="Offer a swap, book, or radio check-in..." />
+          <button type="button" class="primary" id="add-classified-btn">Post Notice</button>
+        </div>
+        <div class="gazette-items" id="gazette-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    const PREFIX = "ko4wsg_v23_";
+    const store = {
+      get(k) { try { return localStorage.getItem(PREFIX + k); } catch { return null; } },
+      set(k, v) { try { localStorage.setItem(PREFIX + k, String(v)); return true; } catch { return false; } }
+    };
+    function readJson(k, fallback) {
+      const raw = store.get(k);
+      if (!raw) return fallback;
+      try { const parsed = JSON.parse(raw); return parsed ?? fallback; } catch { return fallback; }
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    const THEMES = [
+      ["gamble84", "Gamble '84"],
+      ["paper", "Linen Paper"],
+      ["forest", "Blue Ridge"],
+      ["dusk84", "80s Dusk"]
+    ];
+    let themeIdx = Math.max(0, THEMES.findIndex(([id]) => id === store.get("theme")));
+    const applyTheme = () => {
+      const [id, label] = THEMES[themeIdx % THEMES.length];
+      document.body.setAttribute("data-theme", id);
+      document.getElementById("btn-theme").textContent = label;
+      store.set("theme", id);
+    };
+    applyTheme();
+    document.getElementById("btn-theme").addEventListener("click", (e) => {
+      themeIdx = e.shiftKey ? (themeIdx + THEMES.length - 1) % THEMES.length : (themeIdx + 1) % THEMES.length;
+      applyTheme();
+    });
+
+    let gridDown = store.get("grid_down") === "1";
+    const applyGridDown = () => {
+      document.body.classList.toggle("grid-down", gridDown);
+      document.body.setAttribute("data-grid-down", gridDown ? "1" : "0");
+      const btn = document.getElementById("btn-grid-down");
+      btn.setAttribute("aria-pressed", String(gridDown));
+      btn.textContent = gridDown ? "GRID-DOWN: ON" : "GRID-DOWN";
+      if (gridDown) openRoom("basement");
+      store.set("grid_down", gridDown ? "1" : "0");
+    };
+    document.getElementById("btn-grid-down").addEventListener("click", () => { gridDown = !gridDown; applyGridDown(); });
+
+    let folioOn = store.get("folio_local") === "1";
+    const applyFolio = () => {
+      document.getElementById("btn-folio").textContent = folioOn ? "Patron Folio: Local" : "Patron Folio: Off";
+      store.set("folio_local", folioOn ? "1" : "0");
+    };
+    applyFolio();
+    document.getElementById("btn-folio").addEventListener("click", () => { folioOn = !folioOn; applyFolio(); });
+
+    const card = readJson("card", { handle: "KO4WSG", num: "0001", mark: "*" });
+    const renderCard = () => {
+      const safeHandle = String(card.handle || "KO4WSG").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 12) || "KO4WSG";
+      const safeNum = String(card.num || "0001").replace(/[^0-9]/g, "").padStart(4, "0").slice(-4);
+      const safeMark = card.mark === "+" ? "+" : "*";
+      const idStr = `${safeHandle} #${safeNum} ${safeMark}`;
+      document.getElementById("active-id-readout").textContent = idStr;
+      document.getElementById("postmark-text").textContent = `${idStr} · EM85 · `;
+      document.getElementById("handle-input").value = safeHandle;
+      document.getElementById("trust-select").value = safeMark;
+    };
+    renderCard();
+    document.getElementById("save-card-btn").addEventListener("click", () => {
+      card.handle = document.getElementById("handle-input").value.trim() || "KO4WSG";
+      card.mark = document.getElementById("trust-select").value === "+" ? "+" : "*";
+      store.set("card", JSON.stringify(card));
+      renderCard();
+    });
+
+    const STAMP_LABELS = {
+      standard: "Stamp: Standard Porch (Free)",
+      "folio-deco": "Stamp: Patron Folio · Deco Brass (Device-Local)",
+      "folio-ridge": "Stamp: Patron Folio · Blue Ridge (Device-Local)"
+    };
+    const stampSel = document.getElementById("stamp-select");
+    const savedStamp = store.get("stamp");
+    if (savedStamp && STAMP_LABELS[savedStamp]) stampSel.value = savedStamp;
+    const renderStamp = () => {
+      document.getElementById("stamp-label").textContent = STAMP_LABELS[stampSel.value] || STAMP_LABELS.standard;
+      store.set("stamp", stampSel.value);
+    };
+    renderStamp();
+    stampSel.addEventListener("change", renderStamp);
+
+    const flipBtn = document.getElementById("flip-card-btn");
+    const back = document.getElementById("postcard-back");
+    flipBtn.addEventListener("click", () => {
+      const open = back.hidden;
+      back.hidden = !open;
+      flipBtn.setAttribute("aria-expanded", String(open));
+      flipBtn.textContent = open ? "Hide Note" : "Flip Note";
+    });
+    const noteInput = document.getElementById("postcard-note");
+    noteInput.value = store.get("postcard_note") || "";
+    document.getElementById("save-note-btn").addEventListener("click", () => {
+      store.set("postcard_note", noteInput.value.trim());
+      document.getElementById("note-status").textContent = "Saved locally on this device.";
+    });
+
+    const DEFAULT_NOTICES = [
+      "SWAP · Extra 2m rubber-duck antenna · Leave a note on the porch.",
+      "CHECK-IN · Hourly simplex window :00–:05 on 146.520 MHz."
+    ];
+    let notices = readJson("notices", DEFAULT_NOTICES);
+    if (!Array.isArray(notices)) notices = DEFAULT_NOTICES.slice();
+    const renderNotices = () => {
+      const list = document.getElementById("gazette-list");
+      list.innerHTML = notices.slice(0, 12).map(n => `<div class="gazette-item">${esc(n)}</div>`).join("");
+    };
+    renderNotices();
+    document.getElementById("add-classified-btn").addEventListener("click", () => {
+      const inp = document.getElementById("classified-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      notices = [val, ...notices].slice(0, 20);
+      store.set("notices", JSON.stringify(notices));
+      inp.value = "";
+      renderNotices();
+    });
+    document.getElementById("toggle-gazette").addEventListener("click", (e) => {
+      const body = document.getElementById("gazette-body");
+      const hide = !body.hidden;
+      body.hidden = hide;
+      e.currentTarget.setAttribute("aria-expanded", String(!hide));
+      e.currentTarget.textContent = hide ? "Expand" : "Collapse";
+    });
+
+    const ROOM_COPY = {
+      attic: "Offline reference shelf. Keep CHIRP CSVs and pocket sheets local.",
+      living: "Music & listening room. External links hide automatically in GRID-DOWN mode.",
+      bedroom: "Quiet reading & private reflection. Nothing leaves this browser.",
+      kitchen: "Neighbor Card desk. Set your #00xx handle and trust mark below.",
+      garage: "146.520 MHz VHF simplex · 906.875 MHz LoRa LongFast · verify before TX.",
+      basement: "Relay beacon: KO4WSG EM85 CHECK-IN · 146.520 SIMPLEX · :00–:05 WINDOW."
+    };
+    const desk = document.getElementById("room-desk");
+    function openRoom(key) {
+      if (!ROOM_COPY[key]) return;
+      document.getElementById("desk-title").textContent = key.toUpperCase() + " DESK";
+      document.getElementById("desk-body").textContent = ROOM_COPY[key];
+      desk.hidden = false;
+    }
+    document.querySelectorAll("[data-open-room]").forEach(b => b.addEventListener("click", () => openRoom(b.dataset.openRoom)));
+    document.getElementById("desk-close").addEventListener("click", () => { desk.hidden = true; });
+
+    const clockEl = document.getElementById("simplex-clock");
+    const tick = () => {
+      const m = new Date().getMinutes();
+      clockEl.textContent = m < 5 ? "NET LIVE :00–:05" : `NEXT :00–:05 (${60 - m}m)`;
+    };
+    tick();
+    setInterval(tick, 30000);
+    if (gridDown) applyGridDown();
+  })();
+  </script>
+</body>
+</html>

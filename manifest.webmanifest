@@ -3,6 +3,6 @@
   "short_name": "KO4WSG",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#171412",
-  "theme_color": "#171412"
+  "background_color": "#14110e",
+  "theme_color": "#14110e"
 }
