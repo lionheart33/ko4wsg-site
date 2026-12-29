@@ -6,9 +6,9 @@
   <title>KO4WSG // Cozy House</title>
   <style>
     :root {
-      --bg: #3b281c; --card: #f6ebd6; --card-2: #ead8b7;
-      --ink: #241911; --muted: #6b533e; --accent: #b85d19;
-      --line: #c9ae82; --alert: #9e2a2b; --scale: 1; --radius: 10px;
+      --bg: #1c2226; --card: #252d32; --card-2: #2f3940;
+      --ink: #eef2f3; --muted: #9fb0b8; --accent: #e07a5f;
+      --line: #3e4b54; --alert: #e05a47; --scale: 1; --radius: 14px;
     }
     [data-skin="parchment"] {
       --bg: #efe5d3; --card: #fbf6ec; --card-2: #e7d9be;
@@ -30,7 +30,7 @@
     html { font-size: calc(16px * var(--scale)); }
     body {
       margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
-      font-family: Georgia, "Palatino Linotype", serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; }
     .top {
@@ -57,7 +57,7 @@
     .card {
       background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
       padding: 0.95rem 1.05rem; margin-bottom: 0.8rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      box-shadow: none;
     }
     .nook { background: var(--card-2); border-radius: 8px; padding: 0.68rem 0.8rem; margin-top: 0.55rem; }
     .nook-bright { border-left: 4px solid var(--accent); }
