@@ -44,9 +44,9 @@
     .scale-val { min-width: 50px; text-align: center; font-variant-numeric: tabular-nums; }
     .theme-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 
-    .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 8px; }
+    .nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; background: var(--surface); border: 1px solid var(--line); padding: 8px; }
+    @media (max-width: 640px) { .nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .tab.active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-    .tab.vault { background: var(--bunker-bg); border-color: var(--bunker-line); color: var(--bunker-ink); font-weight: 700; }
 
     .room { display: none; padding: 16px; border: 1px solid var(--line); background: var(--surface); font-size: calc(15px * var(--scale)); }
     .room.active { display: block; }
@@ -99,7 +99,6 @@
       <button type="button" class="tab" data-r="kitchen">Kitchen</button>
       <button type="button" class="tab" data-r="garage">Garage</button>
       <button type="button" class="tab" data-r="shack">Radio Shack</button>
-      <button type="button" class="tab vault" data-r="bunker">Bunker</button>
     </nav>
 
     <main>
@@ -175,15 +174,15 @@
       const tBtns = [...document.querySelectorAll("[data-t]")];
       function setTheme(t) {
         document.body.dataset.theme = t; document.documentElement.dataset.theme = t;
-        localStorage.setItem("ko4wsg_t_final", t);
+        localStorage.setItem("ko4wsg_t_clean", t);
         tBtns.forEach((b) => b.classList.toggle("active", b.dataset.t === t));
       }
       tBtns.forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.t)));
-      setTheme(localStorage.getItem("ko4wsg_t_final") || "retro-80s");
+      setTheme(localStorage.getItem("ko4wsg_t_clean") || "retro-80s");
 
-      let scale = Number(localStorage.getItem("ko4wsg_s_final") || "1") || 1;
+      let scale = Number(localStorage.getItem("ko4wsg_s_clean") || "1") || 1;
       const aVal = document.getElementById("a-val");
-      function applyScale() { document.documentElement.style.setProperty("--scale", String(scale)); aVal.textContent = Math.round(scale * 100) + "%"; localStorage.setItem("ko4wsg_s_final", String(scale)); }
+      function applyScale() { document.documentElement.style.setProperty("--scale", String(scale)); aVal.textContent = Math.round(scale * 100) + "%"; localStorage.setItem("ko4wsg_s_clean", String(scale)); }
       document.getElementById("a-down").addEventListener("click", () => { scale = Math.max(0.85, +(scale - 0.05).toFixed(2)); applyScale(); });
       document.getElementById("a-up").addEventListener("click", () => { scale = Math.min(1.35, +(scale + 0.05).toFixed(2)); applyScale(); });
       applyScale();
@@ -192,7 +191,7 @@
 
       const list = document.getElementById("mail-list");
       function render() {
-        const a = JSON.parse(localStorage.getItem("ko4wsg_m_final") || "[]");
+        const a = JSON.parse(localStorage.getItem("ko4wsg_m_clean") || "[]");
         list.innerHTML = "";
         if (!a.length) { const d = document.createElement("div"); d.className = "note-item"; d.textContent = "Mailbox empty."; list.appendChild(d); return; }
         a.forEach((x) => { const d = document.createElement("div"); d.className = "note-item"; d.textContent = x; list.appendChild(d); });
@@ -200,12 +199,12 @@
       document.getElementById("mail-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const inp = document.getElementById("mail-input"); const v = inp.value.trim(); if (!v) return;
-        const a = JSON.parse(localStorage.getItem("ko4wsg_m_final") || "[]"); a.unshift(v);
-        localStorage.setItem("ko4wsg_m_final", JSON.stringify(a.slice(0, 20))); inp.value = ""; render();
+        const a = JSON.parse(localStorage.getItem("ko4wsg_m_clean") || "[]"); a.unshift(v);
+        localStorage.setItem("ko4wsg_m_clean", JSON.stringify(a.slice(0, 20))); inp.value = ""; render();
       });
       render();
 
-      const v = (Number(localStorage.getItem("ko4wsg_v_final") || "0") || 0) + 1; localStorage.setItem("ko4wsg_v_final", String(v));
+      const v = (Number(localStorage.getItem("ko4wsg_v_clean") || "0") || 0) + 1; localStorage.setItem("ko4wsg_v_clean", String(v));
       document.getElementById("visits").textContent = `Visits: ${v} (local)`;
       function tick() {
         const now = new Date();
