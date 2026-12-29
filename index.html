@@ -538,7 +538,7 @@
     <div class="card section-gap" style="--room-accent:var(--trim-earth);">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
         <h2 style="font-size:1.12rem;">House Charter &middot; People, Earth &amp; Coexistence</h2>
-        <span class="badge">KO4WSG &middot; EM85</span>
+        <span class="badge">KO4WSG &middot; EM85</span> <span class="badge pc-watermark" style="opacity:0.75;">WATERMARK · LOCAL ARCHIVE</span>
       </div>
       <div class="subspace-grid">
         <div class="card" style="margin:0;">
@@ -666,6 +666,7 @@
             <li><strong>Act II &mdash; First 72 Hours:</strong> Water boils, wool stays dry, lanterns stay on schedule, and a single out-of-area relay carries short status lines.</li>
             <li><strong>Act III &mdash; The Long Winter:</strong> Haybox stews, barter ledgers, solar/V2L charging rotation, and music loops keep morale and dignity intact.</li>
             <li><strong>Act IV &mdash; What We Leave Behind:</strong> Printable field sheets, local archives, and a legacy your children&rsquo;s children can actually read.</li>
+            <li><strong>Act V &mdash; The Postcard Relay (Month 3&ndash;6):</strong> Hand-carried cards link ridge camps, valley gardens, and distant kin when satellites go quiet.</li>
           </ul>
         </div>
       </div>
@@ -812,6 +813,41 @@
         </tbody></table>
       </div>
       <div class="sub-panel" id="sub-bk-salvage">
+      <div class="card" style="margin-top:12px;border-left-color:var(--red);">
+        <h3>6-Month All-Season Grid-Down Blueprint (WNC / EM85)</h3>
+        <p class="small muted" style="margin:0 0 8px;">Scenario baseline: permanent grid compromise, zero federal/regional relief to Western North Carolina, 180-day horizon.</p>
+        <table>
+          <thead><tr><th>Season</th><th>Primary Threat</th><th>Countermeasure</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Winter</strong></td><td>Pipe freeze, ice load, hypothermia</td><td>Drain lines, 100% wool/canvas layers, radiant/thermal mass, low-draw DC heat.</td></tr>
+            <tr><td><strong>Spring</strong></td><td>Landslides, turbid runoff, mold</td><td>Multi-stage filtration + boil, drainage trenches, cross-ventilation, seed/sprout stock.</td></tr>
+            <tr><td><strong>Summer</strong></td><td>Heat stress, spoilage, UV fatigue</td><td>Shade tarps, evaporative/night cooling, root/cellar storage, strict UV protection.</td></tr>
+            <tr><td><strong>Autumn</strong></td><td>Mast/forage window, early frost</td><td>Preserve calories, firewood cure, roof/gutter debris clear, battery bank top-off.</td></tr>
+          </tbody>
+        </table>
+        <div class="subspace-grid" style="margin-top:10px;">
+          <div class="card" style="margin:0;">
+            <h3>180-Day Ledger (Local)</h3>
+            <input type="text" id="bk-ledger-item" placeholder="Resource (e.g., Water gal, Rice lb, 18650/LiFePO4)" />
+            <div class="grid-2">
+              <input type="text" id="bk-ledger-qty" placeholder="On-hand / Target (e.g., 90 / 180)" />
+              <input type="text" id="bk-ledger-burn" placeholder="Burn rate (e.g., 1/day)" />
+            </div>
+            <button type="button" class="btn" id="btn-add-ledger">Log Stock Line</button>
+            <div id="bk-ledger-list" class="small" style="margin-top:8px;"></div>
+          </div>
+          <div class="card" style="margin:0;">
+            <h3>Postcard Dispatch Protocol</h3>
+            <p class="small muted" style="margin:0 0 6px;">When networks vanish, postcards become physical proof-of-life and route breadcrumbs—not just keepsakes.</p>
+            <ul class="clean small" style="margin:0;">
+              <li><strong>Fields:</strong> Callsign/Name, Grid/Landmark, UTC Date, Status (OK/NEED), Next Rally.</li>
+              <li><strong>Carrier:</strong> Runner, e-bike trailer, or hiker handoff; seal in dry sleeve.</li>
+              <li><strong>Archive:</strong> Photograph/transcribe into local JSON when power allows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
         <ul class="clean small">
           <li><strong>Power order:</strong> Radio/scanner &rarr; Headlamp &rarr; Phone SMS &rarr; Medical gear.</li>
           <li><strong>Reunion:</strong> Out-of-area relay, rally landmarks &amp; 3-hour radio check-in windows.</li>
@@ -826,6 +862,31 @@
           <textarea id="bk-daily-note" rows="3" placeholder="Day / weather / water / radio / neighbor note..."></textarea>
           <button type="button" class="btn" id="btn-save-bk-note">Save Field Note</button>
           <div id="bk-daily-list" class="small" style="margin-top:8px;"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px;border-left-color:var(--red);" id="bunker-dead-drop">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <h3>Dead-Drop &amp; Lost-Post (Bunker Mail)</h3>
+          <span class="badge">OFF-GRID · RECON</span>
+        </div>
+        <p class="small muted" style="margin:0 0 8px;">Separate from front-page postcards: a physical-first lost-and-found and welfare-drop registry for WNC / EM85 when towers, mail carriers, or roads fail.</p>
+        <div class="grid-2">
+          <input type="text" id="dd-type" placeholder="Type (Found Card, Welfare Drop, Route Cue, Gear Match)" />
+          <input type="text" id="dd-loc" placeholder="Drop / Landmark (e.g., Pisgah gate, 146.520S, AVL)" />
+        </div>
+        <input type="text" id="dd-summary" placeholder="Short cue (Callsign/Name, UTC date, next rally, no PII/keys)" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="btn" id="btn-add-dd">Log Dead-Drop Slip</button>
+          <button type="button" class="btn" id="btn-export-dd">Export Slip JSON</button>
+        </div>
+        <div id="dd-list" class="small" style="margin-top:8px;"></div>
+        <ul class="clean small" style="margin-top:10px;">
+          <li><strong>Chain of custody:</strong> Seal slips in dry sleeves; never put home addresses, bank details, or frequencies-of-opsec in plaintext drops.</li>
+          <li><strong>Reconciliation:</strong> Match against RF/mesh welfare logs by UTC timestamp + landmark, then merge into the master ledger.</li>
+          <li><strong>Unclaimed hold:</strong> Flag uncollected slips after 14 days for runner/relay handoff or archival retirement.</li>
+        </ul>
+      </div>
+
         </div>
       </div>
     </div>
@@ -1291,7 +1352,64 @@
     s('ko4wsg_v29_lab', { accent: labAcc ? labAcc.value : '#e0a444', gap: labGap.value });
   });
 
-  renderPc(); renderRegrets(); renderFood(); renderChk(); renderPack(); renderReps('28801'); renderCls(); renderMem(); renderBkNotes();
+
+  var bkLedger = g('ko4wsg_v32_ledger', [
+    {item:'Potable / Boil Water', qty:'30 / 180 gal', burn:'1 gal/day + cache'},
+    {item:'Caloric Staples', qty:'45 / 180 days', burn:'dry + haybox'}
+  ]);
+  function renderLedger(){
+    var el = document.getElementById('bk-ledger-list'); if(!el) return;
+    el.innerHTML = bkLedger.map(function(r){
+      return '<div style="padding:4px 0;border-bottom:1px dashed var(--red-border);"><strong>'+esc(r.item)+'</strong> &mdash; '+esc(r.qty)+' <span class="muted">('+esc(r.burn)+')</span></div>';
+    }).join('');
+  }
+  document.getElementById('btn-add-ledger').addEventListener('click', function(){
+    if(!fortressRateOk()) return;
+    var item = fortressGuard(document.getElementById('bk-ledger-item').value, 80);
+    if(!item) return;
+    var qty = fortressGuard(document.getElementById('bk-ledger-qty').value || 'tracked', 40);
+    var burn = fortressGuard(document.getElementById('bk-ledger-burn').value || 'rotational', 40);
+    bkLedger.unshift({item:item, qty:qty, burn:burn});
+    s('ko4wsg_v32_ledger', bkLedger);
+    document.getElementById('bk-ledger-item').value='';
+    document.getElementById('bk-ledger-qty').value='';
+    document.getElementById('bk-ledger-burn').value='';
+    renderLedger();
+  });
+
+
+  var ddSlips = g('ko4wsg_v33_dead_drop', [
+    {type:'Welfare Drop', loc:'EM85 · Ridge Relay', summary:'OK — 48V bank nominal, next check 0000Z', ts:'2026-12-29T07:00Z'}
+  ]);
+  function renderDd(){
+    var el = document.getElementById('dd-list'); if(!el) return;
+    el.innerHTML = ddSlips.length ? ddSlips.map(function(d){
+      return '<div style="padding:5px 0;border-bottom:1px dashed var(--red-border);"><strong>['+esc(d.type)+']</strong> '+esc(d.loc)+' &mdash; '+esc(d.summary)+' <span class="muted">('+esc(d.ts)+')</span></div>';
+    }).join('') : '<span class="muted">No dead-drop slips logged.</span>';
+  }
+  var btnDd = document.getElementById('btn-add-dd');
+  if (btnDd) btnDd.addEventListener('click', function(){
+    if(!fortressRateOk()) return;
+    var t = fortressGuard(document.getElementById('dd-type').value || 'Found Card', 40);
+    var loc = fortressGuard(document.getElementById('dd-loc').value, 80);
+    var sum = fortressGuard(document.getElementById('dd-summary').value, 220);
+    if(!loc && !sum) return;
+    ddSlips.unshift({type:t, loc:loc||'EM85', summary:sum, ts:new Date().toISOString().slice(0,19)+'Z'});
+    s('ko4wsg_v33_dead_drop', ddSlips);
+    document.getElementById('dd-type').value='';
+    document.getElementById('dd-loc').value='';
+    document.getElementById('dd-summary').value='';
+    renderDd();
+  });
+  var btnExpDd = document.getElementById('btn-export-dd');
+  if (btnExpDd) btnExpDd.addEventListener('click', function(){
+    var blob = new Blob([JSON.stringify({schema:'ko4wsg-dead-drop-v1', slips:ddSlips.slice(0,200)}, null, 2)], {type:'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'ko4wsg-dead-drop.json'; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  });
+
+  renderPc(); renderRegrets(); renderFood(); renderChk(); renderPack(); renderReps('28801'); renderCls(); renderMem(); renderBkNotes(); renderLedger(); renderDd();
 })();
 </script>
 </body>
