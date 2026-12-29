@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer" />
 <meta name="robots" content="noai, noimageai" />
 
-<title>KO4WSG // The Cozy House (EM85)</title>
+<title>KO4WSG // KO4WSG Home (EM85)</title>
 <style>
   :root {
     /* Master's-level editorial hierarchy: restrained 80s indigo-slate + cyan/amber/magenta */
@@ -195,23 +195,69 @@
   .rail-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
   /* Stepped House Elevation (balanced sightlines) */
+
+  /* Symmetrical Art Deco / Douglas Ellington City Hall inspired architectural frame (no triangles/ovals) */
   .house-stage {
-    background: var(--surface); border: 1.5px solid var(--border-soft);
-    padding: 26px 20px 22px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    padding: 22px;
+    position: relative;
   }
-  .house-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .house-head h2 { margin: 0; font-family: Georgia, serif; font-size: 1.25rem; }
-  .roof-wrap { position: relative; max-width: 680px; margin: 0 auto; }
-  .chimney { position: absolute; right: 17%; top: -16px; width: 36px; height: 42px; background: var(--surface-2); border: 1px solid var(--border-soft); border-bottom: none; }
-  .gable { width: 0; height: 0; border-left: 340px solid transparent; border-right: 340px solid transparent; border-bottom: 50px solid var(--surface-2); margin: 0 auto; }
-  .attic-slot { max-width: 290px; margin: -24px auto 10px; position: relative; z-index: 2; }
-  .upper-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 600px; margin: 0 auto 10px; }
-  .main-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
-  .bunker-slot { max-width: 540px; margin: 0 auto; }
-  @media (max-width: 720px) {
-    .chimney { display: none; }
-    .gable { border-left-width: 155px; border-right-width: 155px; border-bottom-width: 24px; }
-    .attic-slot, .upper-row, .main-row, .bunker-slot { max-width: 100%; margin-top: 0; grid-template-columns: 1fr; }
+  .house-stage::before {
+    content: "";
+    display: block;
+    height: 10px;
+    margin: -22px -22px 18px;
+    background:
+      linear-gradient(90deg,
+        transparent 0%,
+        var(--border) 12%,
+        transparent 14%,
+        var(--accent) 26%,
+        transparent 28%,
+        var(--border) 42%,
+        var(--accent) 50%,
+        var(--border) 58%,
+        transparent 72%,
+        var(--accent) 74%,
+        transparent 86%,
+        var(--border) 88%,
+        transparent 100%);
+    opacity: 0.72;
+  }
+  .house-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .house-head h2 { margin: 0; font-family: Georgia, serif; font-size: 1.2rem; letter-spacing: 0.04em; }
+  .roof-wrap, .chimney, .gable { display: none !important; }
+  .house-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .attic-slot, .upper-row, .main-row, .bunker-slot { display: contents; }
+  .house-grid .room-tile {
+    grid-column: span 4;
+    border-radius: 0;
+    border-top: 2px solid var(--a, var(--border));
+  }
+  .house-grid .bunker-tile {
+    grid-column: span 12;
+    border-top: 2px solid var(--red);
+  }
+  @media (max-width: 900px) {
+    .house-grid .room-tile { grid-column: span 6; }
+    .house-grid .bunker-tile { grid-column: span 12; }
+  }
+  @media (max-width: 600px) {
+    .house-grid .room-tile, .house-grid .bunker-tile { grid-column: span 12; }
   }
 
   .room-tile {
@@ -285,6 +331,48 @@
     header, .a11y-drawer, .rail, .room-bar, .subspace-tabs, footer { display: none !important; }
     body, .card, .house-stage, .masthead { background: #fff !important; color: #000 !important; box-shadow: none !important; }
   }
+
+  /* Fix Paper theme button contrast on hover/active/focus */
+  body[data-theme="paper"] .btn:hover,
+  body[data-theme="paper"] .btn:focus-visible,
+  body[data-theme="paper"] .btn.active,
+  body[data-theme="paper"] .btn-top:hover,
+  body[data-theme="paper"] .btn-top:focus-visible,
+  body[data-theme="paper"] .btn-top.active,
+  body[data-theme="paper"] .sub-btn:hover,
+  body[data-theme="paper"] .sub-btn.active {
+    background: #1a2421;
+    color: #f6f2e9;
+    border-color: #1a2421;
+  }
+  body[data-theme="paper"] .room-tile:hover,
+  body[data-theme="paper"] .room-tile:focus-visible {
+    background: #ebe4d5;
+    color: #161918;
+    border-color: #2b3c35;
+  }
+
+  body[data-theme="forest"] {
+    --bg: #0f1613; --surface: #16201b; --surface-2: #1d2a23;
+    --text: #e6eee8; --muted: #a8b9ae; --accent: #76b098; --cyan: #88c4b8;
+    --border: #3a5648; --border-soft: #273b31; --panel-sheen: rgba(118,176,152,0.06);
+  }
+  body[data-theme="synth84"] {
+    --bg: #110d1f; --surface: #19132e; --surface-2: #22193d;
+    --text: #f3ecff; --muted: #b9aad6; --accent: #e59a4c; --cyan: #4cd2dc;
+    --border: #6d55a6; --border-soft: #3a2d61; --panel-sheen: rgba(76,210,220,0.06);
+  }
+  body[data-theme="ridge"] {
+    --bg: #14191e; --surface: #1c242b; --surface-2: #242f38;
+    --text: #e8eef2; --muted: #a6b7c4; --accent: #d4a359; --cyan: #7fb3b8;
+    --border: #485e6e; --border-soft: #2e3d48; --panel-sheen: rgba(212,163,89,0.05);
+  }
+  body[data-theme="amber80"] {
+    --bg: #14110b; --surface: #1e1910; --surface-2: #292216;
+    --text: #f5e7c8; --muted: #c2b08a; --accent: #f0b44c; --cyan: #d98a3c;
+    --border: #6e5528; --border-soft: #423318; --panel-sheen: rgba(240,180,76,0.06);
+  }
+
 </style>
 </head>
 <body>
@@ -331,7 +419,7 @@
       <div>
         <div class="kicker">Knock Out 4 What&rsquo;s Good &middot; Grid EM85</div>
         <div class="ridge-rule" aria-hidden="true"></div>
-        <h1>The Cozy House</h1>
+        <h1>KO4WSG Home</h1>
         <p class="lede">Built on empathy, love in life, and real human connection &mdash; honoring architecture, nature, animals, and people while rejecting waste, pollution, mismanagement, and leaving anyone behind.</p>
       </div>
       <div class="telemetry-box">
@@ -346,81 +434,78 @@
     <div class="house-stage section-gap">
       <div class="house-head">
         <h2>Floorplan &amp; Sub-Spaces</h2>
-        <span class="mono small muted">Tap any room to open archives, pantries, and workbenches</span>
+        <span class="mono small muted">Select a room.</span>
       </div>
-      <div class="roof-wrap">
-        <div class="chimney" aria-hidden="true"></div>
-        <div class="gable" aria-hidden="true"></div>
-      </div>
+      <div class="house-grid">
       <div class="attic-slot">
         <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="study">
           <span class="room-top"><span>Attic Study</span><span>&rarr;</span></span>
-          <span class="room-hook">Trace 1916–1930s Asheville history, archival drawers, and flood lines.</span>
+          <span class="room-hook">1916–1930s Asheville records, archives, flood lines.</span>
           <span class="room-sub">Archives &amp; Science</span>
         </button>
       </div>
       <div class="upper-row">
         <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="library">
           <span class="room-top"><span>Library</span><span>&rarr;</span></span>
-          <span class="room-hook">Read serialized chapters, trade verse, and hold drafts on this device.</span>
+          <span class="room-hook">Field storyboard, drafts, local notes.</span>
           <span class="room-sub">Reading Room</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-water);" data-view="confessions">
           <span class="room-top"><span>Quiet Corner</span><span>&rarr;</span></span>
-          <span class="room-hook">Set down unsent letters and quiet regrets with zero scores or feeds.</span>
+          <span class="room-hook">Anonymous notes; zero feeds or scores.</span>
           <span class="room-sub">Local Shelf</span>
         </button>
       </div>
       <div class="main-row">
         <button type="button" class="room-tile" style="--a:var(--trim-water);" data-view="porch">
           <span class="room-top"><span>Front Porch</span><span>&rarr;</span></span>
-          <span class="room-hook">Step into net schedules, local advisories, and calm neighbor notes.</span>
+          <span class="room-hook">Nets, advisories, check-in cadence.</span>
           <span class="room-sub">Welcome &amp; Wire</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-fire);" data-view="kitchen">
           <span class="room-top"><span>Kitchen</span><span>&rarr;</span></span>
-          <span class="room-hook">Trade pantry staples, seasonal swaps, and thermal-cooker notes.</span>
+          <span class="room-hook">Staples, swaps, thermal cooking.</span>
           <span class="room-sub">Food &amp; Craft</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-air);" data-view="studio">
           <span class="room-top"><span>Studio</span><span>&rarr;</span></span>
-          <span class="room-hook">Audition offline WAV loops, sketch logs, and @lionheartube sets.</span>
+          <span class="room-hook">Offline WAV loops, logs, @lionheartube.</span>
           <span class="room-sub">Sound &amp; Sketch</span>
         </button>
       </div>
       <div class="main-row">
         <button type="button" class="room-tile" style="--a:var(--trim-metal);" data-view="garage">
           <span class="room-top"><span>Garage</span><span>&rarr;</span></span>
-          <span class="room-hook">Sort WNC repeaters by ZIP, review station rigs, and sync mesh packs.</span>
+          <span class="room-hook">ZIP repeaters, 3D parts, drone/UAS bays, mesh.</span>
           <span class="room-sub">RF &amp; Bundles</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-earth);" data-view="mudroom">
           <span class="room-top"><span>Mudroom</span><span>&rarr;</span></span>
-          <span class="room-hook">Plan ridge outings, trail pacing, and pet-care checklists.</span>
+          <span class="room-hook">Ridge routes, pacing, animal gear.</span>
           <span class="room-sub">Trails &amp; Pets</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-metal);" data-view="workshop">
           <span class="room-top"><span>Workshop</span><span>&rarr;</span></span>
-          <span class="room-hook">Consult repair notes, power priorities, and single-column field sheets.</span>
+          <span class="room-hook">Repairs, power order, PDF store.</span>
           <span class="room-sub">Bench &amp; Manuals</span>
         </button>
       </div>
       <div class="upper-row" style="max-width:100%;">
         <button type="button" class="room-tile" style="--a:var(--accent);" data-view="classifieds">
           <span class="room-top"><span>Classifieds &amp; Market</span><span>&rarr;</span></span>
-          <span class="room-hook">Post local goods, skills, rides, and honest listings that keep the house ad-free.</span>
+          <span class="room-hook">Local trades, PDFs, flat-rate support.</span>
           <span class="room-sub">Community Board &middot; Support</span>
         </button>
         <button type="button" class="room-tile" style="--a:var(--trim-air);" data-view="join">
           <span class="room-top"><span>Become a Member</span><span>&rarr;</span></span>
-          <span class="room-hook">Save your local profile, unlock your voice note badge, and help build the house.</span>
+          <span class="room-hook">Local profile, roles, core builders.</span>
           <span class="room-sub">Simple Sign-Up &middot; Core Team</span>
         </button>
       </div>
       <div class="bunker-slot">
         <button type="button" class="room-tile bunker-tile" data-view="bunker">
           <span class="room-top"><span>Basement / Bunker</span><span>&rarr;</span></span>
-          <span class="room-hook" style="color:#f0cbd0;">Field check-ins, water and CO baselines, salvage notes, and reunion steps.</span>
+          <span class="room-hook" style="color:#f0cbd0;">Check-ins, water/CO, PDFs, reunion.</span>
           <span class="room-sub">Isolated Grid-Down Vault</span>
         </button>
       </div>
@@ -466,9 +551,37 @@
         </div>
         <div class="card" style="margin:0;">
           <h3>Alternate Living, Deals &amp; Coexistence</h3>
-          <p class="small muted" style="margin:0 0 6px;">We are at the noisy beginning of human-machine coexistence. Good software should sharpen human judgment, preserve local memory, and stay inspectable without dark patterns.</p>
+          <p class="small muted" style="margin:0 0 6px;">Software stays inspectable and local-first. No tolerance for intolerance; flat-rate classifieds fund operations without ad spam.</p>
           <p class="small muted" style="margin:0;"><strong>Field note:</strong> Local-first tools keep agency with the operator even when networks or cloud services drop.</p>
         </div>
+      </div>
+    </div>
+
+    <div class="card section-gap" style="--room-accent:var(--cyan);" id="front-playground">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+        <h2 style="font-size:1.12rem;">Front-Page Lab &middot; Tone &amp; Layout</h2>
+        <span class="badge">Local Only</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <button type="button" class="btn" data-set-theme="paper">Paper</button>
+        <button type="button" class="btn" data-set-theme="forest">Blue Ridge Forest</button>
+        <button type="button" class="btn" data-set-theme="synth84">80s Dusk</button>
+        <button type="button" class="btn" data-set-theme="ridge">Slate Ridge</button>
+        <button type="button" class="btn" data-set-theme="amber80">CRT Amber</button>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <label class="small muted" style="display:flex;align-items:center;gap:8px;">
+          <span>Accent</span>
+          <input type="color" id="lab-accent" value="#e0a444" style="background:transparent;border:1px solid var(--border-soft);height:32px;width:56px;" />
+        </label>
+        <label class="small muted" style="display:flex;align-items:center;gap:8px;">
+          <span>Grid Density</span>
+          <select id="lab-grid-gap" style="margin:0;padding:6px 8px;background:var(--surface-2);color:var(--text);border:1px solid var(--border-soft);">
+            <option value="10px">Standard</option>
+            <option value="6px">Compact</option>
+            <option value="16px">Airy</option>
+          </select>
+        </label>
       </div>
     </div>
 
@@ -487,6 +600,7 @@
           <input type="text" id="pc-reply-input" placeholder="Leave a quick local reply..." />
           <button type="button" class="btn" id="btn-pc-reply">Post Reply</button>
         </div>
+      </div>
       </div>
     </div>
 
@@ -629,6 +743,16 @@
         <button type="button" class="btn" id="btn-lookup-zip">Sort by Distance</button>
       </div>
       <table><thead><tr><th>Repeater / Net</th><th>Freq</th><th>Distance</th></tr></thead><tbody id="rep-body"></tbody></table>
+      <div class="subspace-grid" style="margin-top:12px;">
+        <div class="card" style="margin:0;">
+          <h3>3D Print &amp; Mount Bay (Paid / Trade)</h3>
+          <p class="small muted" style="margin:0;">PETG/ASA mast brackets, LoRa enclosures, and strain reliefs. Flat bench fee or barter; zero ad tracking.</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <h3>Drone &amp; Aerial Recon Bay (Paid / Trade)</h3>
+          <p class="small muted" style="margin:0;">Part-107-aware ridge inspection, battery logs, and spare props. Paid client slots fund local nodes.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -643,6 +767,15 @@
         <li><strong>Nets:</strong> WCARS Spivey 146.910 (PL 91.5), BRARC 146.640, Blue Ridge Traffic 146.610, Oasis Shrine 145.190, <code>zerbatec repeater</code>.</li>
         <li><strong>Gear:</strong> Icom IC-2730A, Baofeng DM-32UV, RTL-SDR V4, HackRF + PortaPack H2, Meshtastic &amp; MeshCore.</li>
       </ul>
+      <div class="card" style="margin-top:12px;border-left-color:var(--cyan);">
+        <h3>What Ham Radio Is &amp; Why KO4WSG Uses It</h3>
+        <p class="small muted" style="margin:0 0 8px;"><strong>What it is:</strong> Amateur (ham) radio is a licensed, non-commercial radio service where operators experiment with propagation, antennas, voice, digital text, and emergency relays across HF, VHF, UHF, and digital modes—without relying on cell towers, ISPs, or cloud servers.</p>
+        <p class="small muted" style="margin:0 0 8px;"><strong>What KO4WSG means:</strong> In the U.S., FCC callsigns identify your station on the air. <strong>KO4WSG</strong> is Richard Zerbe&rsquo;s station ID (Technician class, DMR ID <code>3230515</code>); on this board it also stands for <em>Knock Out 4 What&rsquo;s Good</em> in Grid <strong>EM85</strong> (Asheville / WNC).</p>
+        <ul class="clean small" style="margin:0;">
+          <li><strong>Why it&rsquo;s important:</strong> When fiber is cut, power drops, or congestion blocks cellular networks, simplex VHF/UHF, mountain repeaters, DMR, and HF NVIS/JS8Call still move short welfare reports, coordinates, and net traffic.</li>
+          <li><strong>Why we use it here:</strong> It keeps local resilience civic and inspectable—pairing real-world operators with an offline-capable house instead of ad-driven feeds.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -685,6 +818,8 @@
           <li><strong>Zero-grid governance:</strong> Share tools on rotation, keep a written ledger of loans/trades, and protect elders, kids, and animals first.</li>
           <li><strong>Legacy archive:</strong> Export JSON + print 1-page sheets so family history, frequencies, and recipes survive hardware swaps.</li>
           <li><strong>Simple fortress:</strong> Static single-file delivery, CSP + no-referrer headers, bounded JSON imports, rate-limited local actions, and vouching/moderation before any public write API.</li>
+          <li><strong>Field PDFs (Direct Sales):</strong> Sell phone-scroll RF, water, and power PDFs directly (Stripe/Gumroad/local pack) to fund offline mirrors.</li>
+          <li><strong>Grid-Down Survival Matrix:</strong> Day-0 comms blackout &rarr; 72-hr boil/CO/shelter &rarr; 14-day ration/trade ledger &rarr; multi-month V2L/solar rotation.</li>
         </ul>
         <div style="margin-top:10px;">
           <h3 style="font-size:0.95rem;">Daily Field Notes (Local)</h3>
@@ -1128,6 +1263,32 @@
     var i = document.getElementById('bk-daily-note'), v = i.value.trim(); if(!v) return;
     bkNotes.unshift(new Date().toLocaleString() + ' — ' + v);
     s('ko4wsg_v26_bk_notes', bkNotes); i.value = ''; renderBkNotes();
+  });
+
+
+  document.querySelectorAll('[data-set-theme]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-set-theme');
+      document.body.setAttribute('data-theme', t);
+      s('ko4wsg_v29_theme', t);
+    });
+  });
+  var savedT = g('ko4wsg_v29_theme', null);
+  if (savedT) document.body.setAttribute('data-theme', savedT);
+  var labAcc = document.getElementById('lab-accent');
+  var labGap = document.getElementById('lab-grid-gap');
+  var savedLab = g('ko4wsg_v29_lab', null);
+  if (savedLab) {
+    if (savedLab.accent) { document.documentElement.style.setProperty('--accent', savedLab.accent); if (labAcc) labAcc.value = savedLab.accent; }
+    if (savedLab.gap) { document.querySelectorAll('.house-grid').forEach(function(gEl){ gEl.style.gap = savedLab.gap; }); if (labGap) labGap.value = savedLab.gap; }
+  }
+  if (labAcc) labAcc.addEventListener('input', function(){
+    document.documentElement.style.setProperty('--accent', labAcc.value);
+    s('ko4wsg_v29_lab', { accent: labAcc.value, gap: labGap ? labGap.value : '10px' });
+  });
+  if (labGap) labGap.addEventListener('change', function(){
+    document.querySelectorAll('.house-grid').forEach(function(gEl){ gEl.style.gap = labGap.value; });
+    s('ko4wsg_v29_lab', { accent: labAcc ? labAcc.value : '#e0a444', gap: labGap.value });
   });
 
   renderPc(); renderRegrets(); renderFood(); renderChk(); renderPack(); renderReps('28801'); renderCls(); renderMem(); renderBkNotes();
