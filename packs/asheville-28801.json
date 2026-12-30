@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "packId": "asheville-28801",
+  "town": {
+    "name": "Asheville",
+    "region": "Western North Carolina",
+    "zip": "28801",
+    "grid": "EM85"
+  },
+  "compat": {
+    "minCore": "lp-v1",
+    "maxNoteBytes": 200,
+    "radiogramWords": 25
+  },
+  "relayGuard": {
+    "maxPayloadBytes": 240,
+    "gridPrecision": 4,
+    "attestation": "hash-chain-v1",
+    "importDefaultState": "quarantine",
+    "allowSneakernetBridge": true
+  },
+  "meta": {
+    "siteTitle": "KO4WSG · The Listening Post",
+    "timezone": "America/New_York",
+    "operator": {
+      "label": "KO4WSG",
+      "contactEmail": "ko4wsg@ko4wsg.com",
+      "dmrId": "3230515"
+    },
+    "themeDefault": "retro80s"
+  },
+  "radio": {
+    "simplexVhf": "146.520 MHz",
+    "primaryRepeater": {
+      "label": "WCARS",
+      "freq": "146.910 MHz",
+      "url": "https://wcars-club.org",
+      "note": "Verify tone and offset before transmitting"
+    },
+    "loraPreset": "906.875 MHz · LongFast CH-0"
+  },
+  "outboundLinks": [
+    {
+      "label": "aAlbum 1x Playlist",
+      "href": "https://www.youtube.com/playlist?list=PLOEhb1D6bmqU",
+      "requiresInternet": true
+    },
+    {
+      "label": "DriveNC Roads",
+      "href": "https://drivenc.gov",
+      "requiresInternet": true
+    },
+    {
+      "label": "NWS Forecast",
+      "href": "https://forecast.weather.gov/",
+      "requiresInternet": true
+    }
+  ]
+}

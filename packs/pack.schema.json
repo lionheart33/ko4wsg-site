@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KO4WSG Town Cartridge Contract",
+  "type": "object",
+  "required": ["schema", "packId", "town", "compat", "relayGuard"],
+  "properties": {
+    "schema": { "type": "integer", "const": 1 },
+    "packId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "town": {
+      "type": "object",
+      "required": ["name", "region", "grid"],
+      "properties": {
+        "name": { "type": "string" },
+        "region": { "type": "string" },
+        "zip": { "type": "string" },
+        "grid": { "type": "string" }
+      }
+    },
+    "compat": {
+      "type": "object",
+      "required": ["minCore", "maxNoteBytes", "radiogramWords"],
+      "properties": {
+        "minCore": { "type": "string" },
+        "maxNoteBytes": { "type": "integer", "maximum": 240 },
+        "radiogramWords": { "type": "integer", "maximum": 25 }
+      }
+    },
+    "relayGuard": {
+      "type": "object",
+      "required": ["maxPayloadBytes", "gridPrecision", "attestation", "importDefaultState"],
+      "properties": {
+        "maxPayloadBytes": { "type": "integer", "maximum": 240 },
+        "gridPrecision": { "type": "integer", "enum": [4, 6] },
+        "attestation": { "type": "string" },
+        "importDefaultState": { "type": "string", "enum": ["quarantine"] },
+        "allowSneakernetBridge": { "type": "boolean" }
+      }
+    }
+  }
+}
