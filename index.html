@@ -500,6 +500,38 @@ html[data-motion="still"] *::after {
   display: none !important;
 }
 
+/* COHESIVE_CRAFT_PASS_V1 */
+.mission-primary {
+  text-align: center;
+  max-width: 62ch;
+  margin: 0.45rem auto 0.25rem;
+  font-style: italic;
+}
+.mission-companion {
+  text-align: center;
+  max-width: 62ch;
+  margin: 0 auto 0.75rem;
+  opacity: 0.88;
+}
+.room-epigraph {
+  font-style: italic;
+  border-left: 2px solid var(--border-strong, currentColor);
+  padding-left: 0.65rem;
+  margin: 0.4rem 0 0.75rem;
+}
+button, .btn, .pill-btn {
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+button:active, .btn:active, .pill-btn:active {
+  transform: translateY(1px);
+}
+@media print {
+  .topbar, .power-bar, .no-print, [data-requires-internet="true"] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+
 
 /* === LAYER 3: QUIET & GRID-DOWN OLED STRIP-AWAY === */
 
@@ -596,6 +628,10 @@ html[data-mode="grid-down"] select {
       </details>
     </div>
   </header>
+<!-- COHESIVE_MISSION_V1 -->
+<p class="mission-primary">The Listening Post modulates curiosity into craft and craft into connection—weaving independent towns into an architecture of resilience.</p>
+<p class="mission-companion">A cozy home shelters privacy from noise and noise from greed—keeping real neighbors close when the outside line goes dark.</p>
+
 
   <main class="wrap">
     <section class="homescreen-banner" aria-label="Offline tip">
@@ -918,6 +954,16 @@ html[data-mode="grid-down"] select {
     "attestation": "hash-chain-v1",
     "importDefaultState": "quarantine",
     "allowSneakernetBridge": true
+  },
+  "missionPrimary": "The Listening Post modulates curiosity into craft and craft into connection—weaving independent towns into an architecture of resilience.",
+  "missionCompanion": "A cozy home shelters privacy from noise and noise from greed—keeping real neighbors close when the outside line goes dark.",
+  "easterEgg": {
+    "trigger": "Go birds",
+    "dedication": [
+      "Meryl",
+      "Reese"
+    ],
+    "storage": "local-only"
   }
 }
 </script>
@@ -1738,5 +1784,7 @@ function renderRadioBench(container, pack) {
 }
 
   </script>
+
+<footer class="site-footer" data-easter-egg="go-birds"><span class="bird-pip" title="Go birds — For Meryl &amp; Reese">·</span></footer>
 </body>
 </html>

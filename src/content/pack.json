@@ -256,5 +256,15 @@
     "attestation": "hash-chain-v1",
     "importDefaultState": "quarantine",
     "allowSneakernetBridge": true
+  },
+  "missionPrimary": "The Listening Post modulates curiosity into craft and craft into connection—weaving independent towns into an architecture of resilience.",
+  "missionCompanion": "A cozy home shelters privacy from noise and noise from greed—keeping real neighbors close when the outside line goes dark.",
+  "easterEgg": {
+    "trigger": "Go birds",
+    "dedication": [
+      "Meryl",
+      "Reese"
+    ],
+    "storage": "local-only"
   }
 }
