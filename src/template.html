@@ -1,128 +1,249 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="datsun-81" data-mode="standard" data-font="md" data-contrast="normal" data-motion="normal">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14110f">
-  <title>The Listening Post</title>
-  <link rel="manifest" href="./manifest.webmanifest">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE LISTENING POST</title>
   <style>
-/*__STYLES__*/
+    :root {
+      --bg: #171412;
+      --bg-well: #211c18;
+      --bg-card: #1d1815;
+      --ink: #f1e8d9;
+      --ink-muted: #b8aa96;
+      --accent: #d89b48;
+      --accent-2: #5b9e8d;
+      --beacon: #e8a748;
+      --border: #3b322b;
+      --border-strong: #8a6a3e;
+      --sky-top: #1c1917;
+      --sky-bot: #2e251e;
+      --ridge-1: #3b2f26;
+      --ridge-2: #29221d;
+      --ridge-3: #1b1714;
+      --font-head: ui-serif, Georgia, "Times New Roman", serif;
+      --font-body: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: calc(16px * var(--scale)); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      overflow-x: clip;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0.85rem 0.9rem 3rem; }
+    .utility-strip {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center;
+      padding: 0.5rem 0.65rem; border: 1px solid var(--border); background: var(--bg-well); border-radius: 3px;
+    }
+    .theme-group, .size-group { display: flex; gap: 0.3rem; align-items: center; flex-wrap: wrap; }
+    .util-btn, .theme-select {
+      background: var(--bg-card); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 3px; padding: 0.35rem 0.55rem; font-size: 0.82rem; min-width: 0;
+    }
+    .size-btn.is-active { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .masthead { margin-top: 0.75rem; text-align: center; }
+    .site-title { margin: 0 0 0.55rem; font-family: var(--font-head); letter-spacing: 0.14em; font-size: 1.55rem; }
+    .horizon-wrap { border: 1px solid var(--border-strong); border-radius: 3px; overflow: hidden; background: var(--bg-well); }
+    .horizon-svg { display: block; width: 100%; height: auto; }
+    .playlist-panel {
+      margin-top: 0.6rem; text-align: left; border: 1px solid var(--border);
+      background: var(--bg-card); border-radius: 3px; padding: 0.45rem 0.7rem;
+    }
+    .playlist-body { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: space-between; padding-top: 0.45rem; font-size: 0.85rem; }
+    .lintel-divider { display: block; width: 100%; height: 16px; margin: 0.75rem 0; color: var(--border-strong); }
+    .floorplan-nav {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem;
+    }
+    @media (min-width: 640px) { .floorplan-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .room-tab {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 0.6rem; background: var(--bg-card); color: var(--ink);
+      border: 1px solid var(--border); border-radius: 3px; cursor: pointer; text-align: left; min-width: 0;
+    }
+    .room-tab.is-active { border-color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+    .room-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.86rem; font-weight: 600; }
+    .room-tag { font-size: 0.68rem; color: var(--ink-muted); letter-spacing: 0.05em; }
+    .room-glyph { width: 16px; height: 16px; stroke: var(--accent); fill: none; stroke-width: 1.5; display: block; }
+    .room-stage { margin-top: 0.85rem; border: 1px solid var(--border); background: var(--bg-card); border-radius: 3px; padding: 0.9rem; }
+    .room-panel { display: none; }
+    .room-panel.active { display: block; }
+    .keepsake-card {
+      margin-top: 1rem; display: grid; grid-template-columns: 1fr; border: 1px solid var(--border-strong);
+      background: var(--bg-well); border-radius: 3px; overflow: hidden;
+    }
+    @media (min-width: 640px) { .keepsake-card { grid-template-columns: 210px minmax(0, 1fr); } }
+    .keepsake-left { padding: 0.8rem; border-bottom: 1px solid var(--border); }
+    @media (min-width: 640px) { .keepsake-left { border-bottom: 0; border-right: 1px solid var(--border); } }
+    .keepsake-right { padding: 0.85rem 1rem; }
+    .keepsake-quote { margin: 0 0 0.6rem; font-family: var(--font-head); font-style: italic; line-height: 1.5; }
+    .keepsake-meta, .keepsake-sub, .keepsake-kicker { font-size: 0.8rem; color: var(--ink-muted); }
+    .compass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; margin-top: 0.6rem; }
+    .quiet-footer { margin-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: var(--ink-muted); }
+  
+    @media print { .utility-strip, .playlist-panel, .quiet-footer { display: none; } body { background: #fff; color: #000; } }
   </style>
+  <link rel="manifest" href="./manifest.webmanifest" />
 </head>
 <body>
-<header class="topbar">
-    <div class="topbar-row">
-      <button type="button" id="station-btn" class="station-btn" aria-label="Station & Civic Almanac">
-        <span aria-hidden="true">◈</span> KO4WSG
-      </button>
-      <button type="button" id="theme-btn" class="theme-btn" title="Click for next theme, Shift+Click for previous">01/11</button>
-      <div class="mode-group" role="group" aria-label="View Mode">
-        <button type="button" class="mode-btn" data-mode-val="standard" aria-pressed="true">STANDARD</button>
-        <button type="button" class="mode-btn" data-mode-val="quiet" aria-pressed="false">QUIET</button>
-        <button type="button" class="mode-btn" data-mode-val="grid-down" aria-pressed="false">GRID-DOWN</button>
+<main class="wrap">
+  <div class="utility-strip" aria-label="Theme and Text Size">
+    <div class="theme-group">
+      <button id="theme-prev" class="util-btn" type="button" aria-label="Previous theme">&lt;</button>
+      <select id="theme-select" class="theme-select" aria-label="Select Theme">
+        <option value="1">01 · Datsun 200SX '81</option>
+        <option value="2">02 · Local Heritage (Ellington '28)</option>
+        <option value="3">03 · Datsun Z31 '84 (VFD)</option>
+        <option value="4">04 · Montford '05 (Cedar &amp; Amber)</option>
+        <option value="5">05 · Grove Park '13 (Granite &amp; Hearth)</option>
+        <option value="6">06 · Blue Ridge Fog (Slate &amp; Pine)</option>
+        <option value="7">07 · Black Mtn '48 (Bauhaus Paper)</option>
+        <option value="8">08 · Moog '70 (Walnut &amp; Amber)</option>
+        <option value="9">09 · RAD Industrial '92 (Kiln &amp; Steel)</option>
+        <option value="10">10 · Flatiron '26 (Limestone &amp; Patina)</option>
+        <option value="11">11 · Emergency Phosphor (P31 Green)</option>
+      </select>
+      <button id="theme-next" class="util-btn" type="button" aria-label="Next theme">&gt;</button>
+    </div>
+    <div class="size-group" role="group" aria-label="Text Size">
+      <button class="util-btn size-btn" data-size="sm" type="button">A-</button>
+      <button class="util-btn size-btn is-active" data-size="md" type="button">A</button>
+      <button class="util-btn size-btn" data-size="lg" type="button">A+</button>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <h1 class="site-title">THE LISTENING POST</h1>
+    <div class="horizon-wrap">
+      <svg class="horizon-svg" viewBox="0 0 480 88" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Blue Ridge mountain horizon with tapered lattice mast, Morse beacon, and ridge cat">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--sky-top)" />
+            <stop offset="68%" stop-color="var(--sky-bot)" />
+            <stop offset="100%" stop-color="var(--ridge-1)" />
+          </linearGradient>
+        </defs>
+        <rect width="480" height="88" fill="url(#skyGrad)" />
+        <path d="M0,88 L0,50 Q52,32 84,22 Q98,17 112,24 Q172,42 245,46 Q326,32 406,44 Q448,39 480,45 L480,88 Z" fill="var(--ridge-1)" />
+        <g stroke="var(--ridge-3)" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
+          <path d="M94.6,24 L95.7,11 L96.3,11 L97.4,24" stroke-width="0.9" />
+          <line x1="96" y1="11" x2="96" y2="6.5" stroke-width="0.8" />
+        </g>
+        <circle id="morse-beacon" cx="96" cy="18.2" r="1.8" fill="var(--beacon)" opacity="0.85" />
+        <path d="M0,88 L0,62 Q66,49 138,59 T282,56 T416,62 Q450,58 480,61 L480,88 Z" fill="var(--ridge-2)" />
+        <path d="M0,88 L0,73 Q120,65 240,73 Q362,80 480,70 L480,88 Z" fill="var(--ridge-3)" />
+        <g transform="translate(64, 62)">
+          <path d="M0,7.5 L1,2.4 L2.9,4.9 L4.9,4.9 L6.8,2.4 L7.8,7.5 Q3.9,8.7 0,7.5 Z" fill="var(--accent)" />
+        </g>
+        <text x="462" y="78" text-anchor="end" fill="var(--ink)" font-family="ui-monospace, monospace" font-size="7.5" letter-spacing="2">ASHEVILLE</text>
+      </svg>
+    </div>
+    <details class="playlist-panel" data-requires-internet="true">
+      <summary>Listening Room · Audio</summary>
+      <div class="playlist-body">
+        <span>External link only · no embedded player or tracker.</span>
+        <a href="https://youtube.com/playlist?list=PLOEhb1D6bmqU&amp;si=qK-oEG2uO8i66Nl2" target="_blank" rel="noopener noreferrer">Open Playlist on YouTube</a>
       </div>
-    </div>
-    <div class="subbar">
-      <span id="mode-whisper"></span>
-      <span id="theme-caption"></span>
-    </div>
-    <div class="drawer-row">
-      <details class="drawer">
-        <summary>Display</summary>
-        <div class="drawer-grid">
-          <label for="font-select">Text Size</label>
-          <select id="font-select">
-            <option value="sm">Small</option>
-            <option value="md" selected>Medium</option>
-            <option value="lg">Large</option>
-          </select>
-          <button type="button" id="hc-toggle">High Contrast</button>
-          <button type="button" id="still-toggle">Still Mode</button>
-        </div>
-      </details>
-      <details class="drawer">
-        <summary>Field Guide</summary>
-        <p id="fg-subtitle" class="helper-line"></p>
-        <div class="mode-group" style="margin: 0.4rem 0 0.6rem;">
-          <button type="button" id="fg-tab-neighbors">For Neighbors</button>
-          <button type="button" id="fg-tab-operators">For Radio &amp; Mesh Operators</button>
-        </div>
-        <ul id="fg-list" style="margin: 0; padding-left: 1.2rem;"></ul>
-      </details>
-    </div>
+    </details>
   </header>
-<p class="mission-companion">A cozy home shelters privacy from noise and noise from greed—keeping real neighbors close when the outside line goes dark.</p>
 
+  <svg class="lintel-divider" viewBox="0 0 480 16" aria-hidden="true">
+    <path d="M0,12 H140 L152,5 H188 L198,2 H282 L292,5 H328 L340,12 H480" fill="none" stroke="currentColor" stroke-width="1.25" />
+    <rect x="237" y="6" width="6" height="6" transform="rotate(45 240 9)" fill="var(--accent)" />
+  </svg>
 
-  <main class="wrap">
-    <section class="homescreen-banner" aria-label="Offline tip">
-      <span><strong>Tip for Phones:</strong> Tap <em>Add to Home Screen</em> so your notes stay saved offline (back up first if switching from Safari, as Home Screen apps use separate storage).</span>
-    </section>
+  <nav id="floorplan-nav" class="floorplan-nav" role="tablist" aria-label="Rooms">
+    <button class="room-tab is-active" data-room="foyer" role="tab" aria-selected="true"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M4,18 V9 A6,6 0 0,1 16,9 V18 M2,18 H18" /></svg><span class="room-label">The Foyer</span><span class="room-tag">LOCAL</span></button>
+    <button class="room-tab" data-room="classifieds" role="tab" aria-selected="false"><svg class="room-glyph" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="1" /></svg><span class="room-label">Classifieds</span><span class="room-tag">PREVIEW</span></button>
+    <button class="room-tab" data-room="writers" role="tab" aria-selected="false"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M10,2 L15,11 L12,17 H8 L5,11 Z" /></svg><span class="room-label">Writers' Desk</span><span class="room-tag">READY</span></button>
+    <button class="room-tab" data-room="postcards" role="tab" aria-selected="false"><svg class="room-glyph" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="1" /></svg><span class="room-label">Postcard Rack</span><span class="room-tag">PREVIEW</span></button>
+    <button class="room-tab" data-room="garden" role="tab" aria-selected="false"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M10,3 C11.5,5.5 11.5,7 10,8 C8.5,7 8.5,5.5 10,3 Z" /></svg><span class="room-label">Garden</span><span class="room-tag">LOCAL</span></button>
+    <button class="room-tab" data-room="garage" role="tab" aria-selected="false"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M10,3 L5,11 H8 L4,16 H16 L12,11 H15 Z" /></svg><span class="room-label">The Garage</span><span class="room-tag">PREVIEW</span></button>
+    <button class="room-tab" data-room="kitchen" role="tab" aria-selected="false"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M5,11 A5,5 0 0,1 15,11 V16 H5 Z" /></svg><span class="room-label">The Kitchen</span><span class="room-tag">READY</span></button>
+    <button class="room-tab" data-room="parlor" role="tab" aria-selected="false"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M3,17 V6 H17 V17 M2,6 H18" /></svg><span class="room-label">The Parlor</span><span class="room-tag">LOCAL</span></button>
+  </nav>
 
-    <section class="masthead">
-      <h1 id="site-title">THE LISTENING POST</h1>
-      <p id="site-mission" class="mission"></p>
-      <p id="site-wip" class="wip-note"></p>
-      <div class="status-row">
-        <button type="button" id="status-pill" class="pill-btn"></button>
-        <span data-external="true">
-          <a id="music-link" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
-        </span>
-      </div>
-      <p id="status-explainer" class="helper-line" hidden></p>
-      <p id="music-note" class="helper-line" data-external="true"></p>
-    </section>
+  <section class="room-stage" aria-live="polite">
+    <div id="room-foyer" class="room-panel active">Quiet local check-ins — chronological, no algorithms, no likes.</div>
+    <div id="room-classifieds" class="room-panel">Free pickups, barter, wanted, local help, and lost &amp; found.</div>
+    <div id="room-writers" class="room-panel">Distraction-free field notes &amp; stories — local only.</div>
+    <div id="room-postcards" class="room-panel">128×96 Atkinson 1-bit dithering studio — local only.</div>
+    <div id="room-garden" class="room-panel">An ember bowl for letting go, and quiet stones for remembrance.</div>
+    <div id="room-garage" class="room-panel">Trail conditions, downed trees, and local gear notes.</div>
+    <div id="room-kitchen" class="room-panel">Offline recipe box, timers, and harvest notes.</div>
+    <div id="room-parlor" class="room-panel">Calm civic notes — soft daily cap, local only.</div>
+  </section>
 
-    <nav id="room-grid" class="room-grid" aria-label="Rooms"></nav>
-    <section id="room-stage" class="room-stage" aria-live="polite"></section>
+  <section class="keepsake-card" aria-label="Keepsake Postcard PC-001">
+    <div class="keepsake-left">
+      <div class="keepsake-kicker">POST CARD · PC-001</div>
+      <div class="keepsake-sub">AVL · Divided-back keepsake</div>
+    </div>
+    <div class="keepsake-right">
+      <blockquote class="keepsake-quote">“My bet (or rather, my hope) for 2027 is a counterculture movement: more people realizing there’s more to life than working, staring at your phone, and buying things. Let’s get outside and touch seagrass!”</blockquote>
+      <div class="keepsake-meta">— Shireen Rahimi · Submitted by Jennifer Fulford</div>
+    </div>
+  </section>
 
-    <section class="panel-section" aria-label="Keepsake Postcard">
-      <div class="postcard-frame">
-        <div>
-          <p id="ks-quote" style="font-family: Georgia, serif; font-style: italic; margin: 0;"></p>
-        </div>
-        <div class="postcard-right">
-          <div id="ks-postmark" class="postmark-mono"></div>
-          <div id="ks-stamp" class="rubber-stamp" style="margin-top: 0.5rem;"></div>
-        </div>
-      </div>
-    </section>
+  <section aria-label="Regional Town Compass" style="margin-top:1rem;">
+    <div id="compass-grid" class="compass-grid">
+      <button class="util-btn" type="button">AVL · Asheville</button>
+      <button class="util-btn" type="button">BLK · Black Mtn</button>
+      <button class="util-btn" type="button">HVL · Hendersonville</button>
+    </div>
+  </section>
 
-    <section class="panel-section" aria-label="6-Spoke WNC Compass">
-      <strong>6-Spoke WNC Compass</strong>
-      <p class="helper-line" style="margin: 0.25rem 0 0;">Choose your town to set your local porch view.</p>
-      <div id="compass-grid" class="compass-grid"></div>
-      <div class="field-row" style="margin-top: 1rem;">
-        <label for="handle-input">Your Name or Callsign</label>
-        <input type="text" id="handle-input" placeholder="e.g., Neighbor, Porchlight, or KO4WSG" autocomplete="off">
-      </div>
-    </section>
-
-    <section class="panel-section" aria-label="Save or Share Your Notebook">
-      <strong>Save or Share Your Notebook</strong>
-      <p class="helper-line">Everything stays privately on your device. Save a backup copy or merge a neighbor's file without erasing yours.</p>
-      <div class="mode-group">
-        <button type="button" id="export-btn">Save Backup File</button>
-        <button type="button" id="merge-btn">Combine a Neighbor's File</button>
-        <input type="file" id="merge-input" accept=".json,application/json" hidden aria-label="Select neighbor notebook file">
-      </div>
-      <p id="merge-status" class="helper-line" aria-live="polite"></p>
-    </section>
-  </main>
-
-  <dialog id="station-modal" class="station-modal">
-    <h2 id="modal-title" style="margin-top: 0;"></h2>
-    <p id="modal-details" class="postmark-mono"></p>
-    <p id="modal-note"></p>
-    <button type="button" id="close-modal">Close</button>
-  </dialog>
-
-  <script id="pack-data" type="application/json">/*__PACK_JSON__*/</script>
-  <script>
-/*__SCRIPTS__*/
-  </script>
-
-<footer class="site-footer" data-easter-egg="go-birds"><span class="bird-pip" title="Go birds — For Meryl &amp; Reese">·</span></footer>
+  <footer class="quiet-footer">
+    <span>NO ADS · NO ACCOUNTS · SAVED ONLY ON THIS DEVICE</span>
+    <span>Go birds · Meryl &amp; Reese</span>
+  </footer>
+</main>
+<script>
+  const PALETTES = {
+    1:  { bg:"#171412", well:"#211c18", card:"#1d1815", ink:"#f1e8d9", acc:"#d89b48", acc2:"#5b9e8d" },
+    2:  { bg:"#1b1815", well:"#26211c", card:"#221d19", ink:"#efe6d5", acc:"#c98a3e", acc2:"#4f8a7d" },
+    3:  { bg:"#0e1318", well:"#151d24", card:"#11171d", ink:"#e6f0f5", acc:"#e8a748", acc2:"#4db6ac" },
+    4:  { bg:"#1d1612", well:"#2a201a", card:"#241b16", ink:"#f4ead8", acc:"#d48c46", acc2:"#9e7b56" },
+    5:  { bg:"#1a1c1e", well:"#24272a", card:"#1f2225", ink:"#eceae4", acc:"#c79a5b", acc2:"#7c8b99" },
+    6:  { bg:"#12191d", well:"#1a2429", card:"#151e23", ink:"#e4ecef", acc:"#88b2b8", acc2:"#5c7d85" },
+    7:  { bg:"#efe9dc", well:"#e4dccb", card:"#f7f3ea", ink:"#1f1d1a", acc:"#b45a38", acc2:"#2d7a68" },
+    8:  { bg:"#181410", well:"#241d17", card:"#1e1813", ink:"#f2e7d5", acc:"#e09f3e", acc2:"#9e6b3b" },
+    9:  { bg:"#191716", well:"#252220", card:"#1f1c1a", ink:"#e9e4de", acc:"#c47d4e", acc2:"#73828c" },
+    10: { bg:"#1b1a18", well:"#262421", card:"#211f1c", ink:"#ede9e0", acc:"#b89f72", acc2:"#6e857e" },
+    11: { bg:"#050b07", well:"#0a160e", card:"#07110a", ink:"#b8f5c8", acc:"#4ce07a", acc2:"#278a4b" }
+  };
+  const sel = document.getElementById("theme-select");
+  function applyTheme(v) {
+    const p = PALETTES[v] || PALETTES[1];
+    const r = document.documentElement.style;
+    r.setProperty("--bg", p.bg); r.setProperty("--bg-well", p.well); r.setProperty("--bg-card", p.card);
+    r.setProperty("--ink", p.ink); r.setProperty("--accent", p.acc); r.setProperty("--accent-2", p.acc2);
+    sel.value = String(v);
+  }
+  sel.addEventListener("change", () => applyTheme(sel.value));
+  document.getElementById("theme-prev").addEventListener("click", () => applyTheme(((Number(sel.value) + 9) % 11) + 1));
+  document.getElementById("theme-next").addEventListener("click", () => applyTheme((Number(sel.value) % 11) + 1));
+  const scales = { sm: 0.92, md: 1, lg: 1.14 };
+  document.querySelectorAll(".size-btn").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".size-btn").forEach((x) => x.classList.remove("is-active"));
+    b.classList.add("is-active");
+    document.documentElement.style.setProperty("--scale", scales[b.dataset.size] || 1);
+  }));
+  const tabs = document.querySelectorAll(".room-tab");
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    tabs.forEach((x) => { x.classList.remove("is-active"); x.setAttribute("aria-selected", "false"); });
+    t.classList.add("is-active"); t.setAttribute("aria-selected", "true");
+    document.querySelectorAll(".room-panel").forEach((p) => p.classList.toggle("active", p.id === "room-" + t.dataset.room));
+  }));
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+  try { localStorage.setItem("ko_ping", "1"); localStorage.removeItem("ko_ping"); } catch (_) {}
+</script>
 </body>
 </html>
