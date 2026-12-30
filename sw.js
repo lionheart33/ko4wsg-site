@@ -1,5 +1,5 @@
-// GENERATED FILE — DO NOT EDIT DIRECTLY (build cf79b378)
-const CACHE_NAME = 'lp-cf79b378';
+// GENERATED FILE — DO NOT EDIT DIRECTLY (build 357c41b3)
+const CACHE_NAME = 'lp-357c41b3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

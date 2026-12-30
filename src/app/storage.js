@@ -122,6 +122,11 @@ function mergeNotebookFile(file, onDone) {
         if (seen.has(id)) continue;
         seen.add(id);
         const guard = (typeof PACK === "object" && PACK && PACK.relayGuard) || {};
+        // MAIDENHEAD_STORAGE_V1
+        const rawGrid = typeof raw.grid === "string" ? raw.grid : (typeof raw.locator === "string" ? raw.locator : "");
+        const grid = typeof normalizeMaidenheadGrid === "function"
+          ? normalizeMaidenheadGrid(rawGrid, Number(guard.gridPrecision || 4))
+          : "";
         const verdict = classifyImportedEntry(
           { id, prevMsgId: raw.prevMsgId || raw.prevId || "", text: raw.text.slice(0, 600) },
           NOTEBOOK.entries,
@@ -137,7 +142,8 @@ function mergeNotebookFile(file, onDone) {
           ts: typeof raw.ts === 'string' ? raw.ts : new Date().toISOString()
         },
           relayStatus: verdict.status,
-          relayReason: verdict.reason
+          relayReason: verdict.reason,
+          ...(grid ? { grid } : {})
         });
         added++;
       }
