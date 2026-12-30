@@ -63,3 +63,22 @@ function drawRidgePostcard(canvas, stamped) {
     ctx.fillText('NC · 2026', 130, 31);
   }
 }
+
+// RELAY_GUARD_V1
+export function classifyRelayEnvelope(envelope, priorChain = [], guard = {}) {
+  const maxBytes = Number(guard.maxPayloadBytes || 240);
+  const defaultState = guard.importDefaultState || "quarantine";
+  const body = envelope && typeof envelope.body === "string" ? envelope.body : "";
+  const bytes = new TextEncoder().encode(body).length;
+  if (!envelope || !envelope.msgId || bytes > maxBytes) {
+    return { status: "quarantine", reason: "invalid-or-oversize" };
+  }
+  const prev = envelope.prevMsgId || "";
+  if (!prev) {
+    return { status: defaultState === "chained" ? "chained" : "quarantine", reason: "root-envelope" };
+  }
+  const matched = Array.isArray(priorChain) && priorChain.some((hop) => hop && hop.msgId === prev);
+  return matched
+    ? { status: "chained", reason: "hash-chain-match" }
+    : { status: "quarantine", reason: "unverified-prev-hop" };
+}
