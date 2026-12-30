@@ -51,6 +51,10 @@
       }
       const stamp = (item.town || 'Asheville') + ' · ' + (item.author || 'Neighbor') + ' · ' + String(item.ts || '').slice(0, 10);
       meta.appendChild(document.createTextNode(stamp));
+      // MAIDENHEAD_UI_V1
+      if (item.grid) {
+        meta.appendChild(el('span', { className: 'relay-badge', text: item.grid }));
+      }
       if (item.relayStatus) {
         const status = item.relayStatus === 'chained' ? 'chained' : 'quarantine';
         const badgeAttrs = {
