@@ -1015,6 +1015,14 @@ function pulseMorse(pipEl, isOn) {
   pipEl.classList.add(isOn ? 'pulse-on' : 'pulse-off');
 }
 
+// RELAY_STORAGE_GUARD_V1
+function classifyImportedEntry(entry, priorEntries, guard) {
+  if (typeof classifyRelayEnvelope === "function") {
+    return classifyRelayEnvelope(entry, priorEntries, guard);
+  }
+  return { status: "quarantine", reason: "guard-unavailable" };
+}
+
 
 /* === MAIN APP NAVIGATION, ROOM RENDERER & CONTROLS (ZERO innerHTML) === */
 (function () {

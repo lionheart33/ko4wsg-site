@@ -152,3 +152,11 @@ function pulseMorse(pipEl, isOn) {
   void pipEl.offsetWidth;
   pipEl.classList.add(isOn ? 'pulse-on' : 'pulse-off');
 }
+
+// RELAY_STORAGE_GUARD_V1
+function classifyImportedEntry(entry, priorEntries, guard) {
+  if (typeof classifyRelayEnvelope === "function") {
+    return classifyRelayEnvelope(entry, priorEntries, guard);
+  }
+  return { status: "quarantine", reason: "guard-unavailable" };
+}
