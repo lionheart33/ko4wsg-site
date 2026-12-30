@@ -65,7 +65,7 @@ function drawRidgePostcard(canvas, stamped) {
 }
 
 // RELAY_GUARD_V1
-export function classifyRelayEnvelope(envelope, priorChain = [], guard = {}) {
+function classifyRelayEnvelope(envelope, priorChain = [], guard = {}) {
   const maxBytes = Number(guard.maxPayloadBytes || 240);
   const defaultState = guard.importDefaultState || "quarantine";
   const body = envelope && typeof envelope.body === "string" ? envelope.body : "";

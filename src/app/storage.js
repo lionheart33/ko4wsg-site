@@ -121,6 +121,12 @@ function mergeNotebookFile(file, onDone) {
         const id = typeof raw.id === 'string' ? raw.id : 'm-' + Math.random().toString(36).slice(2, 9);
         if (seen.has(id)) continue;
         seen.add(id);
+        const guard = (typeof PACK === "object" && PACK && PACK.relayGuard) || {};
+        const verdict = classifyImportedEntry(
+          { id, prevMsgId: raw.prevMsgId || raw.prevId || "", text: raw.text.slice(0, 600) },
+          NOTEBOOK.entries,
+          guard
+        );
         NOTEBOOK.entries.push({
           id,
           room: raw.room.slice(0, 24),
@@ -129,6 +135,9 @@ function mergeNotebookFile(file, onDone) {
           author: typeof raw.author === 'string' ? raw.author.slice(0, 32) : 'Neighbor',
           text: raw.text.slice(0, 600),
           ts: typeof raw.ts === 'string' ? raw.ts : new Date().toISOString()
+        },
+          relayStatus: verdict.status,
+          relayReason: verdict.reason
         });
         added++;
       }
@@ -155,8 +164,18 @@ function pulseMorse(pipEl, isOn) {
 
 // RELAY_STORAGE_GUARD_V1
 function classifyImportedEntry(entry, priorEntries, guard) {
+  const envelope = entry && typeof entry === "object"
+    ? {
+        msgId: entry.msgId || entry.id || "",
+        prevMsgId: entry.prevMsgId || entry.prevId || "",
+        body: typeof entry.body === "string" ? entry.body : (typeof entry.text === "string" ? entry.text : "")
+      }
+    : null;
+  const priorChain = Array.isArray(priorEntries)
+    ? priorEntries.map((hop) => hop && typeof hop === "object" ? { msgId: hop.msgId || hop.id || "" } : hop)
+    : [];
   if (typeof classifyRelayEnvelope === "function") {
-    return classifyRelayEnvelope(entry, priorEntries, guard);
+    return classifyRelayEnvelope(envelope, priorChain, guard);
   }
   return { status: "quarantine", reason: "guard-unavailable" };
 }
