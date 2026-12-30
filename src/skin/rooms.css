@@ -165,3 +165,45 @@
   color: var(--room-classifieds, currentColor);
   background: color-mix(in srgb, var(--room-classifieds, currentColor) 14%, transparent);
 }
+
+/* WIP_AND_CLIP_FIX_V1 */
+.wip-banner {
+  background: #2b241d;
+  color: #f4e6c8;
+  border-bottom: 2px solid #b88a44;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.35;
+}
+.rooms-grid, .room-cards, .room-stage {
+  min-width: 0;
+}
+.room-card, .room-label, .pill-btn, .relay-badge {
+  min-width: 0;
+  max-width: 100%;
+}
+.room-card-title, .room-label {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.horizon-svg, .ridge-skyline svg, svg[data-horizon] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+.status-row, .badge-row, .room-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+.debug-strip, .build-log-strip, [data-debug-log] {
+  display: none !important;
+}
