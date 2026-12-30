@@ -1,0 +1,253 @@
+{
+  "site": {
+    "title": "THE LISTENING POST",
+    "mission": "The Listening Post modulates curiosity into craft and craft into connection—weaving independent towns into an architecture of resilience.",
+    "transportLine": "LOCAL-FIRST · ZERO ADS · ZERO TRACKERS · NO EXTERNAL REQUESTS",
+    "statusPill": "On This Device · No radio paired",
+    "statusExplainer": "You don't need a radio to browse or keep notes here. If you do carry a ham radio, local folks listen on direct simplex for the first five minutes of every hour.",
+    "musicLabel": "Porch Music · Listen on YouTube ↗",
+    "musicNote": "(Opens externally · tucked away in Grid-Down mode)",
+    "musicUrl": "https://www.youtube.com/playlist?list=PLOEhb1D6bmqU",
+    "wipNote": "Work in progress — built slowly in Western NC. Looking for neighbors, writers, designers, and radio/mesh folks who want to test, critique, or lend a hand.",
+    "helpCall": "How to help: try a room, break an edge case gently, share a local note format, or bring WNC mesh/radio notes—no accounts or cloud required."
+  },
+  "authorModal": {
+    "title": "About the Author & Station",
+    "callsign": "KO4WSG",
+    "grid": "EM85",
+    "dmr": "3230515",
+    "location": "Asheville, NC",
+    "note": "Built as a quiet, local-first porch for Western North Carolina—zero accounts, zero cloud, zero tracking."
+  },
+  "modes": {
+    "standard": {
+      "label": "STANDARD",
+      "whisper": "Full porch view—color, music, and local rooms."
+    },
+    "quiet": {
+      "label": "QUIET",
+      "whisper": "Stripped-back ink for calm reading and slow connections."
+    },
+    "grid-down": {
+      "label": "GRID-DOWN",
+      "whisper": "High-contrast emergency mode—external links hidden, battery-light."
+    }
+  },
+  "themes": [
+    {
+      "id": "datsun-81",
+      "code": "01",
+      "name": "Datsun 200SX '81",
+      "caption": "Amber dashboard glow from an early-'80s cockpit."
+    },
+    {
+      "id": "greene",
+      "code": "02",
+      "name": "Greene & Greene",
+      "caption": "Cedar dusk, pegged joinery, and verdigris trim."
+    },
+    {
+      "id": "taliesin",
+      "code": "03",
+      "name": "Taliesin Clay",
+      "caption": "Warm terracotta, ochre, and prairie stone."
+    },
+    {
+      "id": "ronchamp",
+      "code": "04",
+      "name": "Ronchamp Plaster",
+      "caption": "Sun-bleached lime plaster with cobalt and ochre."
+    },
+    {
+      "id": "eileen-gray",
+      "code": "05",
+      "name": "Harbor Navy",
+      "caption": "Deep evening navy with cerulean and lacquered edges."
+    },
+    {
+      "id": "aalto",
+      "code": "06",
+      "name": "Birch Vellum",
+      "caption": "Warm birch paper, peat ink, and quiet fjord teal."
+    },
+    {
+      "id": "black-mtn-48",
+      "code": "07",
+      "name": "Black Mtn '48",
+      "caption": "Ink and linen inspired by Black Mountain College."
+    },
+    {
+      "id": "scarpa",
+      "code": "08",
+      "name": "Venetian Basalt",
+      "caption": "Dark stone, inlaid brass, and lagoon glass."
+    },
+    {
+      "id": "blue-ridge-fog",
+      "code": "09",
+      "name": "Blue Ridge Fog",
+      "caption": "Morning ridge mist, charcoal, and wet cedar."
+    },
+    {
+      "id": "arcosanti",
+      "code": "10",
+      "name": "Adobe Mesa",
+      "caption": "Kiln-fired adobe, copper, and desert turquoise."
+    },
+    {
+      "id": "phosphor-p31",
+      "code": "11",
+      "name": "Phosphor P31",
+      "caption": "Classic green-screen terminal for dark nights."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "foyer",
+      "name": "The Foyer",
+      "badge": "LOCAL",
+      "epigraph": "Couplet — Porch lamp lit before the frost; / Every neighbor’s step is counted, none is lost."
+    },
+    {
+      "id": "classifieds",
+      "name": "Classifieds",
+      "badge": "SWAP",
+      "epigraph": "Quatrain — Hammer, seed, or spare coax line, / Set on the rail in honest trade; / What one hand spares, another keeps, / And nothing good goes unarrayed."
+    },
+    {
+      "id": "writers",
+      "name": "Writers' Desk",
+      "badge": "NOTES",
+      "epigraph": "Free verse — Ink on rag paper. / Ridge fog in the eaves. / Write what a phone battery cannot hold."
+    },
+    {
+      "id": "postcards",
+      "name": "Postcard Rack",
+      "badge": "INK",
+      "epigraph": "Haiku — Ridge line in black ink, / One stamp for the valley floor, / Slow mail still arrives."
+    },
+    {
+      "id": "garden",
+      "name": "Garden",
+      "badge": "LOCAL",
+      "epigraph": "Triplet — Root under oak leaf, / Rain in the gauge by dawn, / Frost waits for no clock."
+    },
+    {
+      "id": "pets",
+      "name": "Pets Corner",
+      "badge": "PAWS",
+      "epigraph": "Couplet — Collar tag or quiet paw, / Name the street and what you saw."
+    },
+    {
+      "id": "radio",
+      "name": "Radio Bench",
+      "badge": "MESH",
+      "epigraph": "Stanza — Ninety-six-eight-seven-five, / Simplex at the top of hour; / Short words travel furthest / When the towers lose their power."
+    },
+    {
+      "id": "parlor",
+      "name": "The Parlor",
+      "badge": "2/DAY",
+      "epigraph": "Pastoral — Two chairs by the hearth, / Tea steepening without haste; / Leave only what you’d carry / Through a long, unhurried waste."
+    }
+  ],
+  "keepsake": {
+    "stamp": "PC-001 · JMF06",
+    "postmark": "Postmark: AVL",
+    "status": "Keepsake",
+    "quote": "A town stays whole when its neighbors keep a lamp lit and a channel open."
+  },
+  "compass": [
+    {
+      "town": "Asheville",
+      "code": "AVL",
+      "dir": "HUB"
+    },
+    {
+      "town": "Marshall",
+      "code": "HSP",
+      "dir": "NW"
+    },
+    {
+      "town": "Waynesville",
+      "code": "WAY",
+      "dir": "W"
+    },
+    {
+      "town": "Black Mountain",
+      "code": "BMT",
+      "dir": "E"
+    },
+    {
+      "town": "Hendersonville",
+      "code": "HVL",
+      "dir": "S"
+    },
+    {
+      "town": "Brevard",
+      "code": "BRV",
+      "dir": "SW"
+    }
+  ],
+  "frequencies": [
+    {
+      "label": "WCARS Repeater",
+      "freq": "146.910 MHz",
+      "detail": "PL 91.5 Hz (-0.6 MHz)"
+    },
+    {
+      "label": "National Simplex",
+      "freq": "146.520 MHz",
+      "detail": "Direct · :00–:05 hourly"
+    },
+    {
+      "label": "NC Mesh (Meshtastic)",
+      "freq": "906.875 MHz",
+      "detail": "LongFast · US Slot 20 (does not hear MeshCore)"
+    },
+    {
+      "label": "MeshAVL (MeshCore)",
+      "freq": "910.525 MHz",
+      "detail": "WNC MeshCore preset (does not hear Meshtastic)"
+    },
+    {
+      "label": "NOAA Weather",
+      "freq": "162.400 MHz",
+      "detail": "WXL72 · Mt. Pisgah"
+    }
+  ],
+  "fieldGuide": {
+    "title": "Field Guide",
+    "subtitle": "Dionne · 5 — Five ground rules for keeping this commons honest, local, and ready.",
+    "neighbors": [
+      "Add to Home Screen first: Safari can clear browser storage after 7 days of inactivity. Adding to Home Screen protects your notes—back up first, as Home Screen apps use separate storage.",
+      "Saved privately on your device: No accounts, no cloud, and no tracking. Your notes stay here unless you export them.",
+      "Emergency safety: This site does not replace 911. If cell or landline service works, always call 911 first.",
+      "Grid-Down mode: Flip to GRID-DOWN during a storm to dim the screen to pure black, save battery, and hide external links.",
+      "Save or Share Your Notebook: Use Save Backup File to download a copy of your notes, or Combine a Neighbor’s File to merge theirs safely."
+    ],
+    "operators": [
+      "Local WNC mesh networks: NC Mesh runs Meshtastic on 906.875 MHz; MeshAVL runs MeshCore on 910.525 MHz. The two protocols cannot hear each other.",
+      "LoRa byte budget: Standard check-ins cap at 140 UTF-8 bytes (not characters—emoji use multiple bytes) to fit cleanly inside LoRa text frames.",
+      "ARRL radiograms: The Radio Bench composer follows the 25-word ARRL traffic practice—local draft only, never auto-transmits.",
+      "Simplex window: Monitor 146.520 MHz FM simplex from :00 to :05 at the top of the hour during outages.",
+      "Radio pairing status: Direct USB/Bluetooth pairing is held back until notes, safe import, and offline caching are verified (note: iOS Safari does not support Web Serial or Web Bluetooth)."
+    ]
+  },
+  "schema": 1,
+  "packId": "ko4wsg-asheville",
+  "compat": {
+    "minCore": "lp-v1",
+    "maxNoteBytes": 140,
+    "radiogramWords": 25
+  },
+  "radioNotes": {
+    "ncMesh": "Meshtastic 906.875 MHz (NC Mesh)",
+    "meshAvl": "MeshCore 910.525 MHz (MeshAVL)",
+    "simplex": "146.520 MHz FM (:00-:05)",
+    "radiogramWords": 25,
+    "utf8ByteRule": "UTF-8 bytes (not characters) for LoRa frames",
+    "pairingNote": "Direct USB/Bluetooth pairing held back; iOS Safari lacks Web Serial/Web Bluetooth",
+    "safariStorageNote": "Safari may evict site data after 7 days without Home Screen install"
+  }
+}

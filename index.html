@@ -1,680 +1,1569 @@
+<!-- GENERATED FILE — DO NOT EDIT DIRECTLY. Edit src/ and run python3 scripts/build.py -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="datsun-81" data-mode="standard" data-font="md" data-contrast="normal" data-motion="normal">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE LISTENING POST — KO4WSG Mesh Commons</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14110f">
+  <title>The Listening Post</title>
+  <link rel="manifest" href="./manifest.webmanifest">
   <style>
-    :root, body[data-theme="1"] {
-      --bg-outer: #0D0F12; --bg: #14161A; --bg-well: #0D0F12; --ink: #EFE9DD; --muted: #A6A196;
-      --border: #363B42; --border-strong: #C87A28; --accent: #F08A24; --accent-2: #3BC870; --beacon: #F08A24;
-      --sky-top: #0B0D10; --sky-bot: #181C22; --ridge-1: #232830; --ridge-2: #313842; --ridge-3: #1C2026;
-      --dither-light: #EFE9DD; --dither-dark: #14161A;
-      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    body[data-theme="2"] { --bg-outer: #E6DCC9; --bg: #F4EDE2; --bg-well: #EAE1D2; --ink: #1E1915; --muted: #5C5044; --border: rgba(30,25,21,.18); --border-strong: rgba(92,80,68,.45); --accent: #B45534; --accent-2: #2C6E5F; --beacon: #C96628; --sky-top: #E4D7C3; --sky-bot: #F4EDE2; --ridge-1: #CBBBA5; --ridge-2: #988672; --ridge-3: #4E4338; --dither-light: #F4EDE2; --dither-dark: #1E1915; }
-    body[data-theme="3"] { --bg-outer: #080B0E; --bg: #0E1318; --bg-well: #141C24; --ink: #E2F6F4; --muted: #84A6A8; --border: rgba(56,228,255,.22); --border-strong: rgba(56,228,255,.48); --accent: #38E4FF; --accent-2: #FF7A38; --beacon: #FF7A38; --sky-top: #070A0E; --sky-bot: #111D26; --ridge-1: #162B36; --ridge-2: #1E414F; --ridge-3: #28616E; --dither-light: #E2F6F4; --dither-dark: #0E1318; }
-    body[data-theme="4"] { --bg-outer: #15100C; --bg: #1D1611; --bg-well: #281F18; --ink: #F2E8D9; --muted: #B8A690; --border: rgba(242,232,217,.16); --border-strong: rgba(226,157,67,.44); --accent: #E29D43; --accent-2: #7AA378; --beacon: #F2B55A; --sky-top: #15100C; --sky-bot: #332318; --ridge-1: #4B3726; --ridge-2: #35271C; --ridge-3: #211811; --dither-light: #F2E8D9; --dither-dark: #1D1611; }
-    body[data-theme="5"] { --bg-outer: #1D1B1A; --bg: #262422; --bg-well: #322E2B; --ink: #F2EDE5; --muted: #B3ABA0; --border: rgba(242,237,229,.16); --border-strong: rgba(217,107,56,.44); --accent: #D96B38; --accent-2: #C4A67C; --beacon: #F08042; --sky-top: #1D1B19; --sky-bot: #3A332D; --ridge-1: #544D46; --ridge-2: #3E3934; --ridge-3: #292623; --dither-light: #F2EDE5; --dither-dark: #262422; }
-    body[data-theme="6"] { --bg-outer: #DCE5EA; --bg: #EBF1F4; --bg-well: #DEE7EC; --ink: #1B282E; --muted: #4C606A; --border: rgba(27,40,46,.16); --border-strong: rgba(35,92,76,.42); --accent: #235C4C; --accent-2: #4A6A7A; --beacon: #B85C34; --sky-top: #D0DDE4; --sky-bot: #EBF1F4; --ridge-1: #A5BAC4; --ridge-2: #738E9C; --ridge-3: #3D5663; --dither-light: #EBF1F4; --dither-dark: #1B282E; }
-    body[data-theme="7"] { --bg-outer: #E5E0D5; --bg: #F2EFE8; --bg-well: #E7E2D7; --ink: #141414; --muted: #4F4C44; --border: rgba(20,20,20,.18); --border-strong: rgba(20,20,20,.45); --accent: #C03228; --accent-2: #B8801C; --beacon: #C03228; --sky-top: #E6DFD0; --sky-bot: #F2EFE8; --ridge-1: #C9BFA9; --ridge-2: #8D8372; --ridge-3: #282623; --dither-light: #F2EFE8; --dither-dark: #141414; }
-    body[data-theme="8"] { --bg-outer: #120D0A; --bg: #18120E; --bg-well: #231A14; --ink: #F5EBD8; --muted: #B8A58A; --border: rgba(245,235,216,.16); --border-strong: rgba(240,162,53,.44); --accent: #F0A235; --accent-2: #D4B280; --beacon: #FFB84D; --sky-top: #130E0A; --sky-bot: #312115; --ridge-1: #543923; --ridge-2: #3A2718; --ridge-3: #21160E; --dither-light: #F5EBD8; --dither-dark: #18120E; }
-    body[data-theme="9"] { --bg-outer: #121519; --bg: #191C21; --bg-well: #232830; --ink: #EDF1F4; --muted: #9BA4AF; --border: rgba(237,241,244,.16); --border-strong: rgba(199,86,67,.45); --accent: #C75643; --accent-2: #6995C0; --beacon: #E07058; --sky-top: #14171D; --sky-bot: #272E38; --ridge-1: #3E4856; --ridge-2: #2D3540; --ridge-3: #1D2229; --dither-light: #EDF1F4; --dither-dark: #191C21; }
-    body[data-theme="10"] { --bg-outer: #E2DACB; --bg: #EFEAE0; --bg-well: #E4DDD0; --ink: #1B1D1F; --muted: #52514C; --border: rgba(27,29,31,.17); --border-strong: rgba(45,102,87,.44); --accent: #2D6657; --accent-2: #856640; --beacon: #9E472A; --sky-top: #E0D7C6; --sky-bot: #EFEAE0; --ridge-1: #B8B0A0; --ridge-2: #7B857C; --ridge-3: #36403B; --dither-light: #EFEAE0; --dither-dark: #1B1D1F; }
-    body[data-theme="11"] { --bg-outer: #030604; --bg: #060B07; --bg-well: #0B150D; --ink: #4AF67E; --muted: #2DA352; --border: rgba(74,246,126,.22); --border-strong: rgba(74,246,126,.52); --accent: #4AF67E; --accent-2: #27B855; --beacon: #4AF67E; --sky-top: #030804; --sky-bot: #0A1D0E; --ridge-1: #11381B; --ridge-2: #1A572A; --ridge-3: #24783A; --dither-light: #4AF67E; --dither-dark: #060B07; }
+/* === LAYER 1: SINGLE THEME SYSTEM (11 THEMES) + BASE LAYOUT === */
+:root,
+html[data-theme="datsun-81"] {
+  --bg: #14110f;
+  --surface: #211b16;
+  --surface-2: #2d241d;
+  --ink: #ffffff;
+  --muted: #ebd8be;
+  --accent: #ffb338;
+  --border: #78604c;
+  --room-foyer: #ffbe4f;
+  --room-classifieds: #ffcb6b;
+  --room-writers: #f0dcba;
+  --room-postcards: #ff946e;
+  --room-garden: #9be094;
+  --room-pets: #ffe066;
+  --room-radio: #6ef2da;
+  --room-parlor: #f2a99b;
+}
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-    html { font-size: 16px; overflow-x: clip; }
-    html[data-text-size="sm"] { font-size: 14.5px; }
-    html[data-text-size="md"] { font-size: 16px; }
-    html[data-text-size="lg"] { font-size: 18.5px; }
-    body { background: var(--bg-outer); color: var(--ink); font-family: var(--font-sans); line-height: 1.56; min-height: 100vh; overflow-x: clip; }
-    body.hc-plus { --border: var(--ink); --muted: var(--ink); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .serif { font-family: var(--font-serif); }
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .quiet-mono { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+html[data-theme="greene"] {
+  --bg: #1b1815; --surface: #25201b; --surface-2: #302922;
+  --ink: #efe6d5; --muted: #b3a48e; --accent: #7fa68a; --border: #443a30;
+}
+html[data-theme="taliesin"] {
+  --bg: #221713; --surface: #2e1f19; --surface-2: #3b2820;
+  --ink: #f5e8d6; --muted: #c2a792; --accent: #d96b43; --border: #543a2e;
+}
+html[data-theme="ronchamp"] {
+  --bg: #f4efe6; --surface: #fbf8f2; --surface-2: #ebe3d5;
+  --ink: #1f242c; --muted: #5a6069; --accent: #2c5aa0; --border: #cfc4b2;
+}
+html[data-theme="eileen-gray"] {
+  --bg: #0f1722; --surface: #162131; --surface-2: #1f2d42;
+  --ink: #e8eff7; --muted: #93a7be; --accent: #5ba4d6; --border: #2c3f59;
+}
+html[data-theme="aalto"] {
+  --bg: #f3ede1; --surface: #faf6ee; --surface-2: #e9e0cf;
+  --ink: #24211c; --muted: #645d52; --accent: #2f6f6d; --border: #cfc3ae;
+}
+html[data-theme="black-mtn-48"] {
+  --bg: #efe9dc; --surface: #f7f3ea; --surface-2: #e5dccb;
+  --ink: #181715; --muted: #59554d; --accent: #8c3b2b; --border: #c5baaa;
+}
+html[data-theme="scarpa"] {
+  --bg: #171819; --surface: #212325; --surface-2: #2b2e31;
+  --ink: #eae6dc; --muted: #9e9b93; --accent: #c7a15a; --border: #3d4044;
+}
+html[data-theme="blue-ridge-fog"] {
+  --bg: #192026; --surface: #222b33; --surface-2: #2b3740;
+  --ink: #e6edf2; --muted: #98a9b8; --accent: #7da6b8; --border: #3c4b57;
+}
+html[data-theme="arcosanti"] {
+  --bg: #261a14; --surface: #33231b; --surface-2: #412d23;
+  --ink: #f6e7d4; --muted: #c2a68e; --accent: #4aa39a; --border: #593e30;
+}
+html[data-theme="phosphor-p31"] {
+  --bg: #071109; --surface: #0c1c10; --surface-2: #122918;
+  --ink: #7dff9a; --muted: #46a85c; --accent: #9bffb0; --border: #1e4728;
+}
 
-    .top-bar { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1.5px solid var(--border-strong); padding: 0.42rem 0.55rem; }
-    .top-bar-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
-    .mode-btn { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); background: var(--bg-well); border: 1px solid var(--border); border-radius: 3px; padding: 0.44rem 0.35rem; cursor: pointer; }
-    .mode-btn.is-active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-    .mode-btn-griddown { background: #9E2A2B; color: #FFFFFF; border-color: #6B191A; }
+/* Display Accessibility Modifiers */
+html[data-font="sm"] { font-size: 14px; }
+html[data-font="md"] { font-size: 16px; }
+html[data-font="lg"] { font-size: 18.5px; }
 
-    body.mode-quiet .horizon-wrap, body.mode-quiet .divider, body.mode-quiet .room-medallion, body.mode-quiet .canvas-stage, body.mode-quiet .playlist-panel { display: none !important; }
-    body.mode-quiet *, body.reduced-motion * { animation: none !important; transition: none !important; }
-    body.mode-griddown [data-requires-internet="true"] { display: none !important; }
+html[data-contrast="high"] {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-2: #141414;
+  --ink: #ffffff;
+  --muted: #ffffff;
+  --accent: #ffea00;
+  --border: #ffffff;
+}
 
-    #griddown-sheet { display: none; max-width: 680px; margin: 0 auto; padding: 1rem 0.85rem 3.5rem; background: #FFFFFF; color: #111111; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.58; min-height: 100vh; }
-    body.mode-griddown { background: #FFFFFF !important; color: #111111 !important; }
-    body.mode-griddown .top-bar, body.mode-griddown .sheet-wrap { display: none !important; }
-    body.mode-griddown #griddown-sheet { display: block !important; }
-    .gd-911-banner { background: #9E2A2B; color: #FFFFFF; border: 2px solid #5E1415; padding: 0.75rem; font-weight: 700; text-align: center; margin-bottom: 0.75rem; }
-    .gd-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.75rem; }
-    .gd-btn { padding: 0.55rem; background: #111111; color: #FFFFFF; border: 2px solid #111111; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
-    .gd-btn-outline { background: #FFFFFF; color: #111111; }
-    .gd-btn-crimson { background: #9E2A2B; border-color: #9E2A2B; color: #FFFFFF; }
-    .gd-card { border: 1.5px solid #111111; background: #FAFAFA; padding: 0.65rem 0.75rem; margin-bottom: 0.65rem; }
-    .gd-table { width: 100%; border-collapse: collapse; margin-bottom: 0.5rem; }
-    .gd-table td { padding: 0.36rem 0.12rem; border-bottom: 1px dashed #666; }
-    .gd-table td:last-child { text-align: right; font-weight: 700; }
-    .gd-input { width: 100%; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; padding: 0.46rem; font-family: inherit; margin-bottom: 0.45rem; }
-    .gd-preview { border: 1.5px solid #111111; background: #F4F4F4; padding: 0.5rem; word-break: break-word; margin-bottom: 0.5rem; }
+*, *::before, *::after { box-sizing: border-box; }
 
-    .sheet-wrap { padding: 0.65rem 0.45rem 2.75rem; overflow-x: clip; }
-    .sheet { width: 100%; max-width: 680px; margin: 0 auto; background: var(--bg); border: 1.5px solid var(--border-strong); outline: 1px solid var(--border); outline-offset: -5px; padding: 0.85rem 1.15rem 1.85rem; position: relative; overflow-x: clip; }
-    .peg { position: absolute; width: 4px; height: 4px; background: var(--accent); pointer-events: none; }
-    .peg-tl { top: 9px; left: 9px; } .peg-tr { top: 9px; right: 9px; } .peg-bl { bottom: 9px; left: 9px; } .peg-br { bottom: 9px; right: 9px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
 
-    .utility-strip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.32rem; padding-bottom: 0.42rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
-    .theme-group, .size-group { display: inline-flex; align-items: center; gap: 0.24rem; flex-wrap: wrap; }
-    .util-btn { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--ink); background: var(--bg-well); border: 1px solid var(--border-strong); border-radius: 3px; padding: 0.22rem 0.44rem; cursor: pointer; }
-    .util-btn.is-active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-    .theme-select { font-family: var(--font-sans); font-size: 0.76rem; color: var(--ink); background: var(--bg-well); border: 1px solid var(--border-strong); border-radius: 3px; padding: 0.22rem 0.35rem; max-width: 14.5rem; }
+a { color: var(--accent); }
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.45rem 0.7rem;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
-    .masthead { text-align: center; }
-    .site-title { font-size: 1.68rem; line-height: 1.08; letter-spacing: 0.06em; padding: 0.05rem 0 0.36rem; }
-    .horizon-wrap { border: 1px solid var(--border-strong); overflow: hidden; position: relative; background: var(--sky-top); }
-    .horizon-svg { display: block; width: 100%; height: 90px; }
-    #ridge-cat { opacity: 0; transition: opacity 0.35s ease; cursor: pointer; }
-    #ridge-cat.is-visible { opacity: 0.96; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 1rem 3rem; }
 
-    .meta-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
-    .badge { padding: 0.08rem 0.38rem; border-radius: 2px; border: 1px solid var(--border-strong); color: var(--accent-2); background: var(--bg-well); }
-    .badge-mesh { color: var(--accent); }
+/* Sticky Top Bar */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+}
+.topbar-row {
+  max-width: 920px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+}
+.station-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem; font-weight: 600;
+}
+.theme-btn {
+  width: 92px; text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+.mode-group { display: inline-flex; gap: 0.25rem; }
+.mode-btn[aria-pressed="true"] {
+  background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 700;
+}
+.subbar {
+  max-width: 920px; margin: 0.35rem auto 0;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+  font-size: 0.8rem; color: var(--muted);
+}
 
-    details.playlist-panel { margin-top: 0.36rem; background: var(--bg-well); border: 1px solid var(--border); border-radius: 3px; }
-    details.playlist-panel > summary { list-style: none; cursor: pointer; padding: 0.34rem 0.58rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; }
-    .playlist-body { padding: 0.35rem 0.58rem 0.5rem; border-top: 1px dashed var(--border); font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; }
-    .playlist-body a { color: var(--accent-2); }
+/* Native Drawers */
+.drawer-row {
+  max-width: 920px; margin: 0.5rem auto 0;
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+details.drawer {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  padding: 0.35rem 0.7rem; font-size: 0.88rem;
+}
+details.drawer > summary { cursor: pointer; font-weight: 600; list-style: none; }
+details.drawer[open] { width: 100%; padding: 0.75rem 1rem; }
+.drawer-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.6rem; align-items: center; }
 
-    .divider { display: block; width: 100%; height: auto; margin: 0.85rem 0; color: var(--border-strong); }
+/* Masthead */
+.masthead {
+  text-align: center; padding: 1.75rem 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.masthead h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  letter-spacing: 0.08em; font-weight: 600;
+}
+.mission {
+  max-width: 60ch; margin: 0 auto 0.75rem;
+  font-family: Georgia, serif; font-style: italic; font-size: 1.05rem;
+}
+.wip-note { font-size: 0.8rem; color: var(--muted); margin: 0.25rem 0 0.6rem; }
+.status-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.5rem;
+}
+.pill-btn {
+  border-radius: 999px; font-size: 0.8rem; padding: 0.25rem 0.75rem;
+  background: var(--surface);
+}
+.homescreen-banner {
+  margin: 1rem 0 0; padding: 0.65rem 0.9rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  font-size: 0.86rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+}
 
-    .floorplan-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.34rem; scroll-margin-top: 3.4rem; }
-    @media (min-width: 641px) { .floorplan-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.38rem; } }
-    .room-tab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.42rem; font-family: var(--font-serif); font-size: 0.78rem; color: var(--ink); background: var(--bg); border: 1px solid var(--border); border-left: 3.5px solid var(--room-color, var(--accent)); border-radius: 3px; padding: 0.44rem 0.48rem; cursor: pointer; text-align: left; }
-    .room-tab.is-active { background: var(--room-tint, var(--bg-well)); border-color: var(--room-color, var(--accent)); border-left-width: 3.5px; font-weight: 700; }
-    .room-medallion { width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--room-color, var(--accent)); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .room-glyph { width: 0.8rem; height: 0.8rem; stroke: #F8F4EC; fill: none; stroke-width: 1.7; }
-    .room-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .room-tag { font-family: var(--font-mono); font-size: 0.58rem; color: var(--muted); white-space: nowrap; }
+/* 8-Room Navigation Grid */
+.room-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.6rem; margin: 1.25rem 0;
+}
+.room-tab {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.65rem 0.8rem; text-align: left; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 5px;
+}
+.room-tab[aria-selected="true"] {
+  border-color: var(--accent); background: var(--surface-2); font-weight: 700;
+}
+.room-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem; padding: 0.12rem 0.4rem;
+  border: 1px solid var(--border); border-radius: 3px; color: var(--muted);
+}
 
-    #room-stage { scroll-margin-top: 3.4rem; margin-top: 0.8rem; overflow-x: clip; }
-    .active-room-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.45rem; padding: 0.5rem 0.7rem; background: var(--bg-well); border: 1px solid var(--border-strong); border-left: 4px solid var(--accent); border-radius: 3px; margin-bottom: 0.45rem; }
-    .room-panel { display: none; }
-    .room-panel.active { display: block; }
-    .room-lead { font-family: var(--font-serif); font-style: italic; color: var(--muted); text-align: center; margin-bottom: 0.22rem; }
-    .local-only-bar { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); text-align: center; margin-bottom: 0.65rem; }
-    .chip-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.72rem; }
-    .chip { font-family: var(--font-sans); font-size: 0.76rem; color: var(--ink); background: var(--bg-well); border: 1px solid var(--border-strong); border-radius: 3px; padding: 0.3rem 0.56rem; cursor: pointer; }
-    .chip.is-active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-    .field, .textarea { width: 100%; font-family: var(--font-sans); font-size: 0.9rem; color: var(--ink); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 3px; padding: 0.46rem 0.58rem; margin-bottom: 0.48rem; }
-    .inline-form { display: flex; gap: 0.45rem; margin-bottom: 0.48rem; }
-    .inline-form .field { margin-bottom: 0; flex: 1; }
-    .btn { font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; color: var(--ink); background: var(--bg-well); border: 1px solid var(--border-strong); border-radius: 3px; padding: 0.44rem 0.78rem; cursor: pointer; }
-    .btn-primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
-    .feed-item { padding: 0.65rem 0; border-top: 1px solid var(--border); }
-    .feed-meta { display: flex; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.2rem; }
+/* Active Room Stage */
+.room-stage {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1.25rem; margin-bottom: 1.5rem;
+}
+.room-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.5rem; margin-bottom: 0.6rem;
+}
+.room-head h2 { margin: 0; font-size: 1.4rem; }
+.room-epigraph {
+  margin: 0 0 1rem; color: var(--muted); font-family: Georgia, serif; font-style: italic;
+}
 
-    .canvas-stage { text-align: center; padding: 0.7rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0.5rem 0 0.75rem; }
-    #postcard-canvas { width: 100%; max-width: 16rem; height: auto; image-rendering: pixelated; border: 1px solid var(--border-strong); display: block; margin: 0 auto 0.4rem; }
-    .ember-bowl { min-height: 3rem; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-style: italic; color: var(--muted); border-top: 1px dashed var(--border-strong); border-bottom: 1px dashed var(--border-strong); margin: 0.55rem 0 0.9rem; padding: 0.55rem; }
-    .stone-btn { width: 100%; display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.35rem; border: none; border-top: 1px solid var(--border); background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+/* Forms & Entries */
+.field-row { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.75rem; }
+.field-row label { font-size: 0.85rem; font-weight: 600; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.byte-counter { font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--muted); }
+.entry-list { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem; }
+.entry-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.75rem 0.9rem; position: relative;
+}
+.entry-meta { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.25rem; }
+.helper-line { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
 
-    .mesh-box { border: 1px solid var(--border-strong); background: var(--bg-well); border-radius: 3px; padding: 0.65rem 0.75rem; margin-bottom: 0.75rem; }
-    .relay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.5rem; }
-    .relay-btn { font-family: var(--font-mono); font-size: 0.68rem; padding: 0.4rem 0.25rem; border: 1px solid var(--border); border-radius: 3px; background: var(--bg); color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .relay-btn.is-active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+/* Keepsake, Compass & Footer */
+.panel-section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1.1rem; margin-bottom: 1.25rem;
+}
+.compass-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.5rem; margin-top: 0.6rem;
+}
+.compass-btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 700; }
+.compass-code { font-family: ui-monospace, monospace; font-size: 0.76rem; color: var(--muted); }
 
-    details.editorial-drawer { border-top: 1px solid var(--border); }
-    details.editorial-drawer:last-of-type { border-bottom: 1px solid var(--border); }
-    details.editorial-drawer > summary { list-style: none; cursor: pointer; padding: 0.68rem 0.15rem; font-family: var(--font-serif); font-size: 0.96rem; font-weight: 600; display: flex; justify-content: space-between; }
-    .drawer-content { padding: 0.2rem 0.15rem 0.9rem; font-size: 0.85rem; color: var(--muted); }
-    .drawer-content p + p { margin-top: 0.42rem; }
+/* Modal */
+dialog.station-modal {
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--accent); border-radius: 6px;
+  max-width: 420px; width: calc(100% - 2rem); padding: 1.25rem;
+}
+dialog.station-modal::backdrop { background: rgba(0, 0, 0, 0.7); }
 
-    .keepsake-card { margin: 1rem 0 0.2rem; background: var(--bg-well); border: 1px solid var(--border-strong); outline: 1px solid var(--border); outline-offset: -4px; padding: 0.9rem; display: grid; grid-template-columns: 0.84fr 1.16fr; gap: 0.9rem; }
-    .keepsake-right { border-left: 1px solid var(--border); padding-left: 0.9rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; }
-    .keepsake-quote { font-family: var(--font-serif); font-style: italic; font-size: 0.92rem; }
-    @media (max-width: 540px) { .keepsake-card { grid-template-columns: 1fr; } .keepsake-right { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 0.7rem; } }
+/* Gentle Morse Switch Pip (single-shot pulse on toggle) */
+.morse-pip {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); opacity: 0.45; margin-right: 0.35rem; vertical-align: middle;
+}
+.morse-pip[data-state="on"] { opacity: 1; }
+.morse-pip.pulse-on { animation: morse-glow 1.3s ease-in-out 1; }
+.morse-pip.pulse-off { animation: morse-fade 1.5s ease-in-out 1; }
 
-    .compass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.65rem; }
-    .spoke-btn { background: var(--bg-well); color: var(--ink); border: 1px solid var(--border-strong); border-radius: 3px; padding: 0.45rem 0.35rem; text-align: center; cursor: pointer; }
-    .spoke-btn.is-active { background: var(--accent); color: var(--bg); }
-    .spoke-center { grid-column: span 3; }
-    .quiet-footer { text-align: center; }
-    .handle-field { width: 7.5rem; background: var(--bg-well); color: var(--ink); border: 1px solid var(--border-strong); border-radius: 3px; padding: 0.2rem 0.35rem; font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; text-align: center; }
+@keyframes morse-glow {
+  0%, 100% { opacity: 1; }
+  12%, 28%, 44% { opacity: 1; }
+  20%, 36%, 54% { opacity: 0.25; }
+  66% { opacity: 1; }
+  78% { opacity: 0.25; }
+  88% { opacity: 1; }
+}
+@keyframes morse-fade {
+  0% { opacity: 1; }
+  15%, 30%, 45% { opacity: 0.85; }
+  22%, 37%, 55% { opacity: 0.2; }
+  70%, 84% { opacity: 0.65; }
+  77%, 92%, 100% { opacity: 0.3; }
+}
 
-    @media print {
-      body, body.mode-griddown { background: #FFFFFF !important; color: #111111 !important; }
-      .top-bar, .utility-strip, .floorplan-nav, .gd-actions, .chip-row, .btn, .quiet-footer { display: none !important; }
-      .sheet, #griddown-sheet, .gd-card, .gd-preview { border-color: #111111 !important; box-shadow: none !important; }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .morse-pip.pulse-on, .morse-pip.pulse-off { animation: none !important; }
+}
+html[data-motion="still"] *,
+html[data-motion="still"] *::before,
+html[data-motion="still"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.morse-pip::before, .morse-pip::after { content: none !important; display: none !important; }
+
+
+/* === LAYER 2: 8 LIGHTWEIGHT ROOM ARCHITECTURAL SIGNATURES === */
+
+/* 1. The Foyer · The Lit Porch */
+.room-stage[data-room="foyer"] {
+  box-shadow: inset 0 3px 0 var(--room-foyer);
+}
+.room-stage[data-room="foyer"] .room-head h2 {
+  font-family: Georgia, "Iowan Old Style", serif;
+}
+.foyer-switches { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.porch-switch {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border-left: 3px solid var(--room-foyer); font-size: 0.88rem;
+}
+
+/* 2. Classifieds · The Hardware Store Corkboard */
+.room-stage[data-room="classifieds"] .entry-card {
+  border-style: dashed; border-width: 1px;
+}
+.room-stage[data-room="classifieds"] .stamp-tag {
+  position: absolute; top: 0.6rem; right: 0.7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.4rem;
+  border: 1px solid var(--room-classifieds); color: var(--room-classifieds);
+}
+.classifieds-split {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem;
+}
+
+/* 3. Writers' Desk · The Ruled Field Notebook */
+.room-stage[data-room="writers"] {
+  border-left: 4px double var(--room-writers);
+}
+.room-stage[data-room="writers"] .entry-card,
+.room-stage[data-room="writers"] textarea {
+  font-family: Georgia, "Book Antiqua", serif;
+  line-height: 1.7;
+}
+.room-stage[data-room="writers"] textarea {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.7em - 1px),
+    rgba(128, 128, 128, 0.18) calc(1.7em - 1px),
+    rgba(128, 128, 128, 0.18) 1.7em
+  );
+  background-attachment: local;
+}
+.room-stage[data-room="writers"] .entry-meta { font-variant: small-caps; letter-spacing: 0.05em; }
+
+/* 4. Postcard Rack · The Vintage Print Shop */
+.postcard-frame {
+  border: 3px double var(--border); border-radius: 2px;
+  padding: 1rem; background: var(--surface-2); position: relative;
+  display: grid; grid-template-columns: 1fr; gap: 1rem;
+}
+@media (min-width: 640px) {
+  .postcard-frame { grid-template-columns: 1.15fr 1fr; }
+  .postcard-right { border-left: 1px solid var(--border); padding-left: 1rem; }
+}
+.postmark-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem; letter-spacing: 0.06em; color: var(--muted);
+}
+.rubber-stamp {
+  display: inline-block; transform: rotate(-4deg);
+  border: 1px solid var(--room-postcards); color: var(--room-postcards);
+  font-family: ui-monospace, monospace; font-size: 0.7rem;
+  padding: 0.1rem 0.45rem; letter-spacing: 0.08em;
+}
+.postcard-canvas {
+  width: 100%; max-width: 320px; height: auto;
+  image-rendering: pixelated; border: 1px solid var(--border); display: block;
+}
+
+/* 5. Garden · The Botanical Seed Packet */
+.room-stage[data-room="garden"] { border-radius: 10px; }
+.botanical-rule {
+  text-align: center; color: var(--room-garden);
+  letter-spacing: 0.25em; margin: 0.5rem 0 0.9rem; font-size: 0.85rem;
+}
+.room-stage[data-room="garden"] .entry-meta {
+  font-variant: small-caps; letter-spacing: 0.06em; color: var(--room-garden);
+}
+.garden-callout {
+  border: 1px solid var(--room-garden); border-radius: 8px;
+  padding: 0.65rem 0.9rem; margin-bottom: 0.9rem;
+  font-family: Georgia, serif; font-style: italic; font-size: 0.92rem;
+}
+
+/* 6. Pets Corner · The Brass Collar Tag */
+.room-stage[data-room="pets"] .entry-card {
+  border-radius: 10px; padding-right: 2.2rem;
+}
+.room-stage[data-room="pets"] .entry-card::after {
+  content: ""; position: absolute; top: 0.7rem; right: 0.7rem;
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--room-pets); background: var(--bg);
+}
+.pet-pill {
+  display: inline-block; font-size: 0.72rem; font-weight: 700;
+  padding: 0.12rem 0.5rem; border-radius: 999px;
+  background: var(--room-pets); color: #111; margin-right: 0.4rem;
+}
+
+/* 7. Radio Bench · The Oscilloscope & VFD Workbench */
+.room-stage[data-room="radio"] {
+  border-radius: 2px;
+  border-top: 2px solid var(--room-radio);
+}
+.vfd-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.55rem; margin-bottom: 1rem;
+}
+.vfd-tile {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 2px;
+  padding: 0.6rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.vfd-freq { font-size: 1rem; font-weight: 700; color: var(--room-radio); }
+.vfd-sub { font-size: 0.75rem; color: var(--muted); }
+
+/* 8. The Parlor · The Quiet Salon */
+.room-stage[data-room="parlor"] {
+  outline: 1px solid var(--border); outline-offset: -5px;
+  padding: 1.5rem;
+}
+.room-stage[data-room="parlor"] .entry-card {
+  font-family: Georgia, "Book Antiqua", serif; line-height: 1.7;
+  border: none; border-bottom: 1px solid var(--border); background: transparent;
+}
+.parlor-divider { text-align: center; color: var(--room-parlor); margin: 0.5rem 0; }
+.tea-tokens {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.9rem; color: var(--room-parlor);
+}
+
+/* Distinct Arts & Crafts room framing (no ghost content) */
+.room-stage[data-room="foyer"] { border-top: 4px solid var(--room-foyer); }
+.room-stage[data-room="classifieds"] { border-left: 4px dashed var(--room-classifieds); }
+.room-stage[data-room="writers"] { border-left: 4px double var(--room-writers); }
+.room-stage[data-room="postcards"] { border: 2px solid var(--room-postcards); outline: 3px solid color-mix(in srgb, var(--room-postcards) 30%, transparent); outline-offset: -7px; }
+.room-stage[data-room="garden"] { border-bottom: 4px solid var(--room-garden); }
+.room-stage[data-room="pets"] { border-right: 4px solid var(--room-pets); }
+.room-stage[data-room="radio"] { border-top: 4px double var(--room-radio); }
+.room-stage[data-room="parlor"] { border-top: 3px solid var(--room-parlor); border-bottom: 3px solid var(--room-parlor); }
+
+
+/* === LAYER 3: QUIET & GRID-DOWN OLED STRIP-AWAY === */
+
+html[data-mode="quiet"] .room-stage[data-room="writers"] textarea {
+  background-image: none !important;
+}
+html[data-mode="quiet"] *,
+html[data-mode="quiet"] *::before,
+html[data-mode="quiet"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-mode="grid-down"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #000000;
+  --ink: #f5f5f5;
+  --muted: #cccccc;
+  --accent: #ffcc66;
+  --border: #666666;
+  --room-foyer: #ffcc66;
+  --room-classifieds: #ffcc66;
+  --room-writers: #ffcc66;
+  --room-postcards: #ffcc66;
+  --room-garden: #ffcc66;
+  --room-pets: #ffcc66;
+  --room-radio: #ffcc66;
+  --room-parlor: #ffcc66;
+}
+
+html[data-mode="grid-down"] *,
+html[data-mode="grid-down"] *::before,
+html[data-mode="grid-down"] *::after {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background-image: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+html[data-mode="grid-down"] [data-external="true"] {
+  display: none !important;
+}
+
+html[data-mode="grid-down"] button,
+html[data-mode="grid-down"] input,
+html[data-mode="grid-down"] textarea,
+html[data-mode="grid-down"] select {
+  padding: 0.6rem 0.85rem;
+}
+
   </style>
 </head>
-<body data-theme="1">
-  <nav class="top-bar" aria-label="Power and Grid-Down Controls">
-    <div class="top-bar-inner">
-      <button id="pwr-standard" class="mode-btn is-active" type="button">STANDARD</button>
-      <button id="pwr-quiet" class="mode-btn" type="button">QUIET</button>
-      <button id="pwr-griddown" class="mode-btn mode-btn-griddown" type="button">GRID-DOWN</button>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <button type="button" id="station-btn" class="station-btn" aria-label="About the Author and Station">
+        <span aria-hidden="true">◈</span> KO4WSG
+      </button>
+      <button type="button" id="theme-btn" class="theme-btn" title="Click for next theme, Shift+Click for previous">01/11</button>
+      <div class="mode-group" role="group" aria-label="View Mode">
+        <button type="button" class="mode-btn" data-mode-val="standard" aria-pressed="true">STANDARD</button>
+        <button type="button" class="mode-btn" data-mode-val="quiet" aria-pressed="false">QUIET</button>
+        <button type="button" class="mode-btn" data-mode-val="grid-down" aria-pressed="false">GRID-DOWN</button>
+      </div>
     </div>
-  </nav>
-
-  <section id="griddown-sheet" aria-label="Grid-Down Emergency Desk">
-    <div class="gd-911-banner" role="alert">CALL OR TEXT 911 IF YOU CAN. THIS PAGE DOES NOT TRANSMIT OR CONTACT EMERGENCY SERVICES.</div>
-    <div class="gd-actions">
-      <button id="gd-restore" class="gd-btn" type="button">RESTORE STANDARD</button>
-      <button id="gd-print" class="gd-btn gd-btn-outline" type="button">PRINT / SAVE SHEET</button>
+    <div class="subbar">
+      <span id="mode-whisper"></span>
+      <span id="theme-caption"></span>
     </div>
-    <h1>THE LISTENING POST · GRID-DOWN EMERGENCY DESK</h1>
-    <div class="gd-card"><strong>Neighborhood Protocol:</strong> Check-in windows at :00–:05 hourly (08:00 &amp; 18:00 local focus). Keep messages brief, use public landmarks clear of flood zones, and confirm local repeaters before transmitting.</div>
-    <div id="gd-zip-label" style="font-weight:700;margin-bottom:0.35rem;">Showing: Asheville (28801 · EM85ro · SAME 037021)</div>
-    <table class="gd-table" id="gd-freq-table"></table>
-    <label for="gd-name">Handle / Callsign</label>
-    <input id="gd-name" class="gd-input" type="text" placeholder="KO4WSG #0001" />
-    <label for="gd-grid">Grid or Area</label>
-    <input id="gd-grid" class="gd-input" type="text" placeholder="EM85ro / West End" />
-    <label for="gd-status">Status</label>
-    <select id="gd-status" class="gd-input">
-      <option value="OK">OK — Safe &amp; Sheltered</option>
-      <option value="NEED INFO">NEED INFO — Road / Water Update</option>
-      <option value="NEED HAND">NEED HAND — Non-Urgent Assist</option>
-      <option value="EMERGENCY">EMERGENCY — Urgent (Local Draft Only)</option>
-    </select>
-    <label for="gd-note">Short Note (&le; 25 words)</label>
-    <input id="gd-note" class="gd-input" type="text" placeholder="Water steady, ridge clear" />
-    <div class="gd-preview" id="gd-preview">WELFARE|KO4WSG #0001|EM85ro|OK|-</div>
-    <div class="gd-actions">
-      <button id="gd-copy" class="gd-btn gd-btn-outline" type="button">COPY PACKET</button>
-      <button id="gd-save-log" class="gd-btn gd-btn-crimson" type="button">SAVE TO LOCAL LOG</button>
-    </div>
-    <div id="gd-msg" style="font-weight:700;min-height:1.1rem;"></div>
-    <div id="gd-log-list"></div>
-  </section>
-
-  <div class="sheet-wrap">
-    <main class="sheet">
-      <span class="peg peg-tl" aria-hidden="true"></span><span class="peg peg-tr" aria-hidden="true"></span>
-      <span class="peg peg-bl" aria-hidden="true"></span><span class="peg peg-br" aria-hidden="true"></span>
-
-      <div class="utility-strip">
-        <div class="theme-group">
-          <span class="quiet-mono">THEME</span>
-          <button id="theme-prev" class="util-btn" type="button" aria-label="Previous theme">&lt;</button>
-          <label for="theme-select" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Theme</label>
-          <select id="theme-select" class="theme-select" aria-label="Select Theme">
-            <option value="1">01 · Datsun 200SX '81</option>
-            <option value="2">02 · Greene &amp; Greene '08</option>
-            <option value="3">03 · Datsun Z31 '84</option>
-            <option value="4">04 · Wright · Taliesin</option>
-            <option value="5">05 · Grove Park '13</option>
-            <option value="6">06 · Blue Ridge Fog</option>
-            <option value="7">07 · Black Mtn '48</option>
-            <option value="8">08 · Moog '70</option>
-            <option value="9">09 · RAD Industrial '92</option>
-            <option value="10">10 · Flatiron '26</option>
-            <option value="11">11 · Phosphor P31</option>
+    <div class="drawer-row">
+      <details class="drawer">
+        <summary>Display</summary>
+        <div class="drawer-grid">
+          <label for="font-select">Text Size</label>
+          <select id="font-select">
+            <option value="sm">Small</option>
+            <option value="md" selected>Medium</option>
+            <option value="lg">Large</option>
           </select>
-          <button id="theme-next" class="util-btn" type="button" aria-label="Next theme">&gt;</button>
-          <button id="btn-dionne" class="util-btn" type="button" title="Dionne · 5 Mesh & Offline Guide">Dionne · 5</button>
-        </div>
-        <div class="size-group" role="group" aria-label="Accessibility Controls">
-          <button class="util-btn size-btn" data-size="sm" type="button">A-</button>
-          <button class="util-btn size-btn is-active" data-size="md" type="button">A</button>
-          <button class="util-btn size-btn" data-size="lg" type="button">A+</button>
-          <button id="btn-hc" class="util-btn" type="button">HC+</button>
-          <button id="btn-motion" class="util-btn" type="button">Motion</button>
-        </div>
-      </div>
-
-      <header class="masthead">
-        <h1 class="site-title">THE LISTENING POST</h1>
-        <div class="horizon-wrap">
-          <svg class="horizon-svg" viewBox="0 0 480 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Blue Ridge horizon with lattice mast, Morse beacon, and ridge cat">
-            <defs><linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--sky-top)" /><stop offset="70%" stop-color="var(--sky-bot)" /><stop offset="100%" stop-color="var(--ridge-1)" /></linearGradient></defs>
-            <rect width="480" height="90" fill="url(#skyGrad)" />
-            <path d="M0,90 L0,50 Q52,32 84,22 Q98,17 112,24 Q172,42 245,46 Q326,32 406,44 Q448,39 480,45 L480,90 Z" fill="var(--ridge-1)" />
-            <g stroke="var(--ridge-3)" fill="none" stroke-linecap="round" opacity="0.92"><path d="M94.6,24 L95.7,11 L96.3,11 L97.4,24" stroke-width="0.9" /><line x1="96" y1="11" x2="96" y2="6.5" stroke-width="0.8" /></g>
-            <circle id="morse-beacon" cx="96" cy="18.2" r="1.8" fill="var(--beacon)" opacity="0.22" />
-            <path d="M0,90 L0,62 Q66,49 138,59 T282,56 T416,62 Q450,58 480,61 L480,90 Z" fill="var(--ridge-2)" />
-            <path d="M0,90 L0,73 Q120,65 240,73 Q362,80 480,70 L480,90 Z" fill="var(--ridge-3)" />
-            <g id="ridge-cat" transform="translate(64, 62)"><path d="M0,7.5 L1,2.4 L2.9,4.9 L4.9,4.9 L6.8,2.4 L7.8,7.5 Q3.9,8.7 0,7.5 Z" fill="var(--accent)" /></g>
-            <text id="horizon-town-text" x="462" y="79" text-anchor="end" fill="var(--ink)" font-family="system-ui, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1.8" opacity="0.92">ASHEVILLE</text>
-          </svg>
-        </div>
-
-        <div class="meta-strip">
-          <span><span id="transport-badge" class="badge">LOCAL</span> <span id="mesh-status">No radio paired</span></span>
-          <span id="net-clock">Simplex :00–:05 net</span>
-        </div>
-
-        <details class="playlist-panel">
-          <summary>Listening Room · @lionheartube (External)</summary>
-          <div class="playlist-body">
-            <span>External link only · hidden in GRID-DOWN mode.</span>
-            <a data-requires-internet="true" href="https://www.youtube.com/playlist?list=PLOEhb1D6bmqU" target="_blank" rel="noopener noreferrer">Open Playlist (PLOEhb1D6bmqU)</a>
-          </div>
-        </details>
-      </header>
-
-      <svg class="divider" viewBox="0 0 480 14" aria-hidden="true">
-        <path d="M0,11 H140 L152,5 H188 L198,2 H282 L292,5 H328 L340,11 H480" fill="none" stroke="currentColor" stroke-width="1.2" />
-        <rect x="237" y="5" width="6" height="6" transform="rotate(45 240 8)" fill="var(--accent)" />
-      </svg>
-
-      <nav id="floorplan-nav" class="floorplan-nav" role="tablist" aria-label="Rooms of the House">
-        <button class="room-tab is-active" data-room="foyer" style="--room-color:#C47A2C;--room-tint:rgba(196,122,44,.14)" role="tab" aria-selected="true"><span class="room-medallion" aria-hidden="true"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M4,18 V9 A6,6 0 0,1 16,9 V18" /></svg></span><span class="room-label">The Foyer</span><span class="room-tag">LOCAL</span></button>
-        <button class="room-tab" data-room="classifieds" style="--room-color:#9E5B34;--room-tint:rgba(158,91,52,.14)" role="tab" aria-selected="false"><span class="room-medallion" aria-hidden="true"><svg class="room-glyph" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" /></svg></span><span class="room-label">Classifieds</span><span class="room-tag">SWAP</span></button>
-        <button class="room-tab" data-room="writers" style="--room-color:#2E5A7B;--room-tint:rgba(46,90,123,.15)" role="tab" aria-selected="false"><span class="room-medallion" aria-hidden="true"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M10,2 L15,17 H5 Z" /></svg></span><span class="room-label">Writers' Desk</span><span class="room-tag">READY</span></button>
-        <button class="room-tab" data-room="postcards" style="--room-color:#B85236;--room-tint:rgba(184,82,54,.14)" role="tab" aria-selected="false"><span class="room-medallion" aria-hidden="true"><svg class="room-glyph" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" /></svg></span><span class="room-label">Postcard Rack</span><span class="room-tag">1-BIT</span></button>
-        <button class="room-tab" data-room="garden" style="--room-color:#4A7358;--room-tint:rgba(74,115,88,.15)" role="tab" aria-selected="false"><span class="room-medallion" aria-hidden="true"><svg class="room-glyph" viewBox="0 0 20 20"><rect x="7.5" y="9" width="5" height="8" /></svg></span><span class="room-label">Garden</span><span class="room-tag">LOCAL</span></button>
-        <button class="room-tab" data-room="pets" style="--room-color:#7A6248;--room-tint:rgba(122,98,72,.15)" role="tab" aria-selected="false"><span class="room-medallion" aria-hidden="true"><svg class="room-glyph" viewBox="0 0 20 20"><circle cx="10" cy="12" r="4" /><circle cx="6" cy="7" r="1.5" /><circle cx="14" cy="7" r="1.5" /></svg></span><span class="room-label">Pets Corner</span><span class="room-tag">TAG</span></button>
-        <button class="room-tab" data-room="garage" style="--room-color:#2F6F6D;--room-tint:rgba(47,111,109,.15)" role="tab" aria-selected="false"><span class="room-medallion" aria-hidden="true"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M10,3 L4,16 H16 Z" /></svg></span><span class="room-label">Radio Bench</span><span class="room-tag">MESH</span></button>
-        <button class="room-tab" data-room="parlor" style="--room-color:#8F7430;--room-tint:rgba(143,116,48,.15)" role="tab" aria-selected="false"><span class="room-medallion" aria-hidden="true"><svg class="room-glyph" viewBox="0 0 20 20"><path d="M3,17 V6 H17 V17" /></svg></span><span class="room-label">The Parlor</span><span class="room-tag">2/DAY</span></button>
-      </nav>
-
-      <div id="room-stage">
-        <div class="active-room-banner">
-          <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-            <strong id="banner-title" class="serif">The Foyer</strong>
-            <span id="banner-status" class="badge">LOCAL</span>
-            <span id="egg-pill" class="badge badge-mesh" style="display:none;">Ridge cat on watch</span>
-          </div>
-          <button id="btn-back-rooms" class="chip" type="button">Rooms</button>
-        </div>
-        <div id="global-post-status" class="quiet-mono" style="text-align:center;color:var(--accent-2);min-height:1.1rem;" aria-live="polite"></div>
-
-        <section id="room-foyer" class="room-panel active" role="tabpanel">
-          <p class="room-lead">Quiet local check-ins — no algorithms, no likes.</p>
-          <p class="local-only-bar">Device-local until paired to Meshtastic / MeshCore</p>
-          <div class="chip-row">
-            <button class="chip foyer-beacon" data-msg="All Good — Power and water steady on our block." type="button">All Good</button>
-            <button class="chip foyer-beacon" data-msg="Coffee On — Porch light lit, kettle warm." type="button">Coffee On</button>
-            <button class="chip foyer-beacon" data-msg="Trail Clear — Local route open and passable." type="button">Trail Clear</button>
-            <button class="chip foyer-beacon" data-msg="Need a Hand — Quick neighbor assist." type="button">Need a Hand</button>
-          </div>
-          <form id="foyer-form" class="inline-form">
-            <label for="foyer-input" class="quiet-mono" style="align-self:center;">Check-in</label>
-            <input id="foyer-input" class="field" type="text" maxlength="140" placeholder="Short note (&le;140 chars for LoRa)..." required />
-            <button class="btn btn-primary" type="submit">Post</button>
-          </form>
-          <div id="foyer-feed"></div>
-        </section>
-
-        <section id="room-classifieds" class="room-panel" role="tabpanel">
-          <p class="room-lead">Neighbor swaps &amp; RadioShack bench parts — known-neighbor pickup.</p>
-          <form id="classifieds-form">
-            <label for="cls-cat" class="quiet-mono">Category</label>
-            <select id="cls-cat" class="field" aria-label="Category">
-              <option>Neighbor Swap</option><option>Bench Parts</option><option>Free Porch</option><option>Lost &amp; Found</option>
-            </select>
-            <label for="cls-title" class="quiet-mono">Item</label>
-            <input id="cls-title" class="field" type="text" maxlength="80" placeholder="Item (e.g., SMA jumper, garden starts)..." required />
-            <div class="inline-form"><label for="cls-note" class="quiet-mono" style="align-self:center;">Pickup</label><input id="cls-note" class="field" type="text" maxlength="140" placeholder="Area / pickup note..." required /><button class="btn btn-primary" type="submit">Post</button></div>
-          </form>
-          <div id="classifieds-feed"></div>
-        </section>
-
-        <section id="room-writers" class="room-panel" role="tabpanel">
-          <p class="room-lead">Writers' Desk — <span id="writers-counter" class="quiet-mono">0 words</span></p>
-          <form id="writers-form">
-            <label for="writers-title" class="quiet-mono">Title</label>
-            <input id="writers-title" class="field serif" type="text" placeholder="Title..." required />
-            <label for="writers-body" class="quiet-mono">Draft</label>
-            <textarea id="writers-body" class="textarea serif" rows="5" placeholder="Draft a zine note, essay, or field slip..." required></textarea>
-            <button class="btn btn-primary" type="submit" style="width:100%;">Save Draft</button>
-          </form>
-          <div id="writers-feed"></div>
-        </section>
-
-        <section id="room-postcards" class="room-panel" role="tabpanel">
-          <p class="room-lead">128&times;96 Atkinson 1-bit postcard studio (~600B target).</p>
-          <div class="chip-row">
-            <label class="chip" for="postcard-file">Upload Photo</label>
-            <input id="postcard-file" type="file" accept="image/*" style="display:none;" />
-            <button id="btn-sample-ridge" class="chip" type="button">Sample Ridge</button>
-          </div>
-          <div class="canvas-stage"><canvas id="postcard-canvas" width="128" height="96"></canvas></div>
-          <form id="postcard-form" class="inline-form"><label for="postcard-note" class="quiet-mono" style="align-self:center;">Caption</label><input id="postcard-note" class="field" type="text" maxlength="140" placeholder="Trailhead or porch caption..." required /><button class="btn btn-primary" type="submit">Pin</button></form>
-          <div id="postcard-feed"></div>
-        </section>
-
-        <section id="room-garden" class="room-panel" role="tabpanel">
-          <p class="room-lead">Ember bowl (dissolves in 5s, never saved) &amp; memorial stones.</p>
-          <form id="ember-form" class="inline-form"><label for="ember-input" class="quiet-mono" style="align-self:center;">Note</label><input id="ember-input" class="field" type="text" placeholder="Unsent note..." /><button class="btn" type="submit">Release</button></form>
-          <div id="ember-bowl" class="ember-bowl">The garden is quiet.</div>
-          <form id="stone-form" class="inline-form"><label for="stone-name" class="quiet-mono" style="align-self:center;">Name</label><input id="stone-name" class="field" type="text" placeholder="Name" required /><label for="stone-note" class="quiet-mono" style="align-self:center;">Tribute</label><input id="stone-note" class="field" type="text" placeholder="Tribute" required /><button class="btn btn-primary" type="submit">Carve</button></form>
-          <div id="stone-feed"></div>
-        </section>
-
-        <section id="room-pets" class="room-panel" role="tabpanel">
-          <p class="room-lead">Pets Corner — dog/cat tags &amp; LoRa collar notes.</p>
-          <form id="pets-form" class="inline-form"><label for="pets-input" class="quiet-mono" style="align-self:center;">Pet note</label><input id="pets-input" class="field" type="text" maxlength="140" placeholder="Pet walk, sitter swap, or collar tag..." required /><button class="btn btn-primary" type="submit">Post</button></form>
-          <div id="pets-feed"></div>
-        </section>
-
-        <section id="room-garage" class="room-panel" role="tabpanel">
-          <p id="garage-subtitle" class="room-lead">Neighborhood RadioShack Bench · Bent Creek / Pisgah</p>
-          <div class="mesh-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;">
-              <span class="quiet-mono" id="pkt-meter">Packet: 0 / 200B</span>
-              <div style="display:flex;gap:0.35rem;">
-                <button id="btn-ble-sim" class="chip" type="button">Pair BLE Node (Sim)</button>
-                <button id="btn-clear-ble" class="chip" type="button">Unpair</button>
-              </div>
-            </div>
-            <div class="relay-grid" id="relay-grid"></div>
-          </div>
-          <form id="garage-form" class="inline-form"><label for="garage-input" class="quiet-mono" style="align-self:center;">Bench note</label><input id="garage-input" class="field" type="text" maxlength="140" placeholder="15-word check-in or antenna note..." required /><button class="btn btn-primary" type="submit">Stage</button></form>
-          <div id="garage-feed"></div>
-        </section>
-
-        <section id="room-parlor" class="room-panel" role="tabpanel">
-          <p id="parlor-budget" class="room-lead">0 of 2 daily posts used · Zero likes</p>
-          <form id="parlor-form">
-            <label for="parlor-stance" class="quiet-mono">Stance</label>
-            <select id="parlor-stance" class="field" aria-label="Stance"><option>[QUESTION]</option><option>[LOCAL DATA]</option><option>[PROPOSAL]</option><option>[EXPERIENCE]</option></select>
-            <label for="parlor-input" class="quiet-mono">Civic note</label>
-            <textarea id="parlor-input" class="textarea" rows="3" maxlength="400" placeholder="Calm civic note (max 400 chars)..." required></textarea>
-            <button class="btn btn-primary" type="submit">Post</button>
-          </form>
-          <div id="parlor-feed"></div>
-        </section>
-      </div>
-
-      <details id="dionne-drawer" class="editorial-drawer" style="margin-top:0.85rem;">
-        <summary>Dionne · 5 &amp; Field Kit (Mesh, Radiograms &amp; Growth)</summary>
-        <div class="drawer-content">
-          <p><strong>1. Local-first boundary:</strong> Browser storage never transmits on its own. Pair a Heltec V3 / RAK / ESP32 node for <code>MESH-OK</code> frames.</p>
-          <p><strong>2. Mesh presets:</strong> Meshtastic v2.8 US screens may start on <em>Long Turbo</em>; verify your group matches <em>Long Fast</em> (906.875 MHz) before an outage.</p>
-          <p><strong>3. 25-word radiograms:</strong> Recipient, town, phone, brief welfare note—no sales, swaps, or private data on ham bands (FCC Part 97).</p>
-          <p><strong>4. Cartridges:</strong> Keep <code>CNAME</code> (<code>ko4wsg.com</code>, 11B) untouched; swap town packs and export JSON logs locally.</p>
-          <p><strong>5. Safety:</strong> Call/text 911 when available; confirm tones and offsets before transmitting.</p>
+          <button type="button" id="hc-toggle">High Contrast</button>
+          <button type="button" id="still-toggle">Still Mode</button>
         </div>
       </details>
-
-      <details class="editorial-drawer">
-        <summary>JSON Log Export &amp; Merge</summary>
-        <div class="drawer-content">
-          <div class="chip-row" style="justify-content:flex-start;margin-bottom:0;">
-            <button id="btn-export-json" class="btn btn-primary" type="button">Export JSON</button>
-            <button id="btn-import-json" class="btn" type="button">Merge JSON</button>
-            <label for="file-import-json" class="quiet-mono" style="display:none;">Import JSON log</label>
-            <input id="file-import-json" type="file" accept=".json,application/json" style="display:none;" />
-          </div>
+      <details class="drawer">
+        <summary>Field Guide</summary>
+        <p id="fg-subtitle" class="helper-line"></p>
+        <div class="mode-group" style="margin: 0.4rem 0 0.6rem;">
+          <button type="button" id="fg-tab-neighbors">For Neighbors</button>
+          <button type="button" id="fg-tab-operators">For Radio &amp; Mesh Operators</button>
         </div>
+        <ul id="fg-list" style="margin: 0; padding-left: 1.2rem;"></ul>
       </details>
+    </div>
+  </header>
 
-      <section class="keepsake-card" aria-label="Keepsake Postcard PC-001">
+  <main class="wrap">
+    <section class="homescreen-banner" aria-label="Offline tip">
+      <span><strong>Tip for Phones:</strong> Tap <em>Add to Home Screen</em> so your notes stay saved offline (back up first if switching from Safari, as Home Screen apps use separate storage).</span>
+    </section>
+
+    <section class="masthead">
+      <h1 id="site-title">THE LISTENING POST</h1>
+      <p id="site-mission" class="mission"></p>
+      <p id="site-wip" class="wip-note"></p>
+      <div class="status-row">
+        <button type="button" id="status-pill" class="pill-btn"></button>
+        <span data-external="true">
+          <a id="music-link" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </span>
+      </div>
+      <p id="status-explainer" class="helper-line" hidden></p>
+      <p id="music-note" class="helper-line" data-external="true"></p>
+    </section>
+
+    <nav id="room-grid" class="room-grid" aria-label="Rooms"></nav>
+    <section id="room-stage" class="room-stage" aria-live="polite"></section>
+
+    <section class="panel-section" aria-label="Keepsake Postcard">
+      <div class="postcard-frame">
         <div>
-          <div class="quiet-mono" style="color:var(--accent);font-weight:700;">POST CARD · PC-001 · JMF06</div>
-          <div class="quiet-mono">Postmark: <span id="keepsake-postmark-code">AVL</span> · Locked</div>
+          <p id="ks-quote" style="font-family: Georgia, serif; font-style: italic; margin: 0;"></p>
         </div>
-        <div class="keepsake-right">
-          <blockquote class="keepsake-quote">“My bet (or rather, my hope) for 2027 is a counterculture movement: more people realizing there’s more to life than working, staring at your phone, and buying things. Let’s get outside and touch seagrass!”</blockquote>
-          <div class="quiet-mono">— Shireen Rahimi · Submitted by Jennifer Fulford</div>
+        <div class="postcard-right">
+          <div id="ks-postmark" class="postmark-mono"></div>
+          <div id="ks-stamp" class="rubber-stamp" style="margin-top: 0.5rem;"></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section style="margin-top:1rem;">
-        <h2 class="serif" style="text-align:center;font-size:1.12rem;">6-Spoke WNC Compass</h2>
-        <p id="compass-subtitle" class="quiet-mono" style="text-align:center;">On the porch · AVL · Asheville</p>
-        <div id="compass-grid" class="compass-grid"></div>
-      </section>
+    <section class="panel-section" aria-label="6-Spoke WNC Compass">
+      <strong>6-Spoke WNC Compass</strong>
+      <p class="helper-line" style="margin: 0.25rem 0 0;">Choose your town to set your local porch view.</p>
+      <div id="compass-grid" class="compass-grid"></div>
+      <div class="field-row" style="margin-top: 1rem;">
+        <label for="handle-input">Your Name or Callsign</label>
+        <input type="text" id="handle-input" placeholder="e.g., Neighbor, Porchlight, or KO4WSG" autocomplete="off">
+      </div>
+    </section>
 
-      <footer class="quiet-footer" style="margin-top:1rem;">
-        <label for="user-handle" class="quiet-mono">Handle</label>
-        <input id="user-handle" class="handle-field" type="text" maxlength="14" value="KO4WSG #0001" />
-        <p class="quiet-mono" style="margin-top:0.35rem;">ZERO TRACKERS · SAVED ONLY ON THIS DEVICE</p>
-      </footer>
-    </main>
-  </div>
+    <section class="panel-section" aria-label="Save or Share Your Notebook">
+      <strong>Save or Share Your Notebook</strong>
+      <p class="helper-line">Everything stays privately on your device. Save a backup copy or merge a neighbor's file without erasing yours.</p>
+      <div class="mode-group">
+        <button type="button" id="export-btn">Save Backup File</button>
+        <button type="button" id="merge-btn">Combine a Neighbor's File</button>
+        <input type="file" id="merge-input" accept=".json,application/json" hidden aria-label="Select neighbor notebook file">
+      </div>
+      <p id="merge-status" class="helper-line" aria-live="polite"></p>
+    </section>
+  </main>
 
+  <dialog id="station-modal" class="station-modal">
+    <h2 id="modal-title" style="margin-top: 0;"></h2>
+    <p id="modal-details" class="postmark-mono"></p>
+    <p id="modal-note"></p>
+    <button type="button" id="close-modal">Close</button>
+  </dialog>
+
+  <script id="pack-data" type="application/json">{
+  "site": {
+    "title": "THE LISTENING POST",
+    "mission": "The Listening Post modulates curiosity into craft and craft into connection—weaving independent towns into an architecture of resilience.",
+    "transportLine": "LOCAL-FIRST · ZERO ADS · ZERO TRACKERS · NO EXTERNAL REQUESTS",
+    "statusPill": "On This Device · No radio paired",
+    "statusExplainer": "You don't need a radio to browse or keep notes here. If you do carry a ham radio, local folks listen on direct simplex for the first five minutes of every hour.",
+    "musicLabel": "Porch Music · Listen on YouTube ↗",
+    "musicNote": "(Opens externally · tucked away in Grid-Down mode)",
+    "musicUrl": "https://www.youtube.com/playlist?list=PLOEhb1D6bmqU",
+    "wipNote": "Work in progress — built slowly in Western NC. Looking for neighbors, writers, designers, and radio/mesh folks who want to test, critique, or lend a hand.",
+    "helpCall": "How to help: try a room, break an edge case gently, share a local note format, or bring WNC mesh/radio notes—no accounts or cloud required."
+  },
+  "authorModal": {
+    "title": "About the Author & Station",
+    "callsign": "KO4WSG",
+    "grid": "EM85",
+    "dmr": "3230515",
+    "location": "Asheville, NC",
+    "note": "Built as a quiet, local-first porch for Western North Carolina—zero accounts, zero cloud, zero tracking."
+  },
+  "modes": {
+    "standard": {
+      "label": "STANDARD",
+      "whisper": "Full porch view—color, music, and local rooms."
+    },
+    "quiet": {
+      "label": "QUIET",
+      "whisper": "Stripped-back ink for calm reading and slow connections."
+    },
+    "grid-down": {
+      "label": "GRID-DOWN",
+      "whisper": "High-contrast emergency mode—external links hidden, battery-light."
+    }
+  },
+  "themes": [
+    {
+      "id": "datsun-81",
+      "code": "01",
+      "name": "Datsun 200SX '81",
+      "caption": "Amber dashboard glow from an early-'80s cockpit."
+    },
+    {
+      "id": "greene",
+      "code": "02",
+      "name": "Greene & Greene",
+      "caption": "Cedar dusk, pegged joinery, and verdigris trim."
+    },
+    {
+      "id": "taliesin",
+      "code": "03",
+      "name": "Taliesin Clay",
+      "caption": "Warm terracotta, ochre, and prairie stone."
+    },
+    {
+      "id": "ronchamp",
+      "code": "04",
+      "name": "Ronchamp Plaster",
+      "caption": "Sun-bleached lime plaster with cobalt and ochre."
+    },
+    {
+      "id": "eileen-gray",
+      "code": "05",
+      "name": "Harbor Navy",
+      "caption": "Deep evening navy with cerulean and lacquered edges."
+    },
+    {
+      "id": "aalto",
+      "code": "06",
+      "name": "Birch Vellum",
+      "caption": "Warm birch paper, peat ink, and quiet fjord teal."
+    },
+    {
+      "id": "black-mtn-48",
+      "code": "07",
+      "name": "Black Mtn '48",
+      "caption": "Ink and linen inspired by Black Mountain College."
+    },
+    {
+      "id": "scarpa",
+      "code": "08",
+      "name": "Venetian Basalt",
+      "caption": "Dark stone, inlaid brass, and lagoon glass."
+    },
+    {
+      "id": "blue-ridge-fog",
+      "code": "09",
+      "name": "Blue Ridge Fog",
+      "caption": "Morning ridge mist, charcoal, and wet cedar."
+    },
+    {
+      "id": "arcosanti",
+      "code": "10",
+      "name": "Adobe Mesa",
+      "caption": "Kiln-fired adobe, copper, and desert turquoise."
+    },
+    {
+      "id": "phosphor-p31",
+      "code": "11",
+      "name": "Phosphor P31",
+      "caption": "Classic green-screen terminal for dark nights."
+    }
+  ],
+  "rooms": [
+    {
+      "id": "foyer",
+      "name": "The Foyer",
+      "badge": "LOCAL",
+      "epigraph": "Couplet — Porch lamp lit before the frost; / Every neighbor’s step is counted, none is lost."
+    },
+    {
+      "id": "classifieds",
+      "name": "Classifieds",
+      "badge": "SWAP",
+      "epigraph": "Quatrain — Hammer, seed, or spare coax line, / Set on the rail in honest trade; / What one hand spares, another keeps, / And nothing good goes unarrayed."
+    },
+    {
+      "id": "writers",
+      "name": "Writers' Desk",
+      "badge": "NOTES",
+      "epigraph": "Free verse — Ink on rag paper. / Ridge fog in the eaves. / Write what a phone battery cannot hold."
+    },
+    {
+      "id": "postcards",
+      "name": "Postcard Rack",
+      "badge": "INK",
+      "epigraph": "Haiku — Ridge line in black ink, / One stamp for the valley floor, / Slow mail still arrives."
+    },
+    {
+      "id": "garden",
+      "name": "Garden",
+      "badge": "LOCAL",
+      "epigraph": "Triplet — Root under oak leaf, / Rain in the gauge by dawn, / Frost waits for no clock."
+    },
+    {
+      "id": "pets",
+      "name": "Pets Corner",
+      "badge": "PAWS",
+      "epigraph": "Couplet — Collar tag or quiet paw, / Name the street and what you saw."
+    },
+    {
+      "id": "radio",
+      "name": "Radio Bench",
+      "badge": "MESH",
+      "epigraph": "Stanza — Ninety-six-eight-seven-five, / Simplex at the top of hour; / Short words travel furthest / When the towers lose their power."
+    },
+    {
+      "id": "parlor",
+      "name": "The Parlor",
+      "badge": "2/DAY",
+      "epigraph": "Pastoral — Two chairs by the hearth, / Tea steepening without haste; / Leave only what you’d carry / Through a long, unhurried waste."
+    }
+  ],
+  "keepsake": {
+    "stamp": "PC-001 · JMF06",
+    "postmark": "Postmark: AVL",
+    "status": "Keepsake",
+    "quote": "A town stays whole when its neighbors keep a lamp lit and a channel open."
+  },
+  "compass": [
+    {
+      "town": "Asheville",
+      "code": "AVL",
+      "dir": "HUB"
+    },
+    {
+      "town": "Marshall",
+      "code": "HSP",
+      "dir": "NW"
+    },
+    {
+      "town": "Waynesville",
+      "code": "WAY",
+      "dir": "W"
+    },
+    {
+      "town": "Black Mountain",
+      "code": "BMT",
+      "dir": "E"
+    },
+    {
+      "town": "Hendersonville",
+      "code": "HVL",
+      "dir": "S"
+    },
+    {
+      "town": "Brevard",
+      "code": "BRV",
+      "dir": "SW"
+    }
+  ],
+  "frequencies": [
+    {
+      "label": "WCARS Repeater",
+      "freq": "146.910 MHz",
+      "detail": "PL 91.5 Hz (-0.6 MHz)"
+    },
+    {
+      "label": "National Simplex",
+      "freq": "146.520 MHz",
+      "detail": "Direct · :00–:05 hourly"
+    },
+    {
+      "label": "NC Mesh (Meshtastic)",
+      "freq": "906.875 MHz",
+      "detail": "LongFast · US Slot 20 (does not hear MeshCore)"
+    },
+    {
+      "label": "MeshAVL (MeshCore)",
+      "freq": "910.525 MHz",
+      "detail": "WNC MeshCore preset (does not hear Meshtastic)"
+    },
+    {
+      "label": "NOAA Weather",
+      "freq": "162.400 MHz",
+      "detail": "WXL72 · Mt. Pisgah"
+    }
+  ],
+  "fieldGuide": {
+    "title": "Field Guide",
+    "subtitle": "Dionne · 5 — Five ground rules for keeping this commons honest, local, and ready.",
+    "neighbors": [
+      "Add to Home Screen first: Safari can clear browser storage after 7 days of inactivity. Adding to Home Screen protects your notes—back up first, as Home Screen apps use separate storage.",
+      "Saved privately on your device: No accounts, no cloud, and no tracking. Your notes stay here unless you export them.",
+      "Emergency safety: This site does not replace 911. If cell or landline service works, always call 911 first.",
+      "Grid-Down mode: Flip to GRID-DOWN during a storm to dim the screen to pure black, save battery, and hide external links.",
+      "Save or Share Your Notebook: Use Save Backup File to download a copy of your notes, or Combine a Neighbor’s File to merge theirs safely."
+    ],
+    "operators": [
+      "Local WNC mesh networks: NC Mesh runs Meshtastic on 906.875 MHz; MeshAVL runs MeshCore on 910.525 MHz. The two protocols cannot hear each other.",
+      "LoRa byte budget: Standard check-ins cap at 140 UTF-8 bytes (not characters—emoji use multiple bytes) to fit cleanly inside LoRa text frames.",
+      "ARRL radiograms: The Radio Bench composer follows the 25-word ARRL traffic practice—local draft only, never auto-transmits.",
+      "Simplex window: Monitor 146.520 MHz FM simplex from :00 to :05 at the top of the hour during outages.",
+      "Radio pairing status: Direct USB/Bluetooth pairing is held back until notes, safe import, and offline caching are verified (note: iOS Safari does not support Web Serial or Web Bluetooth)."
+    ]
+  },
+  "schema": 1,
+  "packId": "ko4wsg-asheville",
+  "compat": {
+    "minCore": "lp-v1",
+    "maxNoteBytes": 140,
+    "radiogramWords": 25
+  },
+  "radioNotes": {
+    "ncMesh": "Meshtastic 906.875 MHz (NC Mesh)",
+    "meshAvl": "MeshCore 910.525 MHz (MeshAVL)",
+    "simplex": "146.520 MHz FM (:00-:05)",
+    "radiogramWords": 25,
+    "utf8ByteRule": "UTF-8 bytes (not characters) for LoRa frames",
+    "pairingNote": "Direct USB/Bluetooth pairing held back; iOS Safari lacks Web Serial/Web Bluetooth",
+    "safariStorageNote": "Safari may evict site data after 7 days without Home Screen install"
+  }
+}
+</script>
   <script>
-    (function () {
-      const $ = (id) => document.getElementById(id);
-      const ROOM_META = {
-        foyer: { title: "The Foyer", status: "LOCAL" }, classifieds: { title: "Classifieds", status: "SWAP" },
-        writers: { title: "Writers' Desk", status: "READY" }, postcards: { title: "Postcard Rack", status: "1-BIT" },
-        garden: { title: "Garden & Memorial", status: "LOCAL" }, pets: { title: "Pets Corner", status: "TAG" },
-        garage: { title: "Radio Bench", status: "MESH" }, parlor: { title: "The Parlor", status: "2/DAY" }
-      };
-      const TOWNS = {
-        AVL: { code: "AVL", zip: "28801", name: "Asheville", grid: "EM85ro", same: "037021", repeater: "WCARS 146.910 MHz (-600, PL 91.5 Hz)", noaa: "WXL56 162.400 MHz", garage: "RadioShack Bench · Bent Creek / Pisgah" },
-        BLK: { code: "BLK", zip: "28711", name: "Black Mountain", grid: "EM85uo", same: "037021", repeater: "Confirm local Buncombe repeater", noaa: "WXL56 162.400 MHz", garage: "Montreat / Ridge" },
-        WVR: { code: "WVR", zip: "28787", name: "Weaverville", grid: "EM85rq", same: "037021", repeater: "Confirm local northern repeater", noaa: "WXL56 162.400 MHz", garage: "Lake Louise / Reems Creek" },
-        HSP: { code: "HSP", zip: "28753", name: "Marshall", grid: "EM85pt", same: "037115", repeater: "Confirm local Madison repeater", noaa: "WXL56 162.400 MHz", garage: "French Broad Corridor" },
-        WAY: { code: "WAY", zip: "28786", name: "Waynesville", grid: "EM85ln", same: "037087", repeater: "Confirm local Haywood repeater", noaa: "WXL56 162.400 MHz", garage: "Balsam / Cold Mountain" },
-        BRV: { code: "BRV", zip: "28712", name: "Brevard", grid: "EM85jf", same: "037175", repeater: "Confirm local Transylvania repeater", noaa: "WXL56 162.400 MHz", garage: "Pisgah / DuPont" },
-        HVL: { code: "HVL", zip: "28739", name: "Hendersonville", grid: "EM85sh", same: "037089", repeater: "Confirm local Henderson repeater", noaa: "WXL56 162.400 MHz", garage: "DuPont / Orchards" }
-      };
-      const TIERS = ["1. Self", "2. Family", "3. Block", "4. Town", "5. Basin", "6. Region", "7. Nation", "8. Global", "9. Orbit"];
-      const KEY = "ko4wsg_mesh_commons_v1";
-      let state = { handle: "KO4WSG #0001", blePaired: false, tierIdx: 2, foyer: [], classifieds: [], writers: [], postcards: [], stones: [{ name: "The Old Sycamore on Riverside", note: "1918–2024", candles: 3 }], pets: [], garage: [], parlor: [], parlorDates: [], welfareLog: [] };
-      let activeTown = "AVL", activeRoom = "foyer", theme = 1, lastImg = null;
-      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-      const nowStr = () => new Date().toISOString().slice(0, 16).replace("T", " ");
-      const todayKey = () => new Date().toISOString().slice(0, 10);
-      const flash = (msg) => { $("global-post-status").textContent = msg; setTimeout(() => { $("global-post-status").textContent = ""; }, 2400); };
-      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-      try { const r = JSON.parse(localStorage.getItem(KEY) || "null"); if (r) state = Object.assign(state, r); } catch (e) {}
+/* === SAFE STORAGE, DOM HELPERS & JSON BACKUP/MERGE (ZERO innerHTML) === */
+const LP_KEY = 'lp_notebook_v1';
+const LP_PREFS_KEY = 'lp_prefs_v1';
+const UTF8 = new TextEncoder();
 
-      function syncTransport() {
-        const badge = $("transport-badge");
-        badge.textContent = state.blePaired ? "MESH-OK" : "LOCAL";
-        badge.classList.toggle("badge-mesh", Boolean(state.blePaired));
-        $("mesh-status").textContent = state.blePaired ? "BLE node paired (simulated)" : "No radio paired";
+function utf8Bytes(str) {
+  return UTF8.encode(str || '').length;
+}
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined) continue;
+      if (k === 'className') node.className = v;
+      else if (k === 'text') node.textContent = v;
+      else if (k.startsWith('on') && typeof v === 'function') {
+        node.addEventListener(k.slice(2).toLowerCase(), v);
+      } else {
+        node.setAttribute(k, String(v));
       }
+    }
+  }
+  for (const child of children) {
+    if (child === null || child === undefined) continue;
+    node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+  }
+  return node;
+}
 
-      function setPower(mode) {
-        $("pwr-standard").classList.toggle("is-active", mode === "standard");
-        $("pwr-quiet").classList.toggle("is-active", mode === "quiet");
-        document.body.classList.toggle("mode-quiet", mode === "quiet");
-        document.body.classList.toggle("mode-griddown", mode === "griddown");
-        if (mode === "standard") { startMorse(); } else { stopMorse(); }
-        if (mode === "griddown") { renderFreqs(activeTown); updatePreview(); renderWelfare(); }
+function clearNode(node) {
+  while (node.firstChild) node.removeChild(node.firstChild);
+}
+
+function safeGet(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function safeSet(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const DEFAULT_NOTEBOOK = {
+  schema: 1,
+  entries: []
+};
+
+const DEFAULT_PREFS = {
+  theme: 'datsun-81',
+  mode: 'standard',
+  font: 'md',
+  contrast: 'normal',
+  motion: 'normal',
+  town: 'Asheville',
+  handle: '',
+  room: 'foyer'
+};
+
+let NOTEBOOK = safeGet(LP_KEY, DEFAULT_NOTEBOOK);
+if (!NOTEBOOK || !Array.isArray(NOTEBOOK.entries)) NOTEBOOK = DEFAULT_NOTEBOOK;
+
+let PREFS = Object.assign({}, DEFAULT_PREFS, safeGet(LP_PREFS_KEY, {}));
+
+function saveNotebook() {
+  safeSet(LP_KEY, NOTEBOOK);
+}
+
+function savePrefs() {
+  safeSet(LP_PREFS_KEY, PREFS);
+}
+
+function addEntry(room, text, extra) {
+  const clean = String(text || '').trim();
+  if (!clean) return null;
+  const item = Object.assign({
+    id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+    room: String(room),
+    town: PREFS.town || 'Asheville',
+    author: (PREFS.handle || '').trim() || 'Neighbor',
+    text: clean,
+    ts: new Date().toISOString()
+  }, extra || {});
+  NOTEBOOK.entries.unshift(item);
+  saveNotebook();
+  return item;
+}
+
+function exportNotebookFile() {
+  const blob = new Blob([JSON.stringify(NOTEBOOK, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = el('a', { href: url, download: 'listening-post-notebook.json' });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function mergeNotebookFile(file, onDone) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || '{}'));
+      if (!parsed || !Array.isArray(parsed.entries)) {
+        onDone('File did not match notebook format.');
+        return;
       }
-      $("pwr-standard").onclick = () => setPower("standard");
-      $("pwr-quiet").onclick = () => setPower("quiet");
-      $("pwr-griddown").onclick = () => setPower("griddown");
-      $("gd-restore").onclick = () => setPower("standard");
-      $("gd-print").onclick = () => window.print();
-      $("btn-dionne").onclick = () => { const d = $("dionne-drawer"); d.open = true; d.scrollIntoView({ behavior: "smooth" }); };
-      $("btn-hc").onclick = (e) => { document.body.classList.toggle("hc-plus"); e.currentTarget.classList.toggle("is-active"); };
-      $("btn-motion").onclick = (e) => { document.body.classList.toggle("reduced-motion"); e.currentTarget.classList.toggle("is-active"); };
-
-      function renderFreqs(code) {
-        const t = TOWNS[code] || TOWNS.AVL;
-        $("gd-zip-label").textContent = `Showing: ${t.name} (${t.zip} · ${t.grid} · SAME ${t.same})`;
-        $("gd-freq-table").innerHTML = `<tr><td>2m Repeater</td><td>${esc(t.repeater)}</td></tr><tr><td>2m Simplex</td><td>146.520 MHz FM</td></tr><tr><td>LoRa US 915</td><td>906.875 MHz LongFast</td></tr><tr><td>NOAA Weather</td><td>${esc(t.noaa)}</td></tr>`;
+      const seen = new Set(NOTEBOOK.entries.map((e) => e.id));
+      let added = 0;
+      for (const raw of parsed.entries) {
+        if (!raw || typeof raw.text !== 'string' || typeof raw.room !== 'string') continue;
+        const id = typeof raw.id === 'string' ? raw.id : 'm-' + Math.random().toString(36).slice(2, 9);
+        if (seen.has(id)) continue;
+        seen.add(id);
+        NOTEBOOK.entries.push({
+          id,
+          room: raw.room.slice(0, 24),
+          tag: typeof raw.tag === 'string' ? raw.tag.slice(0, 24) : undefined,
+          town: typeof raw.town === 'string' ? raw.town.slice(0, 32) : 'Asheville',
+          author: typeof raw.author === 'string' ? raw.author.slice(0, 32) : 'Neighbor',
+          text: raw.text.slice(0, 600),
+          ts: typeof raw.ts === 'string' ? raw.ts : new Date().toISOString()
+        });
+        added++;
       }
-      function updatePreview() {
-        const t = TOWNS[activeTown] || TOWNS.AVL;
-        const pkt = `WELFARE|${($("gd-name").value.trim() || state.handle)}|${($("gd-grid").value.trim() || t.grid)}|${$("gd-status").value}|${($("gd-note").value.trim() || "-")}`.slice(0, 180);
-        $("gd-preview").textContent = `${pkt} (${pkt.length}/200B)`;
-        return pkt;
+      NOTEBOOK.entries.sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+      saveNotebook();
+      onDone('Merged ' + added + ' new note' + (added === 1 ? '' : 's') + ' safely.');
+    } catch {
+      onDone('Could not read that file — make sure it is a saved notebook .json file.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function pulseMorse(pipEl, isOn) {
+  if (!pipEl) return;
+  const mode = document.documentElement.getAttribute('data-mode');
+  const motion = document.documentElement.getAttribute('data-motion');
+  pipEl.setAttribute('data-state', isOn ? 'on' : 'off');
+  if (mode === 'quiet' || mode === 'grid-down' || motion === 'still') return;
+  pipEl.classList.remove('pulse-on', 'pulse-off');
+  void pipEl.offsetWidth;
+  pipEl.classList.add(isOn ? 'pulse-on' : 'pulse-off');
+}
+
+
+/* === MAIN APP NAVIGATION, ROOM RENDERER & CONTROLS (ZERO innerHTML) === */
+(function () {
+  const PACK = JSON.parse(document.getElementById('pack-data').textContent);
+
+  function applyPrefs() {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', PREFS.theme);
+    root.setAttribute('data-mode', PREFS.mode);
+    root.setAttribute('data-font', PREFS.font);
+    root.setAttribute('data-contrast', PREFS.contrast);
+    root.setAttribute('data-motion', PREFS.motion);
+
+    const idx = Math.max(0, PACK.themes.findIndex((t) => t.id === PREFS.theme));
+    const theme = PACK.themes[idx] || PACK.themes[0];
+    const themeBtn = document.getElementById('theme-btn');
+    if (themeBtn) themeBtn.textContent = theme.code + '/' + String(PACK.themes.length).padStart(2, '0');
+    const caption = document.getElementById('theme-caption');
+    if (caption) caption.textContent = theme.code + ' · ' + theme.name + ' — ' + theme.caption;
+
+    const whisper = document.getElementById('mode-whisper');
+    if (whisper && PACK.modes[PREFS.mode]) whisper.textContent = PACK.modes[PREFS.mode].whisper;
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-mode-val') === PREFS.mode ? 'true' : 'false');
+    });
+  }
+
+  function renderEntries(listEl, roomId) {
+    clearNode(listEl);
+    const items = NOTEBOOK.entries.filter((e) => e.room === roomId);
+    if (!items.length) {
+      listEl.appendChild(el('p', { className: 'helper-line', text: 'No local notes in this room yet.' }));
+      return;
+    }
+    items.forEach((item, i) => {
+      if (roomId === 'parlor' && i > 0) {
+        listEl.appendChild(el('div', { className: 'parlor-divider', text: '◆' }));
       }
-      ["gd-name", "gd-grid", "gd-status", "gd-note"].forEach((id) => $(id).addEventListener("input", updatePreview));
-      $("gd-save-log").onclick = () => { state.welfareLog.unshift({ ts: nowStr(), pkt: updatePreview() }); save(); renderWelfare(); $("gd-msg").textContent = "Saved locally only."; };
-      $("gd-copy").onclick = () => { try { navigator.clipboard?.writeText(updatePreview()); $("gd-msg").textContent = "Copied."; } catch (e) {} };
-      function renderWelfare() { $("gd-log-list").innerHTML = state.welfareLog.map((r) => `<div class="feed-item"><strong>${esc(r.ts)}</strong><div>${esc(r.pkt)}</div></div>`).join(""); }
-
-      function applyTheme(n) {
-        theme = ((n - 1 + 11) % 11) + 1;
-        document.body.setAttribute("data-theme", String(theme));
-        $("theme-select").value = String(theme);
-        $("ridge-cat").classList.toggle("is-visible", activeRoom === "foyer" && theme === 1);
-        $("egg-pill").style.display = (activeRoom === "foyer" && theme === 1) ? "inline-flex" : "none";
-        if (lastImg) runAtkinson(lastImg);
+      const card = el('article', { className: 'entry-card' });
+      if (roomId === 'classifieds' && item.tag) {
+        card.appendChild(el('span', { className: 'stamp-tag', text: item.tag }));
       }
-      $("theme-select").onchange = () => applyTheme(Number($("theme-select").value));
-      $("theme-prev").onclick = () => applyTheme(theme - 1);
-      $("theme-next").onclick = () => applyTheme(theme + 1);
-      document.querySelectorAll(".size-btn").forEach((b) => b.onclick = () => {
-        document.documentElement.setAttribute("data-text-size", b.dataset.size);
-        document.querySelectorAll(".size-btn").forEach((x) => x.classList.toggle("is-active", x === b));
-      });
-
-      function activateRoom(k) {
-        activeRoom = ROOM_META[k] ? k : "foyer";
-        document.querySelectorAll(".room-tab").forEach((t) => { const on = t.dataset.room === activeRoom; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
-        document.querySelectorAll(".room-panel").forEach((p) => p.classList.toggle("active", p.id === "room-" + activeRoom));
-        $("banner-title").textContent = ROOM_META[activeRoom].title;
-        $("banner-status").textContent = ROOM_META[activeRoom].status;
-        applyTheme(theme);
+      const meta = el('div', { className: 'entry-meta' });
+      if (roomId === 'pets' && item.tag) {
+        meta.appendChild(el('span', { className: 'pet-pill', text: item.tag }));
       }
-      document.querySelectorAll(".room-tab").forEach((t) => t.onclick = () => activateRoom(t.dataset.room));
-      $("btn-back-rooms").onclick = () => $("floorplan-nav").scrollIntoView({ behavior: "smooth" });
+      const stamp = (item.town || 'Asheville') + ' · ' + (item.author || 'Neighbor') + ' · ' + String(item.ts || '').slice(0, 10);
+      meta.appendChild(document.createTextNode(stamp));
+      card.appendChild(meta);
+      card.appendChild(el('div', { text: item.text }));
+      listEl.appendChild(card);
+    });
+  }
 
-      const addPost = (arr, body) => { arr.unshift({ town: activeTown, author: state.handle, ts: nowStr(), body }); save(); renderAll(); flash(state.blePaired ? "Staged for MESH-OK." : "Saved locally."); };
-      document.querySelectorAll(".foyer-beacon").forEach((b) => b.onclick = () => addPost(state.foyer, b.dataset.msg));
-      $("foyer-form").onsubmit = (e) => { e.preventDefault(); addPost(state.foyer, $("foyer-input").value.trim()); $("foyer-input").value = ""; };
-      $("classifieds-form").onsubmit = (e) => { e.preventDefault(); state.classifieds.unshift({ town: activeTown, cat: $("cls-cat").value, title: $("cls-title").value.trim(), note: $("cls-note").value.trim(), ts: nowStr() }); save(); e.target.reset(); renderAll(); };
-      $("writers-body").oninput = () => { const t = $("writers-body").value.trim(); $("writers-counter").textContent = `${t ? t.split(/\s+/).length : 0} words`; };
-      $("writers-form").onsubmit = (e) => { e.preventDefault(); state.writers.unshift({ town: activeTown, title: $("writers-title").value.trim(), body: $("writers-body").value.trim(), ts: nowStr() }); save(); e.target.reset(); renderAll(); };
-      $("ember-form").onsubmit = (e) => { e.preventDefault(); const v = $("ember-input").value.trim(); if (!v) return; $("ember-bowl").textContent = v; $("ember-input").value = ""; setTimeout(() => { $("ember-bowl").textContent = "Dissolved into ash. Never saved."; }, 5000); };
-      $("stone-form").onsubmit = (e) => { e.preventDefault(); state.stones.unshift({ name: $("stone-name").value.trim(), note: $("stone-note").value.trim(), candles: 1 }); save(); e.target.reset(); renderAll(); };
-      $("pets-form").onsubmit = (e) => { e.preventDefault(); addPost(state.pets, $("pets-input").value.trim()); $("pets-input").value = ""; };
+  function buildByteComposer(roomId, opts, onPosted) {
+    const maxBytes = opts.maxBytes || 140;
+    const inputId = 'composer-' + roomId;
+    const area = el('textarea', {
+      id: inputId,
+      rows: opts.rows || '2',
+      placeholder: opts.placeholder || 'Leave a brief porch note (140 bytes max)...'
+    });
+    const counter = el('span', { className: 'byte-counter', text: '0 / ' + maxBytes + ' bytes · radio-sized' });
+    const postBtn = el('button', { type: 'submit', text: opts.submitLabel || 'Save Note' });
 
-      $("garage-input").oninput = () => { const bytes = new TextEncoder().encode(`|${activeTown}|${state.handle}|${$("garage-input").value}`).length; $("pkt-meter").textContent = `Packet: ${bytes} / 200B`; };
-      $("garage-form").onsubmit = (e) => { e.preventDefault(); addPost(state.garage, $("garage-input").value.trim()); $("garage-input").value = ""; $("pkt-meter").textContent = "Packet: 0 / 200B"; };
-      $("btn-ble-sim").onclick = () => { state.blePaired = true; save(); syncTransport(); flash("Simulated BLE bridge active."); };
-      $("btn-clear-ble").onclick = () => { state.blePaired = false; save(); syncTransport(); flash("Unpaired (LOCAL only)."); };
+    area.addEventListener('input', () => {
+      const b = utf8Bytes(area.value);
+      counter.textContent = b + ' / ' + maxBytes + ' bytes · radio-sized';
+      postBtn.disabled = b > maxBytes;
+    });
 
-      $("relay-grid").innerHTML = TIERS.map((label, i) => `<button class="relay-btn ${state.tierIdx === i ? "is-active" : ""}" data-tier="${i}" type="button">${esc(label)}</button>`).join("");
-      document.querySelectorAll("[data-tier]").forEach((b) => b.onclick = () => {
-        state.tierIdx = Number(b.dataset.tier); save();
-        document.querySelectorAll("[data-tier]").forEach((x) => x.classList.toggle("is-active", Number(x.dataset.tier) === state.tierIdx));
-      });
+    let tagSelect = null;
+    if (opts.tags) {
+      tagSelect = el('select', { id: 'tag-' + roomId, 'aria-label': 'Category' },
+        ...opts.tags.map((t) => el('option', { value: t, text: t }))
+      );
+    }
 
-      $("parlor-form").onsubmit = (e) => {
-        e.preventDefault();
-        const today = todayKey();
-        if ((state.parlorDates || []).filter((d) => d === today).length >= 2) { flash("2 of 2 daily Parlor posts used."); return; }
-        state.parlorDates = (state.parlorDates || []).concat(today);
-        state.parlor.unshift({ town: activeTown, stance: $("parlor-stance").value, body: $("parlor-input").value.trim(), ts: nowStr() });
-        save(); e.target.reset(); renderAll();
-      };
-
-      const pCtx = $("postcard-canvas").getContext("2d");
-      function runAtkinson(src) {
-        lastImg = src; const w = 128, h = 96; pCtx.drawImage(src, 0, 0, w, h);
-        const img = pCtx.getImageData(0, 0, w, h), d = img.data, g = new Float32Array(w * h);
-        for (let i = 0; i < w * h; i++) g[i] = 0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2];
-        const st = getComputedStyle(document.body);
-        const hex = (v, fb) => { const n = parseInt((st.getPropertyValue(v) || fb).trim().replace("#",""), 16); return [(n>>16)&255, (n>>8)&255, n&255]; };
-        const L = hex("--dither-light", "#EFE9DD"), D = hex("--dither-dark", "#14161A");
-        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-          const idx = y*w+x, old = g[idx], bit = old >= 128 ? 1 : 0, err = (old - (bit ? 255 : 0)) / 8, col = bit ? L : D;
-          d[idx*4] = col[0]; d[idx*4+1] = col[1]; d[idx*4+2] = col[2]; d[idx*4+3] = 255;
-          if (x+1 < w) g[idx+1] += err; if (x+2 < w) g[idx+2] += err;
-          if (y+1 < h) { if (x-1 >= 0) g[idx+w-1] += err; g[idx+w] += err; if (x+1 < w) g[idx+w+1] += err; }
-          if (y+2 < h) g[idx+2*w] += err;
+    const form = el('form', {
+      className: 'field-row',
+      onSubmit: (ev) => {
+        ev.preventDefault();
+        if (utf8Bytes(area.value) > maxBytes) return;
+        const extra = tagSelect ? { tag: tagSelect.value } : {};
+        if (addEntry(roomId, area.value, extra)) {
+          area.value = '';
+          counter.textContent = '0 / ' + maxBytes + ' bytes · radio-sized';
+          onPosted();
         }
-        pCtx.putImageData(img, 0, 0);
       }
-      function sampleRidge() {
-        const c = document.createElement("canvas"); c.width = 128; c.height = 96; const x = c.getContext("2d");
-        x.fillStyle = "#2A394A"; x.fillRect(0,0,128,96); x.fillStyle = "#FFF4D9"; x.beginPath(); x.arc(32,26,11,0,Math.PI*2); x.fill();
-        x.fillStyle = "#222B33"; x.beginPath(); x.moveTo(0,96); x.lineTo(0,62); x.quadraticCurveTo(64,34,128,68); x.lineTo(128,96); x.fill();
-        runAtkinson(c);
-      }
-      $("btn-sample-ridge").onclick = sampleRidge;
-      $("postcard-file").onchange = (e) => { const f = e.target.files[0]; if (!f) return; const img = new Image(), u = URL.createObjectURL(f); img.onload = () => { runAtkinson(img); URL.revokeObjectURL(u); }; img.src = u; };
-      $("postcard-form").onsubmit = (e) => { e.preventDefault(); state.postcards.unshift({ town: activeTown, note: $("postcard-note").value.trim(), img: $("postcard-canvas").toDataURL("image/png"), ts: nowStr() }); save(); e.target.reset(); renderAll(); };
+    },
+      el('label', { for: inputId, text: opts.label || 'Add a Local Note' }),
+      tagSelect,
+      area,
+      el('div', { className: 'form-actions' }, counter, postBtn),
+      el('div', {
+        className: 'helper-line',
+        text: 'Saved privately on your device — no servers, no cloud.'
+      })
+    );
+    return form;
+  }
 
-      $("btn-export-json").onclick = () => { const b = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = "ko4wsg-listening-post.json"; a.click(); URL.revokeObjectURL(u); };
-      $("btn-import-json").onclick = () => $("file-import-json").click();
-      function safePngDataUrl(u) {
-        return typeof u === "string" && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u);
-      }
-      function mergeUnique(base, incoming, keyFn) {
-        const out = Array.isArray(base) ? base.slice() : [];
-        const seen = new Set(out.map(keyFn));
-        if (Array.isArray(incoming)) {
-          for (const item of incoming) {
-            if (!item || typeof item !== "object") continue;
-            const k = keyFn(item);
-            if (!seen.has(k)) { seen.add(k); out.push(item); }
+  function renderRoom(roomId) {
+    PREFS.room = roomId;
+    savePrefs();
+    document.querySelectorAll('.room-tab').forEach((btn) => {
+      btn.setAttribute('aria-selected', btn.getAttribute('data-room-id') === roomId ? 'true' : 'false');
+    });
+
+    const room = PACK.rooms.find((r) => r.id === roomId) || PACK.rooms[0];
+    const stage = document.getElementById('room-stage');
+    stage.setAttribute('data-room', room.id);
+    clearNode(stage);
+
+    stage.appendChild(
+      el('div', { className: 'room-head' },
+        el('h2', { text: room.name }),
+        el('span', { className: 'room-badge', text: room.badge })
+      )
+    );
+    stage.appendChild(el('p', { className: 'room-epigraph', text: room.epigraph }));
+
+    const listEl = el('div', { className: 'entry-list' });
+
+    if (room.id === 'foyer') {
+      const switches = el('div', { className: 'foyer-switches' });
+      ['All Good', 'Coffee On', 'Trail Clear', 'Need a Hand'].forEach((label) => {
+        const pip = el('span', { className: 'morse-pip', 'data-state': 'off' });
+        const btn = el('button', {
+          type: 'button',
+          className: 'porch-switch',
+          'aria-pressed': 'false',
+          onClick: () => {
+            const next = btn.getAttribute('aria-pressed') !== 'true';
+            btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+            pulseMorse(pip, next);
+            if (next) {
+              addEntry('foyer', label + ' — porch switch flipped.');
+              renderEntries(listEl, 'foyer');
+            }
           }
+        }, pip, document.createTextNode(label));
+        switches.appendChild(btn);
+      });
+      stage.appendChild(switches);
+      stage.appendChild(buildByteComposer('foyer', {
+        label: 'Porch Check-In',
+        placeholder: 'Leave a brief porch note (140 bytes max)...',
+        submitLabel: 'Post Check-In'
+      }, () => renderEntries(listEl, 'foyer')));
+      stage.appendChild(listEl);
+      renderEntries(listEl, 'foyer');
+    } else if (room.id === 'classifieds') {
+      stage.appendChild(buildByteComposer('classifieds', {
+        label: 'Place a Local Notice',
+        tags: ['SWAP', 'FREE', 'LEND', 'WANTED'],
+        placeholder: 'Tools, seeds, rides, or neighborly swaps (140 bytes max)...',
+        submitLabel: 'Pin Notice'
+      }, () => renderEntries(listEl, 'classifieds')));
+      stage.appendChild(listEl);
+      renderEntries(listEl, 'classifieds');
+    } else if (room.id === 'writers') {
+      stage.appendChild(buildByteComposer('writers', {
+        label: 'Field Note',
+        maxBytes: 400,
+        rows: '4',
+        placeholder: 'Set down a mountain observation, memory, or local note...',
+        submitLabel: 'Keep Note'
+      }, () => renderEntries(listEl, 'writers')));
+      stage.appendChild(listEl);
+      renderEntries(listEl, 'writers');
+    } else if (room.id === 'postcards') {
+      let stamped = false;
+      const canvas = el('canvas', { className: 'postcard-canvas', 'aria-label': '1-bit Blue Ridge postcard' });
+      drawRidgePostcard(canvas, stamped);
+      const stampBtn = el('button', {
+        type: 'button',
+        text: 'Stamp Postmark',
+        onClick: () => {
+          stamped = !stamped;
+          drawRidgePostcard(canvas, stamped);
         }
-        return out;
-      }
-      $("file-import-json").onchange = async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
-        try {
-          const parsed = JSON.parse(await f.text());
-          if (!parsed || typeof parsed !== "object") throw new Error("bad");
-          if (typeof parsed.handle === "string") state.handle = parsed.handle.trim().toUpperCase().slice(0, 14) || state.handle;
-          state.foyer = mergeUnique(state.foyer, parsed.foyer, (i) => `${i.ts}|${i.author}|${i.body}`);
-          state.classifieds = mergeUnique(state.classifieds, parsed.classifieds, (i) => `${i.ts}|${i.title}|${i.note}`);
-          state.writers = mergeUnique(state.writers, parsed.writers, (i) => `${i.ts}|${i.title}`);
-          state.postcards = mergeUnique(
-            state.postcards,
-            (Array.isArray(parsed.postcards) ? parsed.postcards : []).filter((p) => p && safePngDataUrl(p.img)),
-            (i) => `${i.ts}|${i.note}`
-          );
-          state.stones = mergeUnique(state.stones, parsed.stones, (i) => `${i.name}|${i.note}`);
-          state.pets = mergeUnique(state.pets, parsed.pets, (i) => `${i.ts}|${i.body}`);
-          state.garage = mergeUnique(state.garage, parsed.garage, (i) => `${i.ts}|${i.body}`);
-          state.parlor = mergeUnique(state.parlor, parsed.parlor, (i) => `${i.ts}|${i.stance}|${i.body}`);
-          state.welfareLog = mergeUnique(state.welfareLog, parsed.welfareLog, (i) => `${i.ts}|${i.pkt}`);
-          save();
-          renderAll();
-          flash("Safely merged & deduplicated JSON.");
-        } catch (err) {
-          flash("Invalid JSON.");
-        }
-        e.target.value = "";
+      });
+      const frame = el('div', { className: 'postcard-frame' },
+        el('div', null, canvas),
+        el('div', { className: 'postcard-right' },
+          el('div', { className: 'rubber-stamp', text: '1-BIT INK PRINT' }),
+          el('p', { className: 'helper-line', text: 'Tiny black-and-white ink prints made to travel over slow lines.' }),
+          el('p', { className: 'postmark-mono', text: 'ASHEVILLE, NC · 2026' }),
+          stampBtn
+        )
+      );
+      stage.appendChild(frame);
+    } else if (room.id === 'garden') {
+      stage.appendChild(el('div', { className: 'botanical-rule', text: '— ✦ —' }));
+      stage.appendChild(el('div', { className: 'garden-callout', text: 'Frost & Rainfall Log: Keep local seed-swap and seasonal notes below.' }));
+      stage.appendChild(buildByteComposer('garden', {
+        label: 'Garden or Seed-Swap Note',
+        tags: ['SEEDS', 'FROST', 'HARVEST'],
+        placeholder: 'Heirloom seeds to trade or frost observations...',
+        submitLabel: 'Log Note'
+      }, () => renderEntries(listEl, 'garden')));
+      stage.appendChild(listEl);
+      renderEntries(listEl, 'garden');
+    } else if (room.id === 'pets') {
+      stage.appendChild(buildByteComposer('pets', {
+        label: 'Share a Sighting',
+        tags: ['SPOTTED', 'LOOKING FOR', 'SAFE AT HOME'],
+        placeholder: 'Color/breed + last seen cross-street (140 bytes max)...',
+        submitLabel: 'Post Sighting'
+      }, () => renderEntries(listEl, 'pets')));
+      stage.appendChild(listEl);
+      renderEntries(listEl, 'pets');
+    } else if (room.id === 'radio') {
+      renderRadioBench(stage, PACK);
+    } else if (room.id === 'parlor') {
+      const today = new Date().toISOString().slice(0, 10);
+      const countToday = () => NOTEBOOK.entries.filter((e) => e.room === 'parlor' && String(e.ts).startsWith(today)).length;
+      const tokens = el('div', { className: 'tea-tokens' });
+      const updateTokens = () => {
+        const used = countToday();
+        const left = Math.max(0, 2 - used);
+        tokens.textContent = (left >= 1 ? '● ' : '○ ') + (left >= 2 ? '● ' : '○ ') + ' (' + left + ' of 2 notes left today)';
       };
+      updateTokens();
+      stage.appendChild(tokens);
+      const composer = buildByteComposer('parlor', {
+        label: 'Parlor Note (2 per day)',
+        maxBytes: 400,
+        rows: '3',
+        placeholder: 'Unhurried words for the commons...',
+        submitLabel: 'Set Down Note'
+      }, () => {
+        updateTokens();
+        renderEntries(listEl, 'parlor');
+      });
+      composer.addEventListener('submit', (ev) => {
+        if (countToday() >= 2) {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+        }
+      }, true);
+      stage.appendChild(composer);
+      stage.appendChild(listEl);
+      renderEntries(listEl, 'parlor');
+    }
+  }
 
-      function renderCompass() {
-        const spokes = [["HSP","NW"],["WVR","N"],["BLK","E"],["AVL","CENTER"],["WAY","W"],["BRV","SW"],["HVL","S"]];
-        $("compass-grid").innerHTML = spokes.map(([c,d]) => `<button class="spoke-btn ${c==="AVL"?"spoke-center":""} ${activeTown===c?"is-active":""}" data-town="${c}" type="button"><div class="quiet-mono">${d}</div><strong>${c} · ${esc(TOWNS[c].name)}</strong></button>`).join("");
-        document.querySelectorAll("[data-town]").forEach((b) => b.onclick = () => selectTown(b.dataset.town));
-      }
-      function selectTown(c) {
-        activeTown = TOWNS[c] ? c : "AVL"; const t = TOWNS[activeTown];
-        $("horizon-town-text").textContent = t.name.toUpperCase(); $("keepsake-postmark-code").textContent = t.code;
-        $("compass-subtitle").textContent = `On the porch · ${t.code} · ${t.name}`; $("garage-subtitle").textContent = t.garage;
-        renderCompass(); renderAll();
-      }
-      $("user-handle").value = state.handle; $("user-handle").onchange = () => { state.handle = ($("user-handle").value.trim().toUpperCase() || "KO4WSG #0001").slice(0,14); save(); };
+  function init() {
+    // Populate Masthead
+    document.getElementById('site-title').textContent = PACK.site.title;
+    document.getElementById('site-mission').textContent = PACK.site.mission;
+    document.getElementById('site-wip').textContent = PACK.site.wipNote || '';
+    document.getElementById('status-pill').textContent = PACK.site.statusPill;
+    document.getElementById('status-explainer').textContent = PACK.site.statusExplainer;
+    const musicLink = document.getElementById('music-link');
+    musicLink.textContent = PACK.site.musicLabel;
+    musicLink.setAttribute('href', PACK.site.musicUrl);
+    document.getElementById('music-note').textContent = PACK.site.musicNote;
 
-      function renderAll() {
-        const byTown = (arr) => arr.filter((i) => i.town === activeTown);
-        const used = (state.parlorDates || []).filter((d) => d === todayKey()).length;
-        $("parlor-budget").textContent = `${used} of 2 daily posts used · Zero likes`;
-        $("foyer-feed").innerHTML = byTown(state.foyer).map((i) => `<div class="feed-item"><div class="feed-meta quiet-mono"><span>${esc(i.author)}</span><span>${esc(i.ts)}</span></div><div>${esc(i.body)}</div></div>`).join("");
-        $("classifieds-feed").innerHTML = byTown(state.classifieds).map((i) => `<div class="feed-item"><div class="quiet-mono">[${esc(i.cat)}] · ${esc(i.ts)}</div><strong>${esc(i.title)}</strong><div>${esc(i.note)}</div></div>`).join("");
-        $("writers-feed").innerHTML = byTown(state.writers).map((i) => `<div class="feed-item"><div class="quiet-mono">${esc(i.ts)}</div><strong class="serif">${esc(i.title)}</strong><p class="serif" style="white-space:pre-wrap;">${esc(i.body)}</p></div>`).join("");
-        $("postcard-feed").innerHTML = byTown(state.postcards).map((p) => `<div class="feed-item"><img src="${p.img}" alt="Postcard" style="width:12rem;image-rendering:pixelated;border:1px solid var(--border-strong);display:block;margin-bottom:0.35rem;" /><div>${esc(p.note)}</div></div>`).join("");
-        $("stone-feed").innerHTML = state.stones.map((s, idx) => `<button class="stone-btn" data-idx="${idx}" type="button"><span style="flex:1;"><strong>${esc(s.name)}</strong><div class="quiet-mono">${esc(s.note)}</div></span><span class="quiet-mono">${s.candles}</span></button>`).join("");
-        $("stone-feed").querySelectorAll(".stone-btn").forEach((b) => b.onclick = () => { state.stones[Number(b.dataset.idx)].candles++; save(); renderAll(); });
-        $("pets-feed").innerHTML = byTown(state.pets).map((i) => `<div class="feed-item"><div class="quiet-mono">${esc(i.ts)}</div><div>${esc(i.body)}</div></div>`).join("");
-        $("garage-feed").innerHTML = byTown(state.garage).map((i) => `<div class="feed-item"><div class="quiet-mono">${esc(i.ts)}</div><div>${esc(i.body)}</div></div>`).join("");
-        $("parlor-feed").innerHTML = byTown(state.parlor).map((i) => `<div class="feed-item"><div class="quiet-mono">${esc(i.stance)} · ${esc(i.ts)}</div><div>${esc(i.body)}</div></div>`).join("");
-      }
+    // Author Modal (EM85 lives ONLY here)
+    const modal = document.getElementById('station-modal');
+    document.getElementById('station-btn').addEventListener('click', () => modal.showModal());
+    document.getElementById('close-modal').addEventListener('click', () => modal.close());
+    document.getElementById('modal-title').textContent = PACK.authorModal.title;
+    document.getElementById('modal-details').textContent =
+      'Callsign: ' + PACK.authorModal.callsign +
+      ' · Grid: ' + PACK.authorModal.grid +
+      ' · DMR: ' + PACK.authorModal.dmr +
+      ' · ' + PACK.authorModal.location;
+    document.getElementById('modal-note').textContent = PACK.authorModal.note;
 
-      let on = false, morseInterval = null;
-      function startMorse() {
-        if (morseInterval) return;
-        morseInterval = setInterval(() => { on = !on; $("morse-beacon").setAttribute("opacity", on ? "1" : "0.22"); }, 550);
+    // Mode Buttons
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        PREFS.mode = btn.getAttribute('data-mode-val');
+        savePrefs();
+        applyPrefs();
+      });
+    });
+
+    // Theme Switcher (Click forward, Shift+Click backward)
+    document.getElementById('theme-btn').addEventListener('click', (ev) => {
+      const idx = PACK.themes.findIndex((t) => t.id === PREFS.theme);
+      const step = ev.shiftKey ? -1 : 1;
+      const next = (idx + step + PACK.themes.length) % PACK.themes.length;
+      PREFS.theme = PACK.themes[next].id;
+      savePrefs();
+      applyPrefs();
+    });
+
+    // Display Drawer Controls
+    document.getElementById('font-select').value = PREFS.font;
+    document.getElementById('font-select').addEventListener('change', (ev) => {
+      PREFS.font = ev.target.value;
+      savePrefs();
+      applyPrefs();
+    });
+    const hcBtn = document.getElementById('hc-toggle');
+    const hcPip = el('span', { className: 'morse-pip', 'data-state': PREFS.contrast === 'high' ? 'on' : 'off' });
+    hcBtn.prepend(hcPip);
+    hcBtn.addEventListener('click', () => {
+      const on = PREFS.contrast !== 'high';
+      PREFS.contrast = on ? 'high' : 'normal';
+      savePrefs();
+      applyPrefs();
+      pulseMorse(hcPip, on);
+    });
+    const stillBtn = document.getElementById('still-toggle');
+    const stillPip = el('span', { className: 'morse-pip', 'data-state': PREFS.motion === 'still' ? 'on' : 'off' });
+    stillBtn.prepend(stillPip);
+    stillBtn.addEventListener('click', () => {
+      const on = PREFS.motion !== 'still';
+      PREFS.motion = on ? 'still' : 'normal';
+      savePrefs();
+      applyPrefs();
+      pulseMorse(stillPip, on);
+    });
+
+    // Status Pill Toggle
+    document.getElementById('status-pill').addEventListener('click', () => {
+      const exp = document.getElementById('status-explainer');
+      exp.hidden = !exp.hidden;
+    });
+
+    // Field Guide Tabs
+    document.getElementById('fg-subtitle').textContent = PACK.fieldGuide.subtitle;
+    const fgList = document.getElementById('fg-list');
+    function showGuide(tab) {
+      clearNode(fgList);
+      const rows = tab === 'operators' ? PACK.fieldGuide.operators : PACK.fieldGuide.neighbors;
+      rows.forEach((line) => fgList.appendChild(el('li', { text: line })));
+    }
+    showGuide('neighbors');
+    document.getElementById('fg-tab-neighbors').addEventListener('click', () => showGuide('neighbors'));
+    document.getElementById('fg-tab-operators').addEventListener('click', () => showGuide('operators'));
+
+    // 8-Room Navigation Grid
+    const roomGrid = document.getElementById('room-grid');
+    PACK.rooms.forEach((r) => {
+      roomGrid.appendChild(
+        el('button', {
+          type: 'button',
+          className: 'room-tab',
+          'data-room-id': r.id,
+          'aria-selected': r.id === PREFS.room ? 'true' : 'false',
+          onClick: () => renderRoom(r.id)
+        },
+          el('span', { text: r.name }),
+          el('span', { className: 'room-badge', text: r.badge })
+        )
+      );
+    });
+
+    // Keepsake Card
+    document.getElementById('ks-quote').textContent = PACK.keepsake.quote;
+    document.getElementById('ks-postmark').textContent = PACK.keepsake.postmark + ' · ' + PACK.keepsake.status;
+    document.getElementById('ks-stamp').textContent = PACK.keepsake.stamp;
+
+    // 6-Spoke WNC Compass
+    const compassGrid = document.getElementById('compass-grid');
+    function renderCompass() {
+      clearNode(compassGrid);
+      PACK.compass.forEach((c) => {
+        compassGrid.appendChild(
+          el('button', {
+            type: 'button',
+            className: 'compass-btn',
+            'aria-pressed': PREFS.town === c.town ? 'true' : 'false',
+            onClick: () => {
+              PREFS.town = c.town;
+              savePrefs();
+              renderCompass();
+            }
+          },
+            el('strong', { text: c.town + ' ' }),
+            el('span', { className: 'compass-code', text: '· ' + c.code })
+          )
+        );
+      });
+    }
+    renderCompass();
+
+    // Your Name or Callsign (un-prefilled placeholder)
+    const handleInput = document.getElementById('handle-input');
+    handleInput.value = PREFS.handle || '';
+    handleInput.addEventListener('input', () => {
+      PREFS.handle = handleInput.value;
+      savePrefs();
+    });
+
+    // Save or Share Your Notebook
+    document.getElementById('export-btn').addEventListener('click', exportNotebookFile);
+    const mergeInput = document.getElementById('merge-input');
+    const mergeStatus = document.getElementById('merge-status');
+    document.getElementById('merge-btn').addEventListener('click', () => mergeInput.click());
+    mergeInput.addEventListener('change', () => {
+      if (!mergeInput.files || !mergeInput.files[0]) return;
+      mergeNotebookFile(mergeInput.files[0], (msg) => {
+        mergeStatus.textContent = msg;
+        renderRoom(PREFS.room);
+      });
+      mergeInput.value = '';
+    });
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    applyPrefs();
+    renderRoom(PREFS.room);
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+
+/* === 1-BIT ATKINSON DITHERED BLUE RIDGE POSTCARD === */
+function drawRidgePostcard(canvas, stamped) {
+  const w = 160;
+  const h = 100;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  const gray = new Float32Array(w * h);
+
+  // Build layered Blue Ridge horizon
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let v = 225 - y * 1.1; // sky gradient
+      const r1 = 44 + Math.sin(x * 0.045) * 9 + Math.cos(x * 0.02) * 5;
+      const r2 = 60 + Math.sin(x * 0.06 + 1.4) * 8 + Math.cos(x * 0.03) * 4;
+      const r3 = 76 + Math.sin(x * 0.08 + 2.8) * 6;
+      if (y > r1) v = 135;
+      if (y > r2) v = 80;
+      if (y > r3) v = 35;
+      // Moon / sun disc
+      const dx = x - 122;
+      const dy = y - 24;
+      if (dx * dx + dy * dy < 85) v = 250;
+      gray[y * w + x] = v;
+    }
+  }
+
+  // Atkinson 1-bit dithering
+  const img = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = y * w + x;
+      const oldP = gray[idx];
+      const newP = oldP < 128 ? 0 : 255;
+      const err = (oldP - newP) / 8;
+      const offsets = [[1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [0, 2]];
+      for (const [ox, oy] of offsets) {
+        const nx = x + ox;
+        const ny = y + oy;
+        if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+          gray[ny * w + nx] += err;
+        }
       }
-      function stopMorse() {
-        if (morseInterval) { clearInterval(morseInterval); morseInterval = null; }
-        $("morse-beacon").setAttribute("opacity", "0.22");
+      const p = idx * 4;
+      img.data[p] = newP ? 242 : 20;
+      img.data[p + 1] = newP ? 234 : 18;
+      img.data[p + 2] = newP ? 218 : 16;
+      img.data[p + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  if (stamped) {
+    ctx.strokeStyle = '#b5482e';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(130, 24, 18, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#b5482e';
+    ctx.font = 'bold 6px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('ASHEVILLE', 130, 23);
+    ctx.fillText('NC · 2026', 130, 31);
+  }
+}
+
+
+/* === RADIO BENCH: VFD FREQUENCIES + 25-WORD ARRL RADIOGRAM HELPER === */
+function renderRadioBench(container, pack) {
+  const grid = el('div', { className: 'vfd-grid' });
+  for (const f of pack.frequencies) {
+    grid.appendChild(
+      el('div', { className: 'vfd-tile' },
+        el('div', { className: 'vfd-sub', text: f.label }),
+        el('div', { className: 'vfd-freq', text: f.freq }),
+        el('div', { className: 'vfd-sub', text: f.detail })
+      )
+    );
+  }
+  container.appendChild(grid);
+
+  container.appendChild(
+    el('p', {
+      className: 'helper-line',
+      text: 'LOCAL DRAFT ONLY — DOES NOT TRANSMIT. Direct USB/Bluetooth radio pairing is held back until notes, safe import, and offline caching are verified.'
+    })
+  );
+
+  const area = el('textarea', {
+    id: 'radiogram-input',
+    rows: '3',
+    placeholder: 'Draft a 25-word ARRL radiogram (e.g., ALL SAFE AT HOME X POWER OUT SINCE 0600 X BATTERY GOOD)...'
+  });
+  const countLabel = el('span', { className: 'byte-counter', text: '0 / 25 words · 0 bytes' });
+  const copyStatus = el('span', { className: 'helper-line', text: '' });
+
+  area.addEventListener('input', () => {
+    const words = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+    countLabel.textContent = words + ' / 25 words · ' + utf8Bytes(area.value) + ' bytes';
+  });
+
+  const copyBtn = el('button', {
+    type: 'button',
+    text: 'Copy Radiogram',
+    onClick: () => {
+      if (!area.value.trim()) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(area.value.trim()).then(() => {
+          copyStatus.textContent = 'Copied to clipboard.';
+        }).catch(() => {
+          copyStatus.textContent = 'Select and copy the text above.';
+        });
       }
-      startMorse();
-      function tickNet() { const m = new Date().getMinutes(); $("net-clock").textContent = (m < 5) ? "Simplex :00–:05 WINDOW OPEN" : "Simplex :00–:05 hourly"; }
-      tickNet(); setInterval(tickNet, 30000);
-      syncTransport(); applyTheme(1); sampleRidge(); activateRoom("foyer"); selectTown("AVL");
-    })();
+    }
+  });
+
+  const clearBtn = el('button', {
+    type: 'button',
+    text: 'Clear',
+    onClick: () => {
+      area.value = '';
+      countLabel.textContent = '0 / 25 words · 0 bytes';
+      copyStatus.textContent = '';
+    }
+  });
+
+  container.appendChild(
+    el('div', { className: 'field-row' },
+      el('label', { for: 'radiogram-input', text: 'ARRL 25-Word Radiogram Draft' }),
+      area,
+      el('div', { className: 'form-actions' }, countLabel, el('div', { className: 'mode-group' }, copyBtn, clearBtn)),
+      copyStatus
+    )
+  );
+}
+
   </script>
-  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>

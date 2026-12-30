@@ -1,0 +1,50 @@
+/* === LAYER 3: QUIET & GRID-DOWN OLED STRIP-AWAY === */
+
+html[data-mode="quiet"] .room-stage[data-room="writers"] textarea {
+  background-image: none !important;
+}
+html[data-mode="quiet"] *,
+html[data-mode="quiet"] *::before,
+html[data-mode="quiet"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-mode="grid-down"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #000000;
+  --ink: #f5f5f5;
+  --muted: #cccccc;
+  --accent: #ffcc66;
+  --border: #666666;
+  --room-foyer: #ffcc66;
+  --room-classifieds: #ffcc66;
+  --room-writers: #ffcc66;
+  --room-postcards: #ffcc66;
+  --room-garden: #ffcc66;
+  --room-pets: #ffcc66;
+  --room-radio: #ffcc66;
+  --room-parlor: #ffcc66;
+}
+
+html[data-mode="grid-down"] *,
+html[data-mode="grid-down"] *::before,
+html[data-mode="grid-down"] *::after {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  background-image: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+html[data-mode="grid-down"] [data-external="true"] {
+  display: none !important;
+}
+
+html[data-mode="grid-down"] button,
+html[data-mode="grid-down"] input,
+html[data-mode="grid-down"] textarea,
+html[data-mode="grid-down"] select {
+  padding: 0.6rem 0.85rem;
+}
