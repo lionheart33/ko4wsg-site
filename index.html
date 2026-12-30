@@ -438,6 +438,26 @@ html[data-motion="still"] *::after {
 .room-stage[data-room="radio"] { border-top: 4px double var(--room-radio); }
 .room-stage[data-room="parlor"] { border-top: 3px solid var(--room-parlor); border-bottom: 3px solid var(--room-parlor); }
 
+/* RELAY_BADGE_V1 */
+.relay-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border);
+  vertical-align: baseline;
+}
+.relay-badge--chained {
+  color: var(--room-radio, currentColor);
+  background: color-mix(in srgb, var(--room-radio, currentColor) 12%, transparent);
+}
+.relay-badge--quarantine {
+  color: var(--room-classifieds, currentColor);
+  background: color-mix(in srgb, var(--room-classifieds, currentColor) 14%, transparent);
+}
+
 
 /* === LAYER 3: QUIET & GRID-DOWN OLED STRIP-AWAY === */
 
@@ -1091,6 +1111,15 @@ function classifyImportedEntry(entry, priorEntries, guard) {
       }
       const stamp = (item.town || 'Asheville') + ' · ' + (item.author || 'Neighbor') + ' · ' + String(item.ts || '').slice(0, 10);
       meta.appendChild(document.createTextNode(stamp));
+      if (item.relayStatus) {
+        const status = item.relayStatus === 'chained' ? 'chained' : 'quarantine';
+        const badgeAttrs = {
+          className: 'relay-badge relay-badge--' + status,
+          text: status === 'chained' ? 'CHAINED' : 'QUARANTINED'
+        };
+        if (item.relayReason) badgeAttrs.title = 'relayGuard: ' + item.relayReason;
+        meta.appendChild(el('span', badgeAttrs));
+      }
       card.appendChild(meta);
       card.appendChild(el('div', { text: item.text }));
       listEl.appendChild(card);

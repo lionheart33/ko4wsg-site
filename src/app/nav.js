@@ -46,6 +46,15 @@
       }
       const stamp = (item.town || 'Asheville') + ' · ' + (item.author || 'Neighbor') + ' · ' + String(item.ts || '').slice(0, 10);
       meta.appendChild(document.createTextNode(stamp));
+      if (item.relayStatus) {
+        const status = item.relayStatus === 'chained' ? 'chained' : 'quarantine';
+        const badgeAttrs = {
+          className: 'relay-badge relay-badge--' + status,
+          text: status === 'chained' ? 'CHAINED' : 'QUARANTINED'
+        };
+        if (item.relayReason) badgeAttrs.title = 'relayGuard: ' + item.relayReason;
+        meta.appendChild(el('span', badgeAttrs));
+      }
       card.appendChild(meta);
       card.appendChild(el('div', { text: item.text }));
       listEl.appendChild(card);
