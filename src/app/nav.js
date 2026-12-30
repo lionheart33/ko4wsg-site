@@ -25,9 +25,14 @@
     });
   }
 
-  function renderEntries(listEl, roomId) {
+  function renderEntries(listEl, roomId, opts) {
     clearNode(listEl);
-    const items = NOTEBOOK.entries.filter((e) => e.room === roomId);
+    const includeQuarantined = !opts || opts.includeQuarantined !== false;
+    const items = NOTEBOOK.entries.filter((e) => {
+      if (e.room !== roomId) return false;
+      if (roomId === 'radio' && !includeQuarantined && e.relayStatus === 'quarantine') return false;
+      return true;
+    });
     if (!items.length) {
       listEl.appendChild(el('p', { className: 'helper-line', text: 'No local notes in this room yet.' }));
       return;
@@ -222,6 +227,26 @@
       stage.appendChild(listEl);
       renderEntries(listEl, 'pets');
     } else if (room.id === 'radio') {
+      let showQuarantined = false;
+      const qCount = () => NOTEBOOK.entries.filter((e) => e.room === 'radio' && e.relayStatus === 'quarantine').length;
+      const qBtn = el('button', {
+        type: 'button',
+        className: 'pill-btn',
+        'aria-pressed': 'false',
+        text: 'Show Quarantined (0)'
+      });
+      const syncRadioFeed = () => {
+        const n = qCount();
+        qBtn.setAttribute('aria-pressed', showQuarantined ? 'true' : 'false');
+        qBtn.textContent = (showQuarantined ? 'Hide Quarantined' : 'Show Quarantined') + ' (' + n + ')';
+        renderEntries(listEl, 'radio', { includeQuarantined: showQuarantined });
+      };
+      qBtn.addEventListener('click', () => {
+        showQuarantined = !showQuarantined;
+        syncRadioFeed();
+      });
+      stage.appendChild(qBtn);
+      syncRadioFeed();
       renderRadioBench(stage, PACK);
     } else if (room.id === 'parlor') {
       const today = new Date().toISOString().slice(0, 10);
