@@ -239,3 +239,35 @@ button:active, .btn:active, .pill-btn:active {
   .topbar, .power-bar, .no-print, [data-requires-internet="true"] { display: none !important; }
   body { background: #fff !important; color: #000 !important; }
 }
+
+/* ALMANAC_VFD_SKIN_V1 */
+:root {
+  --vfd-glass: #0e1318;
+  --walnut-bezel: #2a241e;
+  --brass-rule: #b88a44;
+  --vfd-amber: #e8a748;
+}
+.mission-primary, .mission-companion {
+  max-width: 64ch;
+  margin: 0.35rem auto;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.vfd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.5rem;
+  margin: 0.65rem 0;
+}
+.vfd-tile {
+  background: var(--vfd-glass);
+  border: 1px solid var(--brass-rule);
+  border-radius: 2px;
+  padding: 0.55rem 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.vfd-freq {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--vfd-amber);
+  font-weight: 600;
+}

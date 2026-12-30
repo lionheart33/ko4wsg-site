@@ -5,7 +5,7 @@
     "transportLine": "LOCAL-FIRST · ZERO ADS · ZERO TRACKERS · NO EXTERNAL REQUESTS",
     "statusPill": "On This Device · No radio paired",
     "statusExplainer": "You don't need a radio to browse or keep notes here. If you do carry a ham radio, local folks listen on direct simplex for the first five minutes of every hour.",
-    "musicLabel": "Porch Music · Listen on YouTube ↗",
+    "musicLabel": "Commons Music · Listen on YouTube ↗",
     "musicNote": "(Opens externally · tucked away in Grid-Down mode)",
     "musicUrl": "https://www.youtube.com/playlist?list=PLOEhb1D6bmqU",
     "wipNote": "Work in progress — built slowly in Western NC. Looking for neighbors, writers, designers, and radio/mesh folks who want to test, critique, or lend a hand.",
@@ -17,12 +17,12 @@
     "grid": "EM85",
     "dmr": "3230515",
     "location": "Asheville, NC",
-    "note": "Built as a quiet, local-first porch for Western North Carolina—zero accounts, zero cloud, zero tracking."
+    "note": "Built as a quiet, local-first commons for Western North Carolina—zero accounts, zero cloud, zero tracking."
   },
   "modes": {
     "standard": {
       "label": "STANDARD",
-      "whisper": "Full porch view—color, music, and local rooms."
+      "whisper": "Full commons view—color, music, and local rooms."
     },
     "quiet": {
       "label": "QUIET",
@@ -106,7 +106,7 @@
       "id": "foyer",
       "name": "The Foyer",
       "badge": "LOCAL",
-      "epigraph": "Couplet — Porch lamp lit before the frost; / Every neighbor’s step is counted, none is lost."
+      "epigraph": "Couplet — Commons lamp lit before the frost; / Every neighbor’s step is counted, none is lost."
     },
     {
       "id": "classifieds",
@@ -258,7 +258,7 @@
     "allowSneakernetBridge": true
   },
   "missionPrimary": "The Listening Post modulates curiosity into craft and craft into connection—weaving independent towns into an architecture of resilience.",
-  "missionCompanion": "A cozy home shelters privacy from noise and noise from greed—keeping real neighbors close when the outside line goes dark.",
+  "missionCompanion": "Civic craft and VFD-grade restraint—local rooms, open relays, and independent nodes that hold the signal when external lines drop.",
   "easterEgg": {
     "trigger": "Go birds",
     "dedication": [
