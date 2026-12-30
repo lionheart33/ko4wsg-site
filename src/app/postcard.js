@@ -82,3 +82,17 @@ function classifyRelayEnvelope(envelope, priorChain = [], guard = {}) {
     ? { status: "chained", reason: "hash-chain-match" }
     : { status: "quarantine", reason: "unverified-prev-hop" };
 }
+
+// MAIDENHEAD_GRID_V1
+function normalizeMaidenheadGrid(raw, precision = 4) {
+  if (typeof raw !== "string") return "";
+  const cleaned = raw.trim().toUpperCase().replace(/[^A-R0-9]/g, "");
+  const maxLen = precision === 4 ? 4 : 6;
+  const m4 = cleaned.match(/^[A-R]{2}[0-9]{2}/);
+  if (!m4) return "";
+  if (maxLen === 6) {
+    const m6 = cleaned.match(/^[A-R]{2}[0-9]{2}[A-X]{2}/);
+    return m6 ? m6[0] : m4[0];
+  }
+  return m4[0];
+}
