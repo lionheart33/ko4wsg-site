@@ -1,1 +1,8 @@
-{"name":"KO4WSG — The Listening Post","short_name":"KO4WSG","start_url":"./","display":"standalone","background_color":"#14161A","theme_color":"#F08A24"}
+{
+  "name": "KO4WSG — The Listening Post",
+  "short_name": "KO4WSG",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111614",
+  "theme_color": "#245c44"
+}

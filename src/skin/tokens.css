@@ -278,3 +278,9 @@ html[data-motion="still"] *::after {
 }
 
 .morse-pip::before, .morse-pip::after { content: none !important; display: none !important; }
+
+/* VISUAL_CUES_LOCK */
+.cue-amber { color: #e5a93c; }
+.cue-patina { color: #4db6ac; }
+.cue-stamp { color: #c45d3b; }
+.morse-pip[data-state="on"] { background: #e5a93c; box-shadow: 0 0 0 2px rgba(229,169,60,0.25); }
