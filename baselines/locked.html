@@ -1,418 +1,409 @@
+<!-- GENERATED FILE — DO NOT EDIT DIRECTLY. Edit src/ and run python3 scripts/build.py -->
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="bare" data-theme="1">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KO4WSG &mdash; Porch Commons</title>
+  <title>The Listening Post — Under Construction</title>
   <style>
     :root {
-      --scale: 1; --bg: #151117; --surf: #1e1720; --ink: #efe4d4;
-      --acc: #cf9652; --acc2: #67b7ad; --rad: 10px; --rule: double;
-      --shd: 0 12px 28px rgba(0,0,0,0.42); --gap: 6px; --track: 0.04em;
+      --bg: #f3ede2;
+      --surface: #fbf8f2;
+      --well: #e6ddd0;
+      --ink: #1e1918;
+      --muted: #5a4f4a;
+      --timber: #5c3a28;
+      --burgundy: #7c2536;
+      --patina: #2d6a66;
+      --amber: #c97a2b;
+      --rule: #c8b9a6;
+      --radius: 6px;
     }
+
     * { box-sizing: border-box; }
-    html { font-size: calc(16px * var(--scale)); line-height: 1.64; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: "Iowan Old Style", Georgia, serif;
-      transition: background-color .22s ease, color .22s ease;
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
     }
-    .mono, button, input, textarea, select, .room-preview, .badge { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-    html.hc body { filter: contrast(1.2); }
-    html.rm *, html.rm *::before, html.rm *::after { transition: none !important; animation: none !important; }
 
-    .topbar {
-      position: sticky; top: 0; z-index: 60;
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
-      padding: 8px 16px; background: color-mix(in srgb, var(--surf) 94%, var(--bg));
-      backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--acc) 45%, transparent);
+    /* Bare-bones / Meshtastic-friendly floor */
+    html[data-mode="bare"],
+    html[data-mode="bare"] body {
+      background: #000000;
+      color: #f4f4f4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
-    .brand-mark { font-size: 0.82rem; letter-spacing: 0.2em; color: var(--acc); white-space: nowrap; }
-    .hdr-right { justify-self: end; display: flex; gap: var(--gap); }
-    button, input, textarea, select { color: inherit; }
-    button {
-      background: transparent; border: 1px solid color-mix(in srgb, var(--acc) 75%, transparent);
-      border-radius: var(--rad); padding: 6px 11px; min-height: 36px; cursor: pointer; white-space: nowrap;
-      letter-spacing: var(--track);
+    html[data-mode="bare"] .inlay-frame,
+    html[data-mode="bare"] .horizon,
+    html[data-mode="bare"] .room-card,
+    html[data-mode="bare"] .basement {
+      background: #000000;
+      border-color: #555555;
+      box-shadow: none;
     }
-    button[aria-pressed="true"] { background: var(--acc); color: var(--bg); font-weight: 700; }
-    #ko-arch-btn { width: 92px; text-align: center; font-weight: 700; }
+    html[data-mode="bare"] [data-requires-internet="true"] { display: none; }
 
-    /* Per-architect button & layout shapes */
-    body[data-arch-idx="1"] button { border-radius: 0; border-bottom-width: 3px; }
-    body[data-arch-idx="2"] button { border-radius: 0; box-shadow: 3px 3px 0 color-mix(in srgb, var(--acc2) 45%, transparent); }
-    body[data-arch-idx="3"] button { border-radius: 999px; }
-    body[data-arch-idx="4"] button { border-radius: 16px 4px 16px 4px; }
-    body[data-arch-idx="5"] button { border-style: double; border-width: 3px; }
-    body[data-arch-idx="6"] button { border-radius: 0; transform: skewX(-6deg); }
-    body[data-arch-idx="7"] button { border-style: dashed; }
-    body[data-arch-idx="8"] button { border-radius: 0; border-color: color-mix(in srgb, var(--ink) 40%, transparent); }
-    body[data-arch-idx="9"] button { border-radius: 4px; border-left-width: 4px; }
-    body[data-arch-idx="10"] button { border-radius: 9px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc2) 35%, transparent); }
+    /* Theme accents (subtle architectural inlay, never muddy brown soup) */
+    html[data-theme="2"] { --timber: #2b4c59; --burgundy: #b55438; --patina: #3a7d74; }
+    html[data-theme="3"] { --bg: #11161b; --surface: #182028; --well: #10161c; --ink: #eef2f5; --muted: #a6b4c0; --rule: #2d3b48; --timber: #8fb3c4; --burgundy: #e09145; --patina: #4ecdc4; }
 
-    .column { width: min(94vw, clamp(320px, 78vw, 860px)); margin: 0 auto; padding: 6px 0 88px; }
-
-    /* Slightly shorter, wider elevation + Morse KO4WSG wave rings */
-    .mast { padding: 6px 0 2px; }
-    .mast svg { width: 100%; height: auto; aspect-ratio: 780 / 138; display: block; overflow: visible; }
-    .morse-ring {
-      fill: none; stroke: var(--acc2); stroke-width: 1.3;
-      opacity: 0.14; animation: morseBeacon 6.4s steps(1, end) infinite;
+    .house {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+      display: grid;
+      gap: 1.25rem;
     }
-    .morse-ring.m2 { animation-delay: 1.2s; opacity: 0.10; }
-    .morse-ring.m3 { animation-delay: 2.4s; opacity: 0.07; }
-    @keyframes morseBeacon {
-      0%, 6% { opacity: 0.42; stroke-dasharray: 12 4; }
-      7%, 12% { opacity: 0.12; stroke-dasharray: 3 4; }
-      13%, 22% { opacity: 0.38; stroke-dasharray: 12 4; }
-      23%, 35% { opacity: 0.12; stroke-dasharray: 3 4; }
-      36%, 55% { opacity: 0.34; stroke-dasharray: 14 5; }
-      56%, 100% { opacity: 0.10; stroke-dasharray: 3 6; }
+
+    /* Attic */
+    .attic {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--burgundy);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      display: grid;
+      gap: 0.85rem;
     }
-    html.rm .morse-ring { animation: none; opacity: 0.18; stroke-dasharray: 4 5; }
-
-    .welcome { text-align: center; padding: 4px 0 16px; border-bottom: 1px solid color-mix(in srgb, var(--acc) 22%, transparent); }
-    .welcome .motto { font-family: ui-monospace, monospace; font-size: 0.74rem; letter-spacing: 0.18em; color: var(--acc2); text-transform: uppercase; margin-bottom: 4px; }
-    .welcome p { margin: 0 0 10px; font-size: 0.98rem; opacity: 0.92; }
-    .jumps { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
-    .jump-pill { font-size: 0.78rem; padding: 4px 11px; min-height: 30px; text-decoration: none; color: var(--ink); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); border-radius: 999px; }
-
-    .drawer-card { margin-top: 14px; padding: 16px; background: var(--surf); border: 1.5px solid color-mix(in srgb, var(--acc) 65%, transparent); border-radius: var(--rad); }
-    .kit-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--acc2); margin-bottom: 10px; }
-    .band { padding: 22px 0; border-bottom: 1px solid color-mix(in srgb, var(--acc) 20%, transparent); }
-    .band-title { font-size: 0.76rem; letter-spacing: var(--track); text-transform: uppercase; color: var(--acc); margin: 0 0 6px; }
-    .caption { margin: 0; font-size: 0.85rem; opacity: 0.84; }
-
-    .relay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 10px; }
-    .relay-btn { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 8px 6px; font-size: 0.76rem; min-height: 34px; text-align: center; }
-    .relay-btn.active { background: var(--acc); color: var(--bg); font-weight: 700; }
-
-    .room-row { padding: 14px 16px; margin-bottom: calc(8px + var(--gap)); background: color-mix(in srgb, var(--surf) 55%, var(--bg)); }
-    .room-row:nth-child(odd) { border-left: 4px var(--rule) var(--acc); border-bottom: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); margin-right: 10px; }
-    .room-row:nth-child(even) { border-right: 4px var(--rule) var(--acc2); border-bottom: 1px solid color-mix(in srgb, var(--acc2) 45%, transparent); margin-left: 14px; }
-    .room-trigger { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border: none; padding: 0; min-height: 0; text-align: left; }
-    .room-name { font-family: "Iowan Old Style", Georgia, serif; font-size: 1.06rem; font-weight: 600; }
-    .room-preview { font-size: 0.78rem; color: var(--acc2); margin-top: 3px; }
-    .room-drawer { margin-top: 10px; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, var(--acc) 35%, transparent); font-size: 0.88rem; }
-
-    .mailbox-box { padding: 18px; border-radius: var(--rad); background: color-mix(in srgb, var(--surf) 78%, var(--bg)); border-left: 4px var(--rule) var(--acc2); border-bottom: 1px solid color-mix(in srgb, var(--acc2) 40%, transparent); }
-
-    /* Locked PC-001 (no edit controls) + buildable PC-002+ deck */
-    .postcard-stage { margin: 24px 0 12px; }
-    .postcard {
-      position: relative; padding: 30px 26px 24px 32px; overflow: hidden;
-      background: radial-gradient(circle at 92% 14%, color-mix(in srgb, var(--acc2) 14%, transparent), transparent 45%), var(--surf);
-      border: 2px var(--rule) var(--acc); border-radius: var(--rad); box-shadow: var(--shd);
+    .attic-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
-    .postcard::before { content: ""; position: absolute; inset: 8px; pointer-events: none; border: 1px solid color-mix(in srgb, var(--acc2) 42%, transparent); border-radius: calc(var(--rad) - 3px); }
-    .postcard::after { content: "EM85 · -·- --- ·---·-"; position: absolute; top: 14px; right: 20px; font-family: ui-monospace, monospace; font-size: 0.64rem; letter-spacing: 0.14em; color: var(--acc); opacity: 0.62; pointer-events: none; }
-    .postcard-actions { display: flex; flex-wrap: wrap; gap: var(--gap); justify-content: flex-end; margin-top: 14px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--acc) 25%, transparent); }
-    .draft-card { margin-top: 12px; padding: 18px; border: 1.5px dashed color-mix(in srgb, var(--acc2) 65%, transparent); border-radius: var(--rad); background: color-mix(in srgb, var(--surf) 85%, var(--bg)); }
-    .draft-card[data-trim="rail"] { border-style: solid; border-left: 5px solid var(--acc); }
-    .draft-card[data-trim="seal"] { border-style: double; border-width: 3px; }
+    .site-title {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+    }
+    .status-plaque {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-    .row { display: flex; flex-wrap: wrap; gap: var(--gap); margin-top: 10px; }
-    .row input, .row select { flex: 1 1 160px; padding: 8px 10px; background: var(--bg); border: 1px solid color-mix(in srgb, var(--acc) 65%, transparent); border-radius: 6px; }
-    .badge { font-size: 0.72rem; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; opacity: 0.88; }
-    a { color: var(--acc2); }
-    body.continuity-mode [data-requires-internet="true"], body.continuity-mode [data-transport="WEB"] { display: none !important; }
-    body[data-arch-idx="0"]{--bg:#151117;--surf:#1e1720;--ink:#efe4d4;--acc:#cf9652;--acc2:#67b7ad;--rad:10px;--rule:double;--shd:0 12px 28px rgba(0,0,0,0.42);--gap:6px;--track:0.04em;}
-body[data-arch-idx="1"]{--bg:#1e1714;--surf:#2a201b;--ink:#efe4d6;--acc:#c98558;--acc2:#8fa3ad;--rad:2px;--rule:solid;--shd:4px 4px 0 rgba(201,133,85,0.35);--gap:4px;--track:0.14em;}
-body[data-arch-idx="2"]{--bg:#171b20;--surf:#21272f;--ink:#e6ecf2;--acc:#7ca4b8;--acc2:#c49a6c;--rad:0px;--rule:solid;--shd:6px 6px 0 rgba(124,164,184,0.24);--gap:10px;--track:0.08em;}
-body[data-arch-idx="3"]{--bg:#111d29;--surf:#18293a;--ink:#e4edf5;--acc:#65a6c4;--acc2:#b89ab8;--rad:18px;--rule:solid;--shd:0 10px 24px rgba(0,0,0,0.34);--gap:8px;--track:0.02em;}
-body[data-arch-idx="4"]{--bg:#1d1916;--surf:#29231f;--ink:#efe6d8;--acc:#b59b78;--acc2:#7e9aa2;--rad:20px 6px 20px 6px;--rule:solid;--shd:0 8px 20px rgba(0,0,0,0.36);--gap:12px;--track:0.01em;}
-body[data-arch-idx="5"]{--bg:#16181c;--surf:#20242a;--ink:#eae5dc;--acc:#c4a362;--acc2:#8b9bb0;--rad:4px;--rule:double;--shd:inset 0 0 0 1px rgba(196,163,98,0.45);--gap:5px;--track:0.06em;}
-body[data-arch-idx="6"]{--bg:#1f1719;--surf:#2c2023;--ink:#f2e7dc;--acc:#c87d55;--acc2:#76a5ad;--rad:0px;--rule:solid;--shd:6px 6px 0 rgba(200,125,85,0.34);--gap:9px;--track:0.10em;}
-body[data-arch-idx="7"]{--bg:#121820;--surf:#1a2330;--ink:#e3ecf5;--acc:#68b2b8;--acc2:#b994c4;--rad:14px 3px 14px 3px;--rule:dashed;--shd:0 0 18px rgba(104,178,184,0.16);--gap:7px;--track:0.07em;}
-body[data-arch-idx="8"]{--bg:#16191d;--surf:#20252b;--ink:#e3e8ee;--acc:#b58b68;--acc2:#7a95a3;--rad:0px;--rule:solid;--shd:none;--gap:14px;--track:0.16em;}
-body[data-arch-idx="9"]{--bg:#211913;--surf:#2f241c;--ink:#efe3d0;--acc:#c79248;--acc2:#8fa399;--rad:5px;--rule:solid;--shd:4px 4px 0 rgba(0,0,0,0.38);--gap:6px;--track:0.05em;}
-body[data-arch-idx="10"]{--bg:#141021;--surf:#1d172e;--ink:#f0e8f5;--acc:#c98a6b;--acc2:#6fb8bd;--rad:9px;--rule:double;--shd:0 12px 28px rgba(0,0,0,0.48);--gap:8px;--track:0.09em;}
-    @media print { .topbar, button, input, textarea, select { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    button, select {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--rule);
+      background: var(--well);
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button[aria-pressed="true"] {
+      border-color: var(--burgundy);
+      outline: 2px solid color-mix(in srgb, var(--burgundy) 35%, transparent);
+    }
+
+    .horizon {
+      width: 100%;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--well);
+    }
+    .horizon svg { display: block; width: 100%; height: auto; }
+
+    /* Main Floor */
+    .inlay-frame {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--patina);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .room-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .room-card {
+      background: var(--well);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .room-card h2 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+    .room-card p { margin: 0; color: var(--muted); }
+
+    /* Basement: Classifieds & Local Bench */
+    .basement {
+      background: var(--well);
+      border: 1px solid var(--timber);
+      border-top: 3px solid var(--timber);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .basement h2 { margin: 0; font-size: 1.1rem; }
+    .classified-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+    .slip {
+      background: var(--surface);
+      border: 1px dashed var(--rule);
+      border-radius: var(--radius);
+      padding: 0.8rem;
+    }
+    .slip strong { display: block; margin-bottom: 0.25rem; }
+
+    .note-area {
+      width: 100%;
+      min-height: 76px;
+      padding: 0.65rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: grid;
+      gap: 0.35rem;
+    }
   
-/* v5.8 mobile polish */
-.room-trigger { flex-wrap: wrap; row-gap: 6px; }
-.badge { max-width: 100%; overflow-wrap: anywhere; }
-.hero-caption {
-  margin: 6px 0 2px; text-align: center; font-size: 0.88rem;
-  letter-spacing: 0.14em; color: var(--ink); opacity: 0.92;
-}
-.pc-hint { margin: 8px 0 0; font-size: 0.8rem; opacity: 0.78; text-align: right; }
-
+@media print { .topbar, .primary-nav, .controls, button, input, select { display: none !important; } body { background: #fff !important; color: #000 !important; } }
 </style>
+  <link rel="manifest" href="./manifest.webmanifest" />
 </head>
-<body data-arch-idx="0">
-  <header class="topbar" role="region" aria-label="Header">
-    <div class="brand-mark mono">KO4WSG</div>
-    <button type="button" id="ko-arch-btn" title="Click: next theme &middot; Shift+Click: previous">1/11</button>
-    <div class="hdr-right">
-      <button type="button" id="ko-kit-btn" aria-expanded="false">Field Kit</button>
-    </div>
-  </header>
-
-  <div class="column">
-    <section id="ko-field-kit" class="drawer-card" hidden aria-label="Field Kit and Off-Grid Tools">
-      <div class="kit-meta mono">
-        <span id="ko-net-state">OFFLINE-READY &middot; SW CACHE</span>
-        <span id="ko-net-window">NET :00-:05</span>
+<body>
+  <div class="house">
+    <header class="attic" aria-label="Attic controls and horizon">
+      <div class="attic-top">
+        <h1 class="site-title">The Listening Post</h1>
+        <span class="status-plaque">Under Construction · Local First</span>
       </div>
-      <p class="caption">All welcome &middot; love all, serve all. Local-first commons built to stay usable offline.</p>
-      <div class="row">
-        <button type="button" id="ko-a-size">A:100%</button>
-        <button type="button" id="ko-a-hc" aria-pressed="false">HC+</button>
-        <button type="button" id="ko-a-rm" aria-pressed="false">Motion</button>
-        <button type="button" id="ko-continuity-btn" aria-pressed="false">Mesh</button>
-        <button type="button" id="ko-save-local">Save Pack</button>
-        <button type="button" id="ko-dl-json">.JSON</button>
+
+      <div class="controls-row" role="group" aria-label="Display modes">
+        <button type="button" id="btn-bare" aria-pressed="true" title="Minimal high-contrast text for Meshtastic or low-power screens">Bare Bones</button>
+        <button type="button" id="btn-craft" aria-pressed="false" title="Warm joinery, inlay borders, and full house layout">Craft House</button>
+        <select id="theme-pick" aria-label="House inlay palette">
+          <option value="1">200SX Ivory &amp; Burgundy</option>
+          <option value="2">Ellington Patina &amp; Tile</option>
+          <option value="3">Night Watch VFD</option>
+        </select>
       </div>
-      <div id="ko-mesh-cfg" class="row" hidden>
-        <input id="mesh-node-id" type="text" placeholder="Node ID (#0012 · EM85)" />
-        <input id="mesh-hops" type="text" style="max-width:86px;" placeholder="Hops: 3" />
-        <button type="button" id="mesh-save-cfg">Save Mesh</button>
+
+      <div class="horizon">
+        <svg viewBox="0 0 800 110" role="img" aria-label="Mount Pisgah ridge silhouette with Asheville label">
+          <rect width="800" height="110" fill="currentColor" opacity="0.06" />
+          <path d="M0,110 L0,68 Q120,52 240,60 T470,40 Q515,26 555,44 Q670,58 800,52 L800,110 Z" fill="var(--rule)" opacity="0.55" />
+          <path d="M0,110 L0,82 Q190,68 390,78 T800,74 L800,110 Z" fill="var(--surface)" />
+          <line x1="505" y1="32" x2="505" y2="11" stroke="var(--burgundy)" stroke-width="2" />
+          <circle cx="505" cy="10" r="3" fill="var(--amber)" />
+          <text x="24" y="98" font-family="ui-monospace,monospace" font-size="14" letter-spacing="5" fill="var(--ink)">ASHEVILLE</text>
+        </svg>
       </div>
-      <p id="ko-kit-status" class="caption mono" style="margin-top:8px;color:var(--acc2);"></p>
-      <div class="band-title" style="margin-top:14px;">3&times;3 Relay Ladder</div>
-      <div class="relay-grid" id="ko-ladder"></div>
-      <p id="ko-tier-detail" class="caption" style="margin-top:8px;opacity:1;"></p>
-    </section>
+    </header>
 
-    <div class="mast" aria-label="Porch Elevation with Morse KO4WSG Tower">
-      <svg viewBox="0 0 780 138" role="img" aria-label="Wide low-profile house with lattice radio tower emitting Morse KO4WSG">
-        <circle class="morse-ring m3" cx="654" cy="36" r="34" />
-        <circle class="morse-ring m2" cx="654" cy="36" r="24" />
-        <circle class="morse-ring m1" cx="654" cy="36" r="14" />
-        <g stroke="var(--acc2)" stroke-width="1.3" fill="none">
-          <line x1="654" y1="12" x2="654" y2="122" stroke="var(--acc)" stroke-width="2.1" />
-          <line x1="634" y1="122" x2="654" y2="36" />
-          <line x1="674" y1="122" x2="654" y2="36" />
-          <line x1="640" y1="94" x2="668" y2="94" />
-          <line x1="645" y1="68" x2="663" y2="68" />
-        </g>
-        <circle id="beacon-tip" cx="654" cy="11" r="4" fill="var(--acc)" style="cursor:pointer;" />
-        <polygon points="496,52 530,52 536,122 490,122" fill="color-mix(in srgb, var(--acc2) 16%, var(--bg))" stroke="var(--acc2)" stroke-width="1.5" />
-        <rect x="132" y="84" width="404" height="38" fill="var(--surf)" stroke="var(--acc)" stroke-width="1.8" />
-        <polygon points="334,54 88,86 580,86" fill="color-mix(in srgb, var(--acc) 15%, var(--surf))" stroke="var(--acc)" stroke-width="2.1" />
-        <line x1="176" y1="86" x2="176" y2="122" stroke="var(--acc)" stroke-width="1.8" />
-        <line x1="236" y1="86" x2="236" y2="122" stroke="var(--acc)" stroke-width="1.8" />
-        <rect x="306" y="93" width="56" height="20" rx="2" fill="color-mix(in srgb, var(--acc) 36%, transparent)" stroke="var(--acc)" stroke-width="1.3" />
-        <line x1="14" y1="122" x2="766" y2="122" stroke="var(--acc)" stroke-width="2" />
-        
-      </svg>
-      <p id="beacon-readout" class="hero-caption mono">Porch light on &middot; All welcome</p>
-    </div>
+    <main class="inlay-frame">
+      <nav class="room-nav" aria-label="House rooms">
+        <button type="button" class="room-tab" data-room="foyer" aria-pressed="true">The Foyer</button>
+        <button type="button" class="room-tab" data-room="writers" aria-pressed="false">Writers Desk</button>
+        <button type="button" class="room-tab" data-room="postcards" aria-pressed="false">Postcard Rack</button>
+        <button type="button" class="room-tab" data-room="garden" aria-pressed="false">Garden</button>
+        <button type="button" class="room-tab" data-room="parlor" aria-pressed="false">The Parlor</button>
+        <button type="button" class="room-tab" data-room="radio" aria-pressed="false">Radio Bench</button>
+      </nav>
 
-    <div class="welcome">
-      <div class="motto">All welcome &middot; Love all, serve all</div>
-      <p>Step onto the porch&mdash;quiet rooms, neighbor swaps, and off-grid notes without tracking.</p>
-      <div class="jumps mono">
-        <a class="jump-pill" href="#ko-rooms">Rooms</a>
-        <a class="jump-pill" href="#classifieds-broadsheet">Gazette</a>
-        <a class="jump-pill" href="#pc-001">Postcard</a>
-        <a class="jump-pill" href="#mesh-mailbox">Queue</a>
-      </div>
-    </div>
-
-    <section class="band" id="ko-rooms" aria-label="House Rooms">
-      <div class="band-title">House Ledger</div>
-      <p class="caption">Tap any room to expand its quiet check-in and local note.</p>
-      <div style="margin-top:12px;" id="ko-rooms-list"></div>
-    </section>
-
-    <section class="band" id="classifieds-broadsheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div class="band-title" style="margin:0;">Asheville Gazette &middot; Swaps</div>
-        <button type="button" id="bird-egg" title="Quiet local note" aria-label="Quiet local note" style="min-height:24px;padding:2px 8px;font-size:0.75rem;opacity:0.65;">.</button>
-      </div>
-      <div class="row"><label for="classified-input" class="badge">Note</label><input id="classified-input" type="text" placeholder="Loaner node or cat check" /><button type="button" id="add-classified-btn">Post</button></div>
-      <ul id="classified-list" class="mono" style="margin:10px 0 0;padding-left:18px;font-size:0.86rem;"></ul>
-      <p id="egg-toast" class="caption mono" hidden style="margin-top:8px;color:var(--acc2);"></p>
-    </section>
-
-    <section class="postcard-stage" aria-label="PC-001 Keepsake Postcard">
-      <article class="postcard" id="pc-001">
-        <div class="mono" style="display:flex;justify-content:space-between;gap:8px;font-size:0.76rem;color:var(--acc2);">
-          <span>PC-001 &middot; LOCKED</span>
-          <span id="pc-frame-tag">1/11</span>
-        </div>
-        <blockquote id="quote-line" style="margin:14px 0 0;font-size:1.08rem;font-style:italic;">
-          &ldquo;My bet (or rather, my hope) for 2027 is a counterculture movement: more people realizing there’s more to life than working, staring at your phone, and buying things. Let’s get outside and touch seagrass!&rdquo; <cite style="display:block;margin-top:12px;font-style:normal;font-size:0.86rem;opacity:0.9;">&mdash; Shireen Rahimi, marine scientist and National Geographic Explorer · Jennifer Fulford, Author / Editor (JenniferFulford.com)</cite>
-        </blockquote>
-        <div class="postcard-actions">
-          <button type="button" id="pc-expand" aria-expanded="false">Postmark</button>
-          <button type="button" id="pc-new-btn" aria-expanded="false">Draft Next Card</button>
-        </div>
-        <div id="pc-drawer" class="room-drawer mono" hidden>Route: EM85 &rarr; 28801 &middot; Zero PII &middot; Draft Next Card starts a new PC-002+ entry below.</div>
-      </article>
-
-      <section id="pc-deck-builder" class="draft-card" hidden aria-label="Buildable Neighbor Postcards">
-        <div class="band-title">Draft a Neighbor Card (PC-002+)</div>
-        <p class="caption">PC-001 is locked. Build your own card and match its border to your current theme.</p>
-        <div class="row">
-          <input id="draft-quote" type="text" placeholder="Your note or field line..." />
-          <input id="draft-from" type="text" placeholder="From (callsign or name)" />
-          <select id="draft-trim">
-            <option value="plain">Plain border</option>
-            <option value="rail">Left rail</option>
-            <option value="seal">Double seal</option>
-          </select>
-          <button type="button" id="draft-add">Add Card</button>
-        </div>
-        <div id="draft-list" style="margin-top:12px;display:grid;gap:10px;"></div>
+      <section class="room-card" aria-live="polite">
+        <h2 id="room-title">The Foyer</h2>
+        <p id="room-copy">Porch lamp on. Quiet local check-ins with no feeds, no accounts, and no outside trackers.</p>
       </section>
-    </section>
 
-    <section class="band" id="mesh-mailbox">
-      <div class="mailbox-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div class="band-title" style="margin:0;">Neighbor Queue</div>
-          <div class="hdr-right">
-            <button type="button" id="mail-copy" style="min-height:28px;padding:2px 8px;font-size:0.75rem;">Copy</button>
-            <button type="button" id="mail-clear" style="min-height:28px;padding:2px 8px;font-size:0.75rem;">Clear</button>
-          </div>
+      <div>
+        <label for="local-note" style="display:block;margin-bottom:0.35rem;font-size:0.9rem;">Device-local note (stays on this screen)</label>
+        <textarea id="local-note" class="note-area" placeholder="Leave a calm note for this room..."></textarea>
+        <div class="controls-row" style="margin-top:0.5rem;">
+          <button type="button" id="save-note">Save Locally</button>
+          <span id="note-status" style="font-size:0.85rem;color:var(--muted);">Ready</span>
         </div>
-        <p class="caption" style="margin-top:4px;">Local store-and-forward check-ins for all neighbors.</p>
-        <div class="row"><label for="mail-input" class="badge">Drop</label><input id="mail-input" type="text" placeholder="Porch light on &middot; 2 hops" /><button type="button" id="mail-send">Queue</button></div>
-        <ul id="mail-list" class="mono" style="margin:12px 0 0;padding-left:18px;font-size:0.86rem;"></ul>
+      </div>
+    </main>
+
+    <section class="basement" aria-label="Basement classifieds">
+      <h2>Basement · Classifieds &amp; Swaps</h2>
+      <div class="classified-grid">
+        <div class="slip"><strong>Lend · Hand Plane</strong>No. 4 smoothing plane, tuned and oiled. Local porch pickup.</div>
+        <div class="slip"><strong>Swap · Seed Packets</strong>Saved heirloom beans and mountain basil.</div>
+        <div class="slip"><strong>Bench · Mesh Notes</strong>Offline queue format in progress. No live radio transmit from browser.</div>
       </div>
     </section>
+
+    <footer>
+      <div>KO4WSG · No ads · No accounts · Saved only on this device</div>
+      <div data-requires-internet="true">Static build preview · GitHub Pages target</div>
+    </footer>
   </div>
 
   <script>
-  (() => {
-    const P = "ko4wsg_v57_", ARCHS = [["Greene & Greene", "#151117", "#1e1720", "#efe4d4", "#cf9652", "#67b7ad", "10px", "double", "0 12px 28px rgba(0,0,0,0.42)", "6px", "0.04em"], ["Wright", "#1e1714", "#2a201b", "#efe4d6", "#c98558", "#8fa3ad", "2px", "solid", "4px 4px 0 rgba(201,133,85,0.35)", "4px", "0.14em"], ["Schindler", "#171b20", "#21272f", "#e6ecf2", "#7ca4b8", "#c49a6c", "0px", "solid", "6px 6px 0 rgba(124,164,184,0.24)", "10px", "0.08em"], ["Gray", "#111d29", "#18293a", "#e4edf5", "#65a6c4", "#b89ab8", "18px", "solid", "0 10px 24px rgba(0,0,0,0.34)", "8px", "0.02em"], ["Aalto", "#1d1916", "#29231f", "#efe6d8", "#b59b78", "#7e9aa2", "20px 6px 20px 6px", "solid", "0 8px 20px rgba(0,0,0,0.36)", "12px", "0.01em"], ["Scarpa", "#16181c", "#20242a", "#eae5dc", "#c4a362", "#8b9bb0", "4px", "double", "inset 0 0 0 1px rgba(196,163,98,0.45)", "5px", "0.06em"], ["Bo Bardi", "#1f1719", "#2c2023", "#f2e7dc", "#c87d55", "#76a5ad", "0px", "solid", "6px 6px 0 rgba(200,125,85,0.34)", "9px", "0.10em"], ["Goff", "#121820", "#1a2330", "#e3ecf5", "#68b2b8", "#b994c4", "14px 3px 14px 3px", "dashed", "0 0 18px rgba(104,178,184,0.16)", "7px", "0.07em"], ["Ando", "#16191d", "#20252b", "#e3e8ee", "#b58b68", "#7a95a3", "0px", "solid", "none", "14px", "0.16em"], ["Mockbee", "#211913", "#2f241c", "#efe3d0", "#c79248", "#8fa399", "5px", "solid", "4px 4px 0 rgba(0,0,0,0.38)", "6px", "0.05em"], ["Gamble '84", "#141021", "#1d172e", "#f0e8f5", "#c98a6b", "#6fb8bd", "9px", "double", "0 12px 28px rgba(0,0,0,0.48)", "8px", "0.09em"]], TOTAL = ARCHS.length;
-    const SCALES = [1, 1.15, 1.3, 1.45], ROOMS = [["attic", "Attic", "SERIGRAPH", "Field zines, storm sheets, and quiet checklists", "Printable pocket notes and unhurried storm prep.", "Keep a 146.520 MHz simplex card & water note in your bag."], ["bedroom", "Bedroom", "NOCTURNE", "Restorative daylight notes with zero alerts", "A calm room for sleep logs without feeds or pings.", "Dim screens before bed; keep notes on-device."], ["living", "Living Room", "LOOM", "Records, porch talk, and optional playlists", "Listening notes and shared links that step back in Mesh mode.", "External links hide automatically when Mesh is on."], ["kitchen", "Kitchen", "GLAZE", "Bread swaps, pantry extras, and pet keys", "Everyday neighbor favors for everyone in the circle.", "Confirm spare key & feeding notes with a neighbor."], ["garage", "Garage Bench", "SCANLINE", "Loaner nodes, SMA caps, and bench care", "RadioShack bench notes (906.875 MHz \u00b7 WCARS 146.910 -).", "Verify battery health, offset, and PL before TX."], ["kitty", "Kitty Corner", "BESTIARY", "Dusk feeders and indoor cat nook", "Low-glare corner for night-owl notes and feeders.", "Check reserve water & litter; no street addresses."], ["dogs", "Dog Yard", "RIDGE-DEX", "Muddy walks and coarse trail check-ins", "Neighborhood loops and ridge node encounters.", "Log node ID & hop count only (zero PII)."], ["hub", "Continuity Hub", "WIRE-MESH", "9-tier relay ladder & off-grid handoff notes", "How neighbors bridge local hops to HF/sat when lines drop.", "Open the 3x3 relay ladder in Field Kit or right here."]];
-    const TIERS = [["1. Self","Local journal."],["2. Circle","Neighbor hops."],["3. Block","Node Dex."],["4. Town","28801 swaps."],["5. RF","906.875 mesh."],["6. Region","WCARS."],["7. HF","NVIS/Winlink."],["8. Global","Store-forward."],["9. Orbit","Solar/Kp."]];
-    const BEACONS = ["Porch light on · All welcome", "-·- --- ·---·- ·-- ··· --·", "73 de KO4WSG · EM85"];
-    const g = (k) => { try { return localStorage.getItem(P + k); } catch { return null; } };
-    const s = (k, v) => { try { localStorage.setItem(P + k, String(v)); } catch {} };
-    const clr = (k) => { try { localStorage.removeItem(P + k); } catch {} };
-    let si = Number(g("scale_i") || "0") % SCALES.length, hc = g("hc") === "1", rm = g("rm") === "1", cont = g("cont") === "1";
-    let ai = Number(g("arch_i") || "0") % TOTAL, ti = Number(g("tier_i") || "0") % TIERS.length, bi = 0;
-    const kitStatus = document.getElementById("ko-kit-status");
+    (function () {
+      const ROOMS = {
+        foyer: { title: "The Foyer", copy: "Porch lamp on. Quiet local check-ins with no feeds, no accounts, and no outside trackers." },
+        writers: { title: "Writers Desk", copy: "Ruled paper for essays, field notes, and short dispatches that survive low bandwidth." },
+        postcards: { title: "Postcard Rack", copy: "Small keepsake cards built to travel light—full 1-bit studio returning after launch." },
+        garden: { title: "Garden", copy: "Frost dates, embers that fade, and plain-text stones kept without algorithm noise." },
+        parlor: { title: "The Parlor", copy: "Unhurried two-token salon space for conversation and listening." },
+        radio: { title: "Radio Bench", copy: "Under construction: Meshtastic and simplex checklists only; no simulated live TX." }
+      };
 
-    const apply = () => {
-      document.documentElement.style.setProperty("--scale", String(SCALES[si]));
-      const aSize = document.getElementById("ko-a-size"); if (aSize) aSize.textContent = "A:" + Math.round(SCALES[si] * 100) + "%";
-      document.documentElement.classList.toggle("hc", hc); document.getElementById("ko-a-hc")?.setAttribute("aria-pressed", String(hc));
-      document.documentElement.classList.toggle("rm", rm); document.getElementById("ko-a-rm")?.setAttribute("aria-pressed", String(rm));
-      document.body.classList.toggle("continuity-mode", cont); document.getElementById("ko-continuity-btn")?.setAttribute("aria-pressed", String(cont));
-      const mCfg = document.getElementById("ko-mesh-cfg"); if (mCfg) mCfg.hidden = !cont;
-      document.body.setAttribute("data-arch-idx", String(ai));
-      const ab = document.getElementById("ko-arch-btn"); if (ab) ab.textContent = (ai + 1) + "/" + TOTAL;
-      const ft = document.getElementById("pc-frame-tag"); if (ft) ft.textContent = (ai + 1) + "/" + TOTAL;
-    };
+      const html = document.documentElement;
+      const btnBare = document.getElementById("btn-bare");
+      const btnCraft = document.getElementById("btn-craft");
+      const themePick = document.getElementById("theme-pick");
+      const roomTitle = document.getElementById("room-title");
+      const roomCopy = document.getElementById("room-copy");
+      const noteInput = document.getElementById("local-note");
+      const noteStatus = document.getElementById("note-status");
+      let activeRoom = "foyer";
 
-    document.getElementById("ko-kit-btn")?.addEventListener("click", (e) => { const d = document.getElementById("ko-field-kit"); if (!d) return; d.hidden = !d.hidden; e.currentTarget.setAttribute("aria-expanded", String(!d.hidden)); });
-    document.getElementById("ko-a-size")?.addEventListener("click", () => { si = (si + 1) % SCALES.length; s("scale_i", si); apply(); });
-    document.getElementById("ko-a-hc")?.addEventListener("click", () => { hc = !hc; s("hc", hc ? "1" : "0"); apply(); });
-    document.getElementById("ko-a-rm")?.addEventListener("click", () => { rm = !rm; s("rm", rm ? "1" : "0"); apply(); });
-    document.getElementById("ko-continuity-btn")?.addEventListener("click", () => { cont = !cont; s("cont", cont ? "1" : "0"); apply(); });
-    document.getElementById("ko-arch-btn")?.addEventListener("click", (e) => { ai = e.shiftKey ? (ai + TOTAL - 1) % TOTAL : (ai + 1) % TOTAL; s("arch_i", ai); apply(); });
+      function setMode(mode) {
+        html.dataset.mode = mode;
+        btnBare.setAttribute("aria-pressed", String(mode === "bare"));
+        btnCraft.setAttribute("aria-pressed", String(mode === "craft"));
+        try { localStorage.setItem("ko_mode", mode); } catch (_) {}
+      }
 
-    const beaconTip = document.getElementById("beacon-tip"), beaconReadout = document.getElementById("beacon-readout");
-    beaconTip?.addEventListener("click", () => { bi = (bi + 1) % BEACONS.length; if (beaconReadout) beaconReadout.textContent = BEACONS[bi]; });
+      function setRoom(room) {
+        if (!ROOMS[room]) return;
+        activeRoom = room;
+        roomTitle.textContent = ROOMS[room].title;
+        roomCopy.textContent = ROOMS[room].copy;
+        document.querySelectorAll(".room-tab").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.room === room));
+        });
+        try { noteInput.value = localStorage.getItem("ko_note_" + room) || ""; } catch (_) {}
+      }
 
-    const mNode = document.getElementById("mesh-node-id"), mHops = document.getElementById("mesh-hops");
-    if (mNode) mNode.value = g("mesh_node") || "#0012 · EM85"; if (mHops) mHops.value = g("mesh_hops") || "3";
-    document.getElementById("mesh-save-cfg")?.addEventListener("click", () => { s("mesh_node", (mNode?.value || "").trim() || "#0012 · EM85"); s("mesh_hops", (mHops?.value || "").trim() || "3"); if (kitStatus) kitStatus.textContent = "Saved mesh config locally."; });
+      btnBare.addEventListener("click", () => setMode("bare"));
+      btnCraft.addEventListener("click", () => setMode("craft"));
+      themePick.addEventListener("change", () => {
+        html.dataset.theme = themePick.value;
+        setMode("craft");
+        try { localStorage.setItem("ko_theme", themePick.value); } catch (_) {}
+      });
 
-    const roomsEl = document.getElementById("ko-rooms-list");
-    if (roomsEl) {
-      ROOMS.forEach(([id, title, motif, preview, body, checklist]) => {
-        const row = document.createElement("article"); row.className = "room-row";
-        const trigger = document.createElement("button"); trigger.type = "button"; trigger.className = "room-trigger"; trigger.setAttribute("aria-expanded", "false");
-        const nameEl = document.createElement("span"); nameEl.className = "room-name"; nameEl.textContent = title;
-        const motifEl = document.createElement("span"); motifEl.className = "badge"; motifEl.textContent = motif;
-        trigger.append(nameEl, motifEl);
-        const prevEl = document.createElement("div"); prevEl.className = "room-preview"; prevEl.textContent = preview;
-        const drawer = document.createElement("div"); drawer.className = "room-drawer"; drawer.hidden = true;
-        const p1 = document.createElement("p"); p1.style.margin = "0 0 6px"; p1.textContent = body;
-        const p2 = document.createElement("p"); p2.className = "mono"; p2.style.cssText = "margin:0 0 8px;font-size:0.8rem;opacity:0.85;"; p2.textContent = checklist;
-        const noteKey = "room_" + id, ta = document.createElement("textarea");
-        ta.rows = 2; ta.placeholder = "Local room note..."; ta.value = g(noteKey) || "";
-        ta.style.cssText = "width:100%;background:var(--bg);border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:6px;padding:6px 8px;";
-        const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.textContent = "Save Note"; saveBtn.style.marginTop = "6px";
-        const saved = document.createElement("span"); saved.className = "mono"; saved.style.cssText = "margin-left:8px;font-size:0.78rem;color:var(--acc2);";
-        saveBtn.addEventListener("click", () => { s(noteKey, ta.value); saved.textContent = "Saved"; });
-        drawer.append(p1, p2, ta, saveBtn, saved);
-        if (id === "living") {
-          const webSpan = document.createElement("span"); webSpan.setAttribute("data-requires-internet", "true"); webSpan.setAttribute("data-transport", "WEB"); webSpan.style.cssText = "display:block;margin-top:8px;";
-          const a1 = document.createElement("a"); a1.href = "https://www.youtube.com/playlist?list=PLOEhb1D6bmqU"; a1.target = "_blank"; a1.rel = "noopener noreferrer"; a1.setAttribute("data-requires-internet", "true"); a1.textContent = "Playlist";
-          const a2 = document.createElement("a"); a2.href = "https://www.youtube.com/@lionheartube"; a2.target = "_blank"; a2.rel = "noopener noreferrer"; a2.setAttribute("data-requires-internet", "true"); a2.textContent = "@lionheartube";
-          webSpan.append(a1, " · ", a2); drawer.appendChild(webSpan);
+      document.querySelectorAll(".room-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setRoom(btn.dataset.room));
+      });
+
+      document.getElementById("save-note").addEventListener("click", () => {
+        try {
+          localStorage.setItem("ko_note_" + activeRoom, noteInput.value);
+          noteStatus.textContent = "Saved locally";
+        } catch (_) {
+          noteStatus.textContent = "Storage unavailable";
         }
-        if (id === "hub") {
-          const miniGrid = document.createElement("div"); miniGrid.className = "relay-grid";
-          TIERS.forEach(([label], idx) => {
-            const b = document.createElement("button"); b.type = "button"; b.className = "relay-btn" + (idx === ti ? " active" : ""); b.textContent = label;
-            b.addEventListener("click", () => { ti = idx; s("tier_i", ti); renderLadder(); });
-            miniGrid.appendChild(b);
-          });
-          drawer.appendChild(miniGrid);
-        }
-        trigger.addEventListener("click", () => { drawer.hidden = !drawer.hidden; trigger.setAttribute("aria-expanded", String(!drawer.hidden)); });
-        row.append(trigger, prevEl, drawer); roomsEl.appendChild(row);
       });
-    }
 
-    const ladder = document.getElementById("ko-ladder"), tierDetail = document.getElementById("ko-tier-detail");
-    const renderLadder = () => {
-      if (!ladder) return; ladder.textContent = "";
-      TIERS.forEach(([label, desc], idx) => {
-        const btn = document.createElement("button"); btn.type = "button"; btn.className = "relay-btn" + (idx === ti ? " active" : ""); btn.textContent = label;
-        btn.addEventListener("click", () => { ti = idx; s("tier_i", ti); renderLadder(); }); ladder.appendChild(btn);
-      });
-      if (tierDetail) tierDetail.textContent = TIERS[ti][1];
-    };
-
-    const bindList = (key, inputId, btnId, listId, seed, clearId, copyId) => {
-      const list = document.getElementById(listId), input = document.getElementById(inputId), btn = document.getElementById(btnId);
-      let items = seed; try { const raw = JSON.parse(g(key) || "null"); if (Array.isArray(raw) && raw.length) items = raw; } catch {}
-      const draw = () => { if (!list) return; list.textContent = ""; items.slice(0, 10).forEach((t) => { const li = document.createElement("li"); li.textContent = t; list.appendChild(li); }); };
-      btn?.addEventListener("click", () => { const v = (input?.value || "").trim(); if (!v) return; items = [v, ...items]; s(key, JSON.stringify(items)); if (input) input.value = ""; draw(); });
-      if (clearId) document.getElementById(clearId)?.addEventListener("click", () => { items = []; clr(key); draw(); });
-      if (copyId) document.getElementById(copyId)?.addEventListener("click", () => { navigator.clipboard?.writeText(items.join("\n")).catch(() => {}); });
-      draw();
-    };
-    bindList("mail", "mail-input", "mail-send", "mail-list", ["Commons: porch light on · 2 hops"], "mail-clear", "mail-copy");
-    bindList("gaz", "classified-input", "add-classified-btn", "classified-list", ["Loaner node on bench · Asheville"], null, null);
-
-    document.getElementById("pc-expand")?.addEventListener("click", (e) => { const dr = document.getElementById("pc-drawer"); if (!dr) return; dr.hidden = !dr.hidden; e.currentTarget.setAttribute("aria-expanded", String(!dr.hidden)); });
-
-    const newBtn = document.getElementById("pc-new-btn"), builder = document.getElementById("pc-deck-builder");
-    const dQuote = document.getElementById("draft-quote"), dFrom = document.getElementById("draft-from"), dTrim = document.getElementById("draft-trim"), dList = document.getElementById("draft-list");
-    let deck = []; try { deck = JSON.parse(g("deck") || "[]"); } catch {}
-    const renderDeck = () => {
-      if (!dList) return; dList.textContent = "";
-      deck.forEach((c, i) => {
-        const el = document.createElement("article"); el.className = "draft-card"; el.setAttribute("data-trim", c.trim || "plain");
-        const h = document.createElement("div"); h.className = "mono"; h.style.cssText = "display:flex;justify-content:space-between;font-size:0.74rem;color:var(--acc2);"; h.textContent = "PC-00" + (i + 2) + " · " + (c.from || "NEIGHBOR");
-        const p = document.createElement("p"); p.style.cssText = "margin:8px 0 0;font-style:italic;"; p.textContent = "“" + c.quote + "”";
-        el.append(h, p); dList.appendChild(el);
-      });
-    };
-    renderDeck();
-    newBtn?.addEventListener("click", () => { if (!builder) return; builder.hidden = !builder.hidden; newBtn.setAttribute("aria-expanded", String(!builder.hidden)); });
-    document.getElementById("draft-add")?.addEventListener("click", () => {
-      const q = (dQuote?.value || "").trim(); if (!q) return;
-      deck.unshift({ quote: q, from: (dFrom?.value || "").trim() || "EM85", trim: dTrim?.value || "plain" });
-      s("deck", JSON.stringify(deck.slice(0, 12))); if (dQuote) dQuote.value = ""; renderDeck();
-    });
-
-    const buildPack = () => ({ callsign: "KO4WSG", grid: "EM85", zip: "28801", savedAt: new Date().toISOString(), themeIdx: String(ai), deck, mail: JSON.parse(g("mail") || "[]"), gazette: JSON.parse(g("gaz") || "[]") });
-    document.getElementById("ko-save-local")?.addEventListener("click", () => { s("offgrid_pack", JSON.stringify(buildPack())); if (kitStatus) kitStatus.textContent = "Saved local snapshot."; });
-    document.getElementById("ko-dl-json")?.addEventListener("click", () => { const blob = new Blob([JSON.stringify(buildPack(), null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "ko4wsg-offgrid-pack.json"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); if (kitStatus) kitStatus.textContent = "Downloaded ko4wsg-offgrid-pack.json."; });
-
-    document.getElementById("bird-egg")?.addEventListener("click", () => { const t = document.getElementById("egg-toast"); if (!t) return; t.hidden = false; t.textContent = "Go birds. - Meryl & Reese (local)."; });
-
-    const netState = document.getElementById("ko-net-state");
-    const syncNet = () => { const on = navigator.onLine; if (netState) netState.textContent = on ? "OFFLINE-READY · SW CACHE" : "OFFLINE MODE · LOCAL ONLY"; };
-    window.addEventListener("online", syncNet); window.addEventListener("offline", syncNet); syncNet();
-
-    const netEl = document.getElementById("ko-net-window");
-    const updNet = () => { if (!netEl) return; const m = new Date().getMinutes() % 60; netEl.textContent = m < 5 ? "NET :00-:05 LIVE" : "NET -" + ((60 - m) % 60) + "m"; };
-    updNet(); setInterval(updNet, 30000); apply(); renderLadder();
-  })();
+      try {
+        const savedTheme = localStorage.getItem("ko_theme");
+        if (savedTheme) { themePick.value = savedTheme; html.dataset.theme = savedTheme; }
+        const savedMode = localStorage.getItem("ko_mode");
+        setMode(savedMode === "craft" ? "craft" : "bare");
+      } catch (_) { setMode("bare"); }
+      setRoom("foyer");
+    })();
   </script>
+<section id="mesh-bench" aria-label="Bare-bones packet bench" style="margin-top:0.9rem;border:1px solid var(--rule,#555);padding:0.85rem;">
+  <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+    <strong>Seed Dispatch (Local + Queue)</strong>
+    <span id="pkt-bytes" style="font-family:ui-monospace,monospace;font-size:0.85rem;">0 / 200B</span>
+  </div>
+  <label for="pkt-in" style="display:block;margin-top:0.45rem;font-size:0.9rem;">Message or incoming JSON packet</label>
+  <textarea id="pkt-in" rows="3" style="width:100%;margin-top:0.25rem;" placeholder='Type a short note or paste {"id":"abc123","room":"foyer","body":"Porch light on"}'></textarea>
+  <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem;">
+    <button type="button" id="pkt-send">Queue Packet</button>
+    <button type="button" id="pkt-recv">Receive / Parse</button>
+    <button type="button" id="pkt-relay">Mark Relayed</button>
+    <button type="button" id="pkt-export">Copy Seed Pack</button>
+  </div>
+  <pre id="pkt-log" style="margin-top:0.6rem;padding:0.55rem;border:1px solid var(--rule,#555);white-space:pre-wrap;font-size:0.82rem;max-height:180px;overflow:auto;">No packets in local bench yet.</pre>
+</section>
+<script>
+(function () {
+  const KEY = "ko_seed_packets_v1";
+  const inp = document.getElementById("pkt-in");
+  const bytesEl = document.getElementById("pkt-bytes");
+  const logEl = document.getElementById("pkt-log");
+  if (!inp || !bytesEl || !logEl) return;
+
+  const enc = new TextEncoder();
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { return []; } };
+  const save = (list) => { try { localStorage.setItem(KEY, JSON.stringify(list.slice(-40))); } catch (_) {} };
+  const render = () => {
+    const list = load();
+    const b = enc.encode(inp.value || "").length;
+    bytesEl.textContent = b + " / 200B" + (b > 200 ? " (split)" : "");
+    logEl.textContent = list.length
+      ? list.slice().reverse().map(p => `[${p.state}] ${p.id} · ${p.room}: ${p.body}`).join("\n")
+      : "No packets in local bench yet.";
+  };
+  const id = () => Math.random().toString(36).slice(2, 8);
+  const room = () => (document.querySelector('.room-tab[aria-pressed="true"]')?.dataset.room) || "foyer";
+
+  inp.addEventListener("input", render);
+  document.getElementById("pkt-send")?.addEventListener("click", () => {
+    const raw = (inp.value || "").trim();
+    if (!raw) return;
+    const list = load();
+    list.push({ id: id(), ts: Math.floor(Date.now() / 1000), room: room(), state: "QUEUED", body: raw });
+    save(list); inp.value = ""; render();
+  });
+  document.getElementById("pkt-recv")?.addEventListener("click", () => {
+    const raw = (inp.value || "").trim();
+    if (!raw) return;
+    let pkt = { id: id(), ts: Math.floor(Date.now() / 1000), room: room(), state: "RECEIVED", body: raw };
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.body === "string") {
+        pkt = { id: String(parsed.id || id()), ts: Number(parsed.ts || Math.floor(Date.now() / 1000)), room: String(parsed.room || room()), state: "RECEIVED", body: parsed.body };
+      }
+    } catch (_) {}
+    const list = load(); list.push(pkt); save(list); render();
+  });
+  document.getElementById("pkt-relay")?.addEventListener("click", () => {
+    const list = load();
+    if (!list.length) return;
+    list[list.length - 1].state = "RELAYED";
+    save(list); render();
+  });
+  document.getElementById("pkt-export")?.addEventListener("click", () => {
+    const pack = JSON.stringify({ kind: "ko4wsg-seed-v1", exportedAt: new Date().toISOString(), packets: load() }, null, 2);
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(pack).catch(() => {});
+    inp.value = pack; render();
+  });
+  render();
+})();
+</script>
   <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
