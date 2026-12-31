@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The newspaper, coming soon</title><style>
+*{box-sizing:border-box}body{margin:0;background:#14202b;color:#1c150d;font:1rem/1.5 "Avenir Next","Segoe UI",Verdana,sans-serif}
+main{max-width:760px;margin:0 auto;padding:21px 21px 34px;background:#f3e9d2}
+a{color:inherit}.back{display:inline-block;padding:13px 0;font-size:.9rem}
+header{text-align:center;border-top:5px double;border-bottom:5px double;padding:13px 0;margin:8px 0 34px}
+header p{margin:0;letter-spacing:.06em}
+h1{margin:8px 0;font:400 clamp(46px,14vw,108px)/1.05 "Goudy Old Style",Cochin,"Hoefler Text",Baskerville,Georgia,serif}
+h1,h2{text-wrap:balance}.end{margin:34px 0 0;text-align:center}h2{margin:0 0 8px;font:600 1.2rem/1.3 Futura,"Century Gothic","Avenir Next",sans-serif}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px 0}.cols section{padding:0 21px}.cols section:nth-child(odd){padding-left:0;border-right:1px solid}.cols section:nth-child(even){padding-right:0}
+p{margin:0 0 13px;text-wrap:pretty}
+.box{border:3px solid;outline:1px solid;outline-offset:-10px;padding:34px 34px 21px;margin:0 0 34px;text-align:center}.box p{font-size:1.2rem;line-height:1.5}
+.in{text-align:center;margin:0 0 34px;padding:0 0 13px;border-bottom:5px double}.in div{display:grid;grid-template-columns:1fr 1fr}.in p{line-height:1.7}.want{border-top:5px double;margin-top:34px;padding-top:21px;text-align:center}
+@media(max-width:620px){.in div{grid-template-columns:1fr}.in p{margin:0}.cols{grid-template-columns:1fr;gap:21px}.cols section,.cols section:nth-child(n){padding:0 0 13px;border-right:0;border-bottom:1px solid}.cols section:last-child{border-bottom:0}.box{padding:34px 21px 21px}}
+html{font-size:20px}h1,h2,p{overflow-wrap:anywhere}
+html[data-plain] body,html[data-contrast] body{background:#fff8e7;color:#000}html[data-plain] main,html[data-contrast] main{background:#fff8e7}
+html[data-plain] body *{font-family:Verdana,"DejaVu Sans",Tahoma,sans-serif}html[data-plain] h1{font-size:1.5rem;font-weight:700}html[data-plain] h2{font-size:1.25rem;font-weight:700}html[data-plain] :is(header,.box,.in,.want,.end){text-align:left}html[data-plain] :is(.cols,.in div){display:block}html[data-plain] .cols section:nth-child(n){padding:0 0 13px;border:0}html[data-plain] .box{border:2px solid;outline:0;padding:21px}html[data-plain] .box p{font-size:1rem}
+</style><script>"use strict";const set=(k,d)=>{try{return JSON.parse(localStorage.getItem('ell-'+k))??d}catch{return d}},R=document.documentElement;R.style.fontSize=([17,20,24,29][set('size',1)]||20)+'px';R.toggleAttribute('data-plain',set('plain',false)===true);R.toggleAttribute('data-contrast',set('contrast',false)===true)</script></head><body><main>
+<a class="back" href="index.html">Back to the house</a>
+<header><p>The Listening Post presents</p><h1>Coming Soon</h1><p>A newspaper for our town</p></header>
+<div class="box"><h2>The only place here with money</h2><p>Nothing else in the house is for sale. Every paid notice will be marked as paid.</p></div>
+<div class="in"><h2>In the pages</h2><div><p>News of the day<br>Good news<br>Letters to the editor<br>In memory</p><p>Personals<br>Comics by neighbors<br>Recipes<br>A crossword</p></div></div>
+<div class="cols">
+<section><h2>All the news that is ours</h2><p>What happened here today, in plain words. If somebody caught a very good fish, that is news too.</p></section>
+<section><h2>Where we heard it</h2><p>Every story will say where it came from. A person will check it before it runs.</p></section>
+<section><h2>Reporters wanted</h2><p>Someday we will need people who like to ask questions and get the answer right. That could be you.</p></section>
+<section><h2>Read out loud</h2><p>We want the radio in the Tower to read you the news of the day.</p></section>
+<section><h2>Classifieds</h2><p>Buy, sell, trade, hire and help. Local businesses will have a page of their own.</p></section>
+<section><h2>Bring a friend, pay less</h2><p>The more businesses that join, the lower the price goes for every one of them.</p></section>
+<section><h2>Pay once, and that is all</h2><p>One payment at a time, handled by an outside payment company. We will not see your card, and we will not keep it.</p></section>
+<section><h2>Kept by neighbors</h2><p>Neighbors will look after the paper together. The bad gets hidden. The good is not for one person to erase.</p></section>
+</div>
+<div class="want"><h2>Not open yet</h2><p>This is the first plan, and it may change. We are not taking any money today.</p></div>
+<p class="end">30</p>
+</main></body></html>
