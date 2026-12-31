@@ -475,6 +475,7 @@
       color: var(--accent-2);
     }
   </style>
+<link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
   <div class="shell">
@@ -854,5 +855,6 @@
       render();
     })();
   </script>
+<script>if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('./sw.js').catch(()=>{})}</script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
-  "name": "KO4WSG — The Listening Post",
-  "short_name": "KO4WSG",
-  "start_url": "./index.html",
+  "name": "KO4WSG The Cozy House",
+  "short_name": "Cozy House",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#111614",
-  "theme_color": "#245c44"
+  "background_color": "#0f111c",
+  "theme_color": "#0f111c"
 }
