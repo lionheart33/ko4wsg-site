@@ -284,3 +284,15 @@ html[data-motion="still"] *::after {
 .cue-patina { color: #4db6ac; }
 .cue-stamp { color: #c45d3b; }
 .morse-pip[data-state="on"] { background: #e5a93c; box-shadow: 0 0 0 2px rgba(229,169,60,0.25); }
+/* SIMPLE_THEME_TOGGLE_LOCK_V1 */
+.theme-toggle, #theme-toggle, #theme-btn {
+  min-width: 84px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* AREA2_ROLE_JOINERY_V1 */
+.house { max-width: 960px; margin: 0 auto; }
+.attic-top, .controls-row, .room-nav { justify-content: center; }
+.intro-pill { max-width: 60ch; margin: 0.5rem auto 0; text-align: center; }
+.theme-toggle, #theme-toggle, #theme-btn { min-width: 84px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-mode="bare" data-theme="1">
+<html lang="en" data-mode="standard" data-theme="1">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -188,28 +188,34 @@
       display: grid;
       gap: 0.35rem;
     }
-  </style>
+  
+@media print { .controls-row, .room-nav, button { display: none; } }
+</style>
+  <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
   <div class="house">
-    <header class="attic" aria-label="Attic controls and horizon">
+    <header class="attic" aria-label="The Listening Post masthead and horizon">
       <div class="attic-top">
         <h1 class="site-title">The Listening Post</h1>
-        <span class="status-plaque">Under Construction · Local First</span>
+        <p class="mission">A quiet home off the noisy web—built for privacy, real craft, and staying connected when the outside drops.</p>
+        <details id="intro-drawer" class="intro-pill">
+          <summary id="intro-summary">New here? What is this place? ▾</summary>
+          <div class="intro-body">
+            <p>No ads. No feeds. No tracking. A calm neighborhood place for stories, swaps, notes, and local radio—built to stay readable offline.</p>
+            <p>Notes stay on this device unless you choose to save or share a backup file.</p>
+          </div>
+        </details>
       </div>
 
-      <div class="controls-row" role="group" aria-label="Display modes">
-        <button type="button" id="btn-bare" aria-pressed="true" title="Minimal high-contrast text for Meshtastic or low-power screens">Bare Bones</button>
-        <button type="button" id="btn-craft" aria-pressed="false" title="Warm joinery, inlay borders, and full house layout">Craft House</button>
-        <select id="theme-pick" aria-label="House inlay palette">
-          <option value="1">200SX Ivory &amp; Burgundy</option>
-          <option value="2">Ellington Patina &amp; Tile</option>
-          <option value="3">Night Watch VFD</option>
-        </select>
+      <div class="controls-row" role="group" aria-label="Display and theme controls">
+        <button type="button" id="theme-toggle" class="theme-toggle" title="Cycle house theme (Shift+Click for previous)">01/11</button>
+        <button type="button" id="btn-craft" aria-pressed="true" title="Full Craftsman layout and room styling">Craft House</button>
+        <button type="button" id="btn-bare" aria-pressed="false" title="Minimal high-contrast text for low-power screens">Bare Bones</button>
       </div>
 
       <div class="horizon">
-        <svg viewBox="0 0 800 110" role="img" aria-label="Mount Pisgah ridge silhouette with Asheville label">
+        <svg viewBox="0 0 800 110" role="img" aria-label="Mount Pisgah ridge silhouette">
           <rect width="800" height="110" fill="currentColor" opacity="0.06" />
           <path d="M0,110 L0,68 Q120,52 240,60 T470,40 Q515,26 555,44 Q670,58 800,52 L800,110 Z" fill="var(--rule)" opacity="0.55" />
           <path d="M0,110 L0,82 Q190,68 390,78 T800,74 L800,110 Z" fill="var(--surface)" />
@@ -232,38 +238,30 @@
 
       <section class="room-card" aria-live="polite">
         <h2 id="room-title">The Foyer</h2>
-        <p id="room-copy">Porch lamp on. Quiet local check-ins with no feeds, no accounts, and no outside trackers.</p>
+        <p id="room-copy">Step inside. Leave a quiet note that stays on this device.</p>
       </section>
 
       <div>
-        <label for="local-note" style="display:block;margin-bottom:0.35rem;font-size:0.9rem;">Device-local note (stays on this screen)</label>
-        <textarea id="local-note" class="note-area" placeholder="Leave a calm note for this room..."></textarea>
+        <label for="local-note" style="display:block;margin-bottom:0.35rem;font-size:0.9rem;">Note for this room (saved on this device)</label>
+        <textarea id="local-note" class="note-area" placeholder="Write a short note..."></textarea>
         <div class="controls-row" style="margin-top:0.5rem;">
-          <button type="button" id="save-note">Save Locally</button>
+          <button type="button" id="save-note">Save Here</button>
           <span id="note-status" style="font-size:0.85rem;color:var(--muted);">Ready</span>
         </div>
       </div>
-    <section id="neighborhood-additions" aria-label="Neighborhood additions" class="additions-shelf">
-  <div class="additions-head">
-    <h2>Additions</h2>
-    <p class="additions-note">New rooms built onto the house as the town grows.</p>
-  </div>
-  <div id="additions-grid" class="additions-grid" role="list"></div>
-</section>
-</main>
 
-    <section class="basement" aria-label="Basement classifieds">
-      <h2>Basement · Classifieds &amp; Swaps</h2>
-      <div class="classified-grid">
-        <div class="slip"><strong>Lend · Hand Plane</strong>No. 4 smoothing plane, tuned and oiled. Local porch pickup.</div>
-        <div class="slip"><strong>Swap · Seed Packets</strong>Saved heirloom beans and mountain basil.</div>
-        <div class="slip"><strong>Bench · Mesh Notes</strong>Offline queue format in progress. No live radio transmit from browser.</div>
-      </div>
-    </section>
+      <section id="neighborhood-additions" aria-label="Neighborhood additions" class="additions-shelf">
+        <div class="additions-head">
+          <h2>Additions</h2>
+          <p class="additions-note">New rooms built onto the house as the town grows.</p>
+        </div>
+        <div id="additions-grid" class="additions-grid" role="list"></div>
+      </section>
+    </main>
 
     <footer>
       <div>KO4WSG · No ads · No accounts · Saved only on this device</div>
-      <div data-requires-internet="true">Static build preview · GitHub Pages target</div>
+      <div data-requires-internet="true">Local build · Device only</div>
     </footer>
   </div>
 
@@ -338,16 +336,16 @@
   </script>
 <section id="mesh-bench" aria-label="Bare-bones packet bench" style="margin-top:0.9rem;border:1px solid var(--rule,#555);padding:0.85rem;">
   <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-    <strong>Seed Dispatch (Local + Queue)</strong>
+    <strong>Local Note Bench (No Broadcast)</strong>
     <span id="pkt-bytes" style="font-family:ui-monospace,monospace;font-size:0.85rem;">0 / 200B</span>
   </div>
   <label for="pkt-in" style="display:block;margin-top:0.45rem;font-size:0.9rem;">Message or incoming JSON packet</label>
   <textarea id="pkt-in" rows="3" style="width:100%;margin-top:0.25rem;" placeholder='Type a short note or paste {"id":"abc123","room":"foyer","body":"Porch light on"}'></textarea>
   <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem;">
-    <button type="button" id="pkt-send">Queue Packet</button>
+    <button type="button" id="pkt-send">Hold Local Draft</button>
     <button type="button" id="pkt-recv">Receive / Parse</button>
-    <button type="button" id="pkt-relay">Mark Relayed</button>
-    <button type="button" id="pkt-export">Copy Seed Pack</button>
+    <button type="button" id="pkt-relay">Mark Handed Off</button>
+    <button type="button" id="pkt-export">Copy Local Text</button>
   </div>
   <pre id="pkt-log" style="margin-top:0.6rem;padding:0.55rem;border:1px solid var(--rule,#555);white-space:pre-wrap;font-size:0.82rem;max-height:180px;overflow:auto;">No packets in local bench yet.</pre>
 </section>
@@ -406,6 +404,13 @@
   });
   render();
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

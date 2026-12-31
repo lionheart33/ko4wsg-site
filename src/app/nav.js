@@ -457,3 +457,36 @@
   }
   document.addEventListener('DOMContentLoaded', init);
 })();
+// SIMPLE_THEME_TOGGLE_V1
+(() => {
+  const THEMES = [
+    "datsun-81", "greene", "taliesin", "ronchamp", "eileen-gray",
+    "aalto", "black-mtn-48", "scarpa", "blue-ridge-fog", "arcosanti", "phosphor-p31"
+  ];
+  const KEY = "ko4wsg_theme_idx_v1";
+  function applyTheme(idx) {
+    const safe = ((idx % THEMES.length) + THEMES.length) % THEMES.length;
+    const id = THEMES[safe];
+    document.documentElement.setAttribute("data-theme", id);
+    document.body && document.body.setAttribute("data-theme", String(safe + 1));
+    const btn = document.getElementById("theme-toggle") || document.getElementById("theme-btn");
+    if (btn) btn.textContent = String(safe + 1).padStart(2, "0") + "/" + THEMES.length;
+    try { localStorage.setItem(KEY, String(safe)); } catch {}
+    return safe;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    let idx = 0;
+    try { idx = parseInt(localStorage.getItem(KEY) || "0", 10) || 0; } catch {}
+    idx = applyTheme(idx);
+    const btn = document.getElementById("theme-toggle") || document.getElementById("theme-btn");
+    if (btn) {
+      btn.addEventListener("click", (e) => {
+        idx = applyTheme(idx + (e.shiftKey ? -1 : 1));
+      });
+    }
+    const prev = document.getElementById("theme-prev");
+    const next = document.getElementById("theme-next");
+    if (prev) prev.addEventListener("click", () => { idx = applyTheme(idx - 1); });
+    if (next) next.addEventListener("click", () => { idx = applyTheme(idx + 1); });
+  });
+})();
