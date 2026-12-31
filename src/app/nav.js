@@ -451,5 +451,9 @@
     renderRoom(PREFS.room);
   }
 
+  // ADDITIONS_INIT_HOOK_V1
+  if (typeof renderAdditionsShelf === 'function' && Array.isArray(PACK.additions)) {
+    renderAdditionsShelf(PACK.additions);
+  }
   document.addEventListener('DOMContentLoaded', init);
 })();

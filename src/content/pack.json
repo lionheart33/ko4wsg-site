@@ -266,5 +266,25 @@
       "Reese"
     ],
     "storage": "local-only"
-  }
+  },
+  "additions": [
+    {
+      "id": "playground",
+      "label": "Playground",
+      "kind": "commons",
+      "note": "Shade benches, swing notes, and kid-safe trail markers."
+    },
+    {
+      "id": "coffee-house",
+      "label": "Coffee House",
+      "kind": "gathering",
+      "note": "Morning check-ins, local roast swaps, and quiet tables."
+    },
+    {
+      "id": "art-gallery",
+      "label": "Art Gallery",
+      "kind": "craft",
+      "note": "Small prints, sketches, and local maker folios."
+    }
+  ]
 }
